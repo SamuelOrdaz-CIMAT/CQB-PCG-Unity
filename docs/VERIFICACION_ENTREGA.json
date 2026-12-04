@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-03",
+  "tested_commit": "64e726e2b6f0fcf00ebd2f995323afcab26e78ef",
+  "python_tests": 68,
+  "geometry_summary": {
+    "cases": 38,
+    "executed": 38,
+    "passed": 38,
+    "failed": 0,
+    "discrepancies": 0,
+    "execution_errors": 0,
+    "pending": 0
+  },
+  "backend_checks": 7,
+  "unity_editor": {
+    "passed": true,
+    "checks": 26,
+    "map_id": "shape_grammar_10_20261202T203618597992",
+    "live_map_id": "shape_grammar_10_20261204T045804348459",
+    "scope": "Portable procedural visuals; automated poses and responses. No human route, visual approval, VR test or CQB suitability determination."
+  },
+  "build": {
+    "success": true,
+    "errors": 0,
+    "warnings": 1,
+    "bytes": 70341496
+  },
+  "player": {
+    "passed": true,
+    "checks": 26,
+    "map_id": "shape_grammar_10_20261202T203618597992",
+    "live_map_id": "shape_grammar_10_20261204T045821186194",
+    "scope": "Portable procedural visuals; automated poses and responses. No human route, visual approval, VR test or CQB suitability determination."
+  },
+  "status": "comprobado_localmente_desde_clon_limpio",
+  "python_version": "3.12.14",
+  "Unity": "2022.3.62f3",
+  "public_repository_requested": true,
+  "remote_published": false,
+  "code_license": "pending_author_advisers_or_institution_agreement",
+  "github_actions_executed": false,
+  "comparison": "Three new diagnostic runs: one per implementation, map_size=20. Not the historical experiment.",
+  "python_test_scope": "67 existing tests plus one portable source-fingerprint regression; not added to historical r2 counts.",
+  "original_working_Unity_modified": false,
+  "human_route_and_case_adequacy": "pending",
+  "VR": "future_intended_use",
+  "visual_review": "Two camera renders of the portable variant inspected; not a human route or exhaustive GUI review.",
+  "previous_packaging_failure": "The smoke helper initially counted files from earlier checks; corrected using an isolated output directory. Failed evidence retained outside the public source tree."
+}

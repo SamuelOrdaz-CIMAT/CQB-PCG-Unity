@@ -1,0 +1,451 @@
+{
+  "date": "2026-12-03",
+  "source_files": [
+    {
+      "path": "api/app.py",
+      "source_sha256": "3156753b39c9091301f43be224d1bb94e80f81e00fd141d6d14cdefb4d335f4c"
+    },
+    {
+      "path": "api/service.py",
+      "source_sha256": "aa98216da61eb86ca67b00bdbc699bcd17d6c11548861b8d205300d159a996f4"
+    },
+    {
+      "path": "api/__init__.py",
+      "source_sha256": "4aa786a1855ef344692342d41e43b1c5e812e1a134e1ed30a589405094d1b943"
+    },
+    {
+      "path": "generators/bsp.py",
+      "source_sha256": "33fc4b43989901d1a79da6a663eb6f6ef87e071e27c6711b801a3156dad10dad"
+    },
+    {
+      "path": "generators/partition_pack.py",
+      "source_sha256": "2b435177584d5f4db004245b77a8587a59a7bf3b66e0e4cfbf8e51d8d3321bdd"
+    },
+    {
+      "path": "generators/shape_grammar.py",
+      "source_sha256": "c819bffcca47f5479f1e25a459fdc4001e4f8ef8f7606280287b93cd9bba45f2"
+    },
+    {
+      "path": "generators/__init__.py",
+      "source_sha256": "206cf0e4b3cba35a1ccf5434705ed6fbb1a2d4c14202f84ef301d5694bbd1d48"
+    },
+    {
+      "path": "utils/evaluation_contract.py",
+      "source_sha256": "35bc14cca6a03cf52c0436e05f6e623f69bbb196aa7369352cd79bd24878f87f"
+    },
+    {
+      "path": "utils/exporter.py",
+      "source_sha256": "74ec44029cd08f5b2653174bdc50cbfde11b45e22e9bd5a85025f23d170abe5e"
+    },
+    {
+      "path": "utils/funnel_events.py",
+      "source_sha256": "8c1b97ccb4897fd1f3961e84d8e0559fbd86b93ff0da1bda54a13d22e1b686f6"
+    },
+    {
+      "path": "utils/geometry_validation.py",
+      "source_sha256": "c16999bb412f39617d3d82ea245c47d60ea7de94980257925d4712b760ff7656"
+    },
+    {
+      "path": "utils/layout_spec.py",
+      "source_sha256": "e06d03bb0e00ed771b2655c24908216ebf36b141f41d71740b20588c37322943"
+    },
+    {
+      "path": "utils/metrics_core.py",
+      "source_sha256": "18874c16754ff2185de107816f2c743b9cb98e63970b91ff8b0767f5d2c1d59c"
+    },
+    {
+      "path": "utils/radar_axes.py",
+      "source_sha256": "023ea586ac7067f637bc17bcdad0d4362d9845a7d55b99e3f273a74de227f124"
+    },
+    {
+      "path": "utils/renderer.py",
+      "source_sha256": "dfb51a402f714487fc844c21862a49815095da7dc254fea65f379061c7a0be4d"
+    },
+    {
+      "path": "utils/run_manifest.py",
+      "source_sha256": "71c6d53174605f44e03bc0558241d35a7b97f0d86c68e3f4a7157cf0399943d2"
+    },
+    {
+      "path": "utils/spec_parser.py",
+      "source_sha256": "063dc2c13a9ab6b5f90028697f56db2da54059a93c8911cc123c7e6bb9383898"
+    },
+    {
+      "path": "utils/tactical_chokepoints.py",
+      "source_sha256": "fdb79d2ab5d1639d1d36d18defbae86781b68959855e64dba4a5e83a8141867e"
+    },
+    {
+      "path": "utils/tactical_generator.py",
+      "source_sha256": "a136ed7b56677d94c87805fbfcb0c80c65778f9e3d3eac28930e90d42df5df31"
+    },
+    {
+      "path": "utils/tactical_graph.py",
+      "source_sha256": "fa8324ddac319453fc57c14ad6de45c6ce2035befa846be6496d3790bc6ad8a2"
+    },
+    {
+      "path": "utils/tactical_repairs.py",
+      "source_sha256": "aae2ade2d57b38f735049b7bbf17eb63171a4716f9bc2a87aa27b0ce95bea77d"
+    },
+    {
+      "path": "utils/tactical_visibility.py",
+      "source_sha256": "131c07346ed89d3f488369fe6d9ce8b5d00ec0a3f4212d3bc502ac120b310679"
+    },
+    {
+      "path": "utils/validator.py",
+      "source_sha256": "b50be5dcfc87777ba65a64753b14de3365b8eccc5eaab08053c157ad87f00536"
+    },
+    {
+      "path": "tests/test_evaluation_contract.py",
+      "source_sha256": "1abb8de6dd58ffa270914d77046ad3d6d0faa765ccf7c776079188c498062426"
+    },
+    {
+      "path": "tests/test_generation_control.py",
+      "source_sha256": "308fe4700c7308b66c9dedcfbf3d414bf75f12a656ae33b40e1a4d3b94d4f43b"
+    },
+    {
+      "path": "tests/test_geometry_revision.py",
+      "source_sha256": "3a6ad270c47a3b36b2265e50480c60420b402a8a99324e6e00f968c29caba152"
+    },
+    {
+      "path": "tests/test_metric_constructs.py",
+      "source_sha256": "edfecdae0580802b4c60ab01d592fed4b3e128aa8bde82fadf3411d7aa4aed4a"
+    },
+    {
+      "path": "tests/test_repair_burden_policy.py",
+      "source_sha256": "98d647bfcce4f56a99689d7175309b9d761674dd9c782c01f9e3f8ec94c5f105"
+    },
+    {
+      "path": "tests/test_repair_propagation_local.py",
+      "source_sha256": "c3904dbca1d47805c4396c5de699621bf7403a37c4c9a6bcfa7a8916a59afcba"
+    },
+    {
+      "path": "tests/test_thesis_invalidity_export.py",
+      "source_sha256": "b456aeeb68027ec4ad6e522d3a297203b906da0b0a82380e9eb70535d1c9fd10"
+    },
+    {
+      "path": "tests/test_validation_and_radar.py",
+      "source_sha256": "84c39711c687c27214c1cd02015d88b65c36582eaa53f29a14ccb0c011735b7b"
+    },
+    {
+      "path": "config.py",
+      "source_sha256": "07937fba2a5e8d1b90c9e5327e174d85cdc99f0b8eca78d30ef4a4b3c9d0561e"
+    },
+    {
+      "path": "CONTRATO_EVALUACION_3_0.md",
+      "source_sha256": "b5c12c707c212868ffc4e7633bf5e406cde7bc45654cd28b164cdb3e1bcc0082"
+    },
+    {
+      "path": "CONGELAMIENTO_CONTRATO_3_0.md",
+      "source_sha256": "653ed1bf7bf738c2fad1e5908bdcded30a1f79e269062498662bdc01a5757b6e"
+    },
+    {
+      "path": "tools/benchmark_algorithms.py",
+      "source_sha256": "e8178ac661f801a6ed7e473139f26f4080f77fff4f3738444f1a68c71d6d4f84"
+    },
+    {
+      "path": "tools/verify_geometry_revision.py",
+      "source_sha256": "12acad9a2609a8a1b77b7a201bbd397d7e3c8bc5e725532422e03c905b870e20"
+    },
+    {
+      "path": "tools/analyze_contract_v3_sensitivity.py",
+      "source_sha256": "ea7e66fd5d4e305d0c421c791f8d482a9e1939194221a04724f8eef1660ba1f7"
+    },
+    {
+      "path": "tesis/scripts/export_contract_v3_plot_data.py",
+      "source_sha256": "5923c72d476ad503bfea8d257821bb9b3d6d14b09a1b45f0f283019543015ffe"
+    },
+    {
+      "path": "tesis/scripts/render_thesis_figures.py",
+      "source_sha256": "8e1714b1cd3c8950ea9df7c2de338b502cef5d0662bf45a9c2ad3877eefbf4ba"
+    },
+    {
+      "path": "sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv",
+      "source_sha256": "9305242105199ccc4c1d8f32dd60dff8b1a7b5f5eef49b94ba3cd4bc33a65103"
+    },
+    {
+      "path": "examples/shape_grammar_seed10.json",
+      "source_sha256": "84041b8971f95319af4fa32ef2ed12f220e971346bdb5f6ab98a8dfd8602a1ba"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBDesktopActivity.cs",
+      "source_sha256": "bc7352a8a0920bdd37a725e00a3f6b1e73d53fb85ba07d8340c7d77b340978fc"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBDesktopActivity.cs.meta",
+      "source_sha256": "b2aa1d210bcb1a106c412c5b477aa840f2977fad13205eee6f95bf79715cb14f"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBDesktopContactRecorder.cs",
+      "source_sha256": "bee955cf391e6ec2e10b8e3f0f5a713f611e5529107470ee233a7a4598613f95"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBDesktopContactRecorder.cs.meta",
+      "source_sha256": "4980fa5fdd11d36ba3dda014aca8dd1d4f7f7ca43cb8be5c72b96c42d8a202da"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBDesktopInterface.cs",
+      "source_sha256": "811ff3a6ea00dd77015ef6da415f382f71f0ecf612aaaf47e25149314a4a83f4"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBDesktopInterface.cs.meta",
+      "source_sha256": "40b3722bd0d5e6de14d4f2c6ea9e4fa2f9cb11ea02047f3406f5f2458fb630ec"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBLayoutBrowser.cs",
+      "source_sha256": "efb3aef8c154238f3e854b4b3b83fc50abd7e26580721cf4fd7326313fae29d4"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBLayoutBrowser.cs.meta",
+      "source_sha256": "d862e941e01448357eea4b417b844beb755865902790011894199bd9aa94b53d"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBLayoutChecks.cs",
+      "source_sha256": "496ae5dd8a6bb7f4558a2fafa83bbb7389436eedc285de73591256a721db9813"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBLayoutChecks.cs.meta",
+      "source_sha256": "7783b092ab36d12e1aaf8e17f8accd894b6fda94f311ccf78d15519401c28b9a"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBLevelGenerator.cs",
+      "source_sha256": "c1691fdf6541d2580ce3b7adc1f365f21c97ae9847b6550f63403dd3324c15d7"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBLevelGenerator.cs.meta",
+      "source_sha256": "43ceb47815dab80209cb721e505d6b196a7b615f9a049e7689ec4d451b3d4964"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBNavigationMap.cs",
+      "source_sha256": "7305d3a59eae8faeda477687b5a19de959a3121965fc62e4453ce4801d86d011"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBNavigationMap.cs.meta",
+      "source_sha256": "e0e38338bc63e93ed9c90ebee77ef078efbd12c1083e6b019fee92868459005c"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBScenePresentation.cs",
+      "source_sha256": "833c6f4a7d4927d0e4f8b8165638aa1afbfae5f88295970b574abdf31a5aa673"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBScenePresentation.cs.meta",
+      "source_sha256": "2bcdef415bb4fd9a3d1ca4baca659ed3b6418da50caca09d2fdf1df6dae51a5c"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBSoldierOccupant.cs",
+      "source_sha256": "3b109079a80bd795341266ea3d633afe57fa21b690853c37a76922a1df9f04d0"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBSoldierOccupant.cs.meta",
+      "source_sha256": "689f208b39fe631b4f3dc5e46f4eab0c31978de41aac5faab0f224221661462c"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBSoldierPopulation.cs",
+      "source_sha256": "e684c21af9c7fd551f4b27536f285e929e90af7a7f9c2bd7ca92f0bb43ce84fb"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/CQBSoldierPopulation.cs.meta",
+      "source_sha256": "cba89c8612b988b46dfff751bb7391e8858bfbeedddb1108b570619d1c85d3e8"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBDesktopActivityReview.cs",
+      "source_sha256": "0c146ec13c9abfbe7d5d8b5b92250754ff7e9f864fc25a4598d7523e81993ac8"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBDesktopActivityReview.cs.meta",
+      "source_sha256": "be98a23cc457446346c68b1f426e0bc4298607c254f130bd88c3ac0fc1ebd4dc"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBActivityGuideReview.cs",
+      "source_sha256": "39cf6dcb80798ea4afe3acbb85acc0df1e03f5481d670bfed58ad84b7e2635c8"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBActivityGuideReview.cs.meta",
+      "source_sha256": "2f4bd29ba0a0eef0eb4505748365bca8a60ce857cf08044132be9bdf7fbe369f"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBActivityClosureReview.cs",
+      "source_sha256": "0d4ece589d194fa47c78a32df2d83e7bc70c6e08b154d39dd9172d9fcee9fc67"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBActivityClosureReview.cs.meta",
+      "source_sha256": "304ce03001ffae6a3fb60088c793148ba63f53a6a3dc60f81a706f07ccc3a0fe"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBLevelGeneratorEditor.cs",
+      "source_sha256": "2f2f2300d146a5ae16afde52073e49af2c458bd94263d6ab7a6bbdd803a03ec4"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBLevelGeneratorEditor.cs.meta",
+      "source_sha256": "bcec80cf54e7d38c1facc35deab3681a4ecabfbf167a911a3a566f2615b998ed"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Resources/CQBDesktopFixtureActual.json",
+      "source_sha256": "84041b8971f95319af4fa32ef2ed12f220e971346bdb5f6ab98a8dfd8602a1ba"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Resources/CQBDesktopFixtureActual.json.meta",
+      "source_sha256": "2069b270a19e5213ee3ff3997e5b67ea9d66952fb3975108e8798017db5ae5f7"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Resources/CQBDesktopFixture.json",
+      "source_sha256": "72e3e1a59f7b9351010dcf024b8ae523c590b817959cb846fac734f5f1a29da1"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Resources/CQBDesktopFixture.json.meta",
+      "source_sha256": "2e6fe53a388cc8d6e0ff9a3d8b12fbb6ca9cc1cda25413944814806de026f856"
+    },
+    {
+      "path": "unity/CQBFlow/ProjectSettings/ProjectVersion.txt",
+      "source_sha256": "b51164d22c4d2716ba8aee7f0b59d6b7dd0efa8552fd1db2a8c3b123fae3a1ec"
+    },
+    {
+      "path": "unity/CQBFlow/ProjectSettings/EditorSettings.asset",
+      "source_sha256": "705e5dde8b4ceb8147971b0c8f3781ebbe566a12b8e280379ee24f2bd9ad9474"
+    },
+    {
+      "path": "unity/CQBFlow/ProjectSettings/InputManager.asset",
+      "source_sha256": "1fb1c30f8a1615cf9a4220be6d18a33eccd3a09cc4cd0a3c7cd0a38a7c083134"
+    },
+    {
+      "path": "unity/CQBFlow/ProjectSettings/TagManager.asset",
+      "source_sha256": "e3fa2e4137645ba0d24d1b3083d03fc99247c8979986ea97cc176f7b9145b611"
+    },
+    {
+      "path": "unity/CQBFlow/ProjectSettings/DynamicsManager.asset",
+      "source_sha256": "80ba5565beefddabba07863f19983c62409753fb36bff400fe36cf9a7db94690"
+    },
+    {
+      "path": "unity/CQBFlow/ProjectSettings/TimeManager.asset",
+      "source_sha256": "1a83e54adbbda7c9f4851103a0c6ab7f6448a3343d4ea5b7620452fa08416ecd"
+    },
+    {
+      "path": "unity/CQBFlow/ProjectSettings/QualitySettings.asset",
+      "source_sha256": "2666fdbcc78de7e4b6d74fc5afd5ebaf573a2ae562677c1e13fcb7a0f19a95fc"
+    },
+    {
+      "path": "unity/CQBFlow/ProjectSettings/GraphicsSettings.asset",
+      "source_sha256": "442894020eebc9cfeddc7b95f3e637fdcf033513a507e0fbe231a8e0e4f7d60b"
+    },
+    {
+      "path": "unity/CQBFlow/ProjectSettings/ProjectSettings.asset",
+      "source_sha256": "6caac5050cb31e9b027d16bb4318a1e789c2da810dc33511c711eaa2329e77ca"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBDesktopDoorCheck.cs",
+      "source_sha256": "5085dcb5a217a7b24511e4bc2591e450efef7474f5889126ecb169d31efa0a7b"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBDesktopDoorCheck.cs.meta",
+      "source_sha256": "3ecf12a6df60c733fd7f1e86a418ece12f3e91ce8631a81595066b3dc997a326"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBSceneAudit.cs",
+      "source_sha256": "d76c9a35bab028e18984a487a180ee6e4627f945eca196cc4bcced0430dc9ba2"
+    },
+    {
+      "path": "unity/CQBFlow/Assets/Scripts/Editor/CQBSceneAudit.cs.meta",
+      "source_sha256": "c2d105b01885e464e41b2052b2d9f29287b489c2a3ff39eaea130e5e0b4a1ef0"
+    }
+  ],
+  "historical_csv_sha256": "9305242105199ccc4c1d8f32dd60dff8b1a7b5f5eef49b94ba3cd4bc33a65103",
+  "example_sha256": "84041b8971f95319af4fa32ef2ed12f220e971346bdb5f6ab98a8dfd8602a1ba",
+  "adaptations": [
+    "Proyecto Unity mínimo con recursos propios y módulos integrados.",
+    "Ocupantes visuales procedurales; sin modelos de soldado/armas/efectos ni ML-Agents.",
+    "La población conserva sus posiciones y collider; el adaptador de mallas incluye primitivas estáticas en MeshBounds.",
+    "Identidad de aplicación independiente para no reutilizar datos del prototipo original.",
+    "Se retira el modificador new innecesario de Camera en la copia portable; sin cambio de comportamiento. Se normalizan finales de línea de texto a LF; el CSV conserva sus bytes.",
+    "La huella de fuentes excluye cachés y salidas de Unity, con comparación de directorios sin distinguir mayúsculas. Se añade una regresión específica de portabilidad."
+  ],
+  "historical_results_not_regenerated": true,
+  "same_visual_assets_as_thesis": false,
+  "upstream_working_project_modified": false,
+  "delivery_source_sha256": {
+    "api/app.py": "3156753b39c9091301f43be224d1bb94e80f81e00fd141d6d14cdefb4d335f4c",
+    "api/service.py": "aa98216da61eb86ca67b00bdbc699bcd17d6c11548861b8d205300d159a996f4",
+    "api/__init__.py": "4aa786a1855ef344692342d41e43b1c5e812e1a134e1ed30a589405094d1b943",
+    "generators/bsp.py": "8b8cfb92e7248b4ab10adc2b1f7b28da6da973adf55c4fbad27acf06e0201c63",
+    "generators/partition_pack.py": "027af5db3b7821cd3fe15b56f13fd179d5bd2b1c7966c0699cdcd8f408e671eb",
+    "generators/shape_grammar.py": "c819bffcca47f5479f1e25a459fdc4001e4f8ef8f7606280287b93cd9bba45f2",
+    "generators/__init__.py": "19aa1f263610c27f91d04ff51f10c55d3a7c3ce7b330b3da319523353bcbae01",
+    "utils/evaluation_contract.py": "35bc14cca6a03cf52c0436e05f6e623f69bbb196aa7369352cd79bd24878f87f",
+    "utils/exporter.py": "d22633b837540043bfa91d497ac61de8e05f281e646236d19ec672afffc4dc0c",
+    "utils/funnel_events.py": "8c1b97ccb4897fd1f3961e84d8e0559fbd86b93ff0da1bda54a13d22e1b686f6",
+    "utils/geometry_validation.py": "c16999bb412f39617d3d82ea245c47d60ea7de94980257925d4712b760ff7656",
+    "utils/layout_spec.py": "e06d03bb0e00ed771b2655c24908216ebf36b141f41d71740b20588c37322943",
+    "utils/metrics_core.py": "1791f7ddbe8b32d5f422d120ef66c50af2c028d2a773c50c1be4110b5978e050",
+    "utils/radar_axes.py": "023ea586ac7067f637bc17bcdad0d4362d9845a7d55b99e3f273a74de227f124",
+    "utils/renderer.py": "dfb51a402f714487fc844c21862a49815095da7dc254fea65f379061c7a0be4d",
+    "utils/run_manifest.py": "e9a51de52394204af46532bc5d8f0df45105045d94324255404b23cca2c817ac",
+    "utils/spec_parser.py": "063dc2c13a9ab6b5f90028697f56db2da54059a93c8911cc123c7e6bb9383898",
+    "utils/tactical_chokepoints.py": "ca92ef3721ef9b12cfe50a7cd1896e9859dfc37e2888ceeae668b31d4ecd9b53",
+    "utils/tactical_generator.py": "527a3bfab3829d0ee58d90fa1070fbc82198157573e3723e081128572873550a",
+    "utils/tactical_graph.py": "f28ab76951db63dcdbcae067c13c93103b1e28ac991e74be0a040ab7e70ab7a2",
+    "utils/tactical_repairs.py": "2d34e00dbf9535631093e903c0be7e3b0e48ff86e6688f6e69166eb2d0b6f95a",
+    "utils/tactical_visibility.py": "c5d5c1ecc882f68369563648953806105a9236a1ea71acd4ac5665b3d316f2c1",
+    "utils/validator.py": "b50be5dcfc87777ba65a64753b14de3365b8eccc5eaab08053c157ad87f00536",
+    "tests/test_evaluation_contract.py": "1abb8de6dd58ffa270914d77046ad3d6d0faa765ccf7c776079188c498062426",
+    "tests/test_generation_control.py": "308fe4700c7308b66c9dedcfbf3d414bf75f12a656ae33b40e1a4d3b94d4f43b",
+    "tests/test_geometry_revision.py": "3a6ad270c47a3b36b2265e50480c60420b402a8a99324e6e00f968c29caba152",
+    "tests/test_metric_constructs.py": "edfecdae0580802b4c60ab01d592fed4b3e128aa8bde82fadf3411d7aa4aed4a",
+    "tests/test_repair_burden_policy.py": "98d647bfcce4f56a99689d7175309b9d761674dd9c782c01f9e3f8ec94c5f105",
+    "tests/test_repair_propagation_local.py": "c3904dbca1d47805c4396c5de699621bf7403a37c4c9a6bcfa7a8916a59afcba",
+    "tests/test_thesis_invalidity_export.py": "b456aeeb68027ec4ad6e522d3a297203b906da0b0a82380e9eb70535d1c9fd10",
+    "tests/test_validation_and_radar.py": "84c39711c687c27214c1cd02015d88b65c36582eaa53f29a14ccb0c011735b7b",
+    "config.py": "6c984d895d408749ec539f34034b2a736e5fb5bc740d91c72cf507530d8a668b",
+    "CONTRATO_EVALUACION_3_0.md": "b5c12c707c212868ffc4e7633bf5e406cde7bc45654cd28b164cdb3e1bcc0082",
+    "CONGELAMIENTO_CONTRATO_3_0.md": "653ed1bf7bf738c2fad1e5908bdcded30a1f79e269062498662bdc01a5757b6e",
+    "tools/benchmark_algorithms.py": "ec174858625bd1d308a97c3a0611d5132ed05dbacfb52cb987ab7c95707bb362",
+    "tools/verify_geometry_revision.py": "a0d8df8dd8004ab7fb58a86e5b872b05b847b2799ce752b7cd2e42620ae2f196",
+    "tools/analyze_contract_v3_sensitivity.py": "ea7e66fd5d4e305d0c421c791f8d482a9e1939194221a04724f8eef1660ba1f7",
+    "tesis/scripts/export_contract_v3_plot_data.py": "24cbc2186246fc316f62dbb86aa66f8f821d70f8a201f96cf41ada09c5562181",
+    "tesis/scripts/render_thesis_figures.py": "9873c1d7dca2e607defb39ea57d80275005e34497dcab0753e9f618be9939960",
+    "sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv": "9305242105199ccc4c1d8f32dd60dff8b1a7b5f5eef49b94ba3cd4bc33a65103",
+    "examples/shape_grammar_seed10.json": "84041b8971f95319af4fa32ef2ed12f220e971346bdb5f6ab98a8dfd8602a1ba",
+    "unity/CQBFlow/Assets/Scripts/CQBDesktopActivity.cs": "afddb49f22ed367a884223cf2c3e06bc2f0a2042304249954c9d3efabf74f1c2",
+    "unity/CQBFlow/Assets/Scripts/CQBDesktopActivity.cs.meta": "b2aa1d210bcb1a106c412c5b477aa840f2977fad13205eee6f95bf79715cb14f",
+    "unity/CQBFlow/Assets/Scripts/CQBDesktopContactRecorder.cs": "bee955cf391e6ec2e10b8e3f0f5a713f611e5529107470ee233a7a4598613f95",
+    "unity/CQBFlow/Assets/Scripts/CQBDesktopContactRecorder.cs.meta": "4980fa5fdd11d36ba3dda014aca8dd1d4f7f7ca43cb8be5c72b96c42d8a202da",
+    "unity/CQBFlow/Assets/Scripts/CQBDesktopInterface.cs": "811ff3a6ea00dd77015ef6da415f382f71f0ecf612aaaf47e25149314a4a83f4",
+    "unity/CQBFlow/Assets/Scripts/CQBDesktopInterface.cs.meta": "40b3722bd0d5e6de14d4f2c6ea9e4fa2f9cb11ea02047f3406f5f2458fb630ec",
+    "unity/CQBFlow/Assets/Scripts/CQBLayoutBrowser.cs": "4776d50a9c9c1e033b9053990e3d4c5eb848c90306db3ac33fbdd461baafc91b",
+    "unity/CQBFlow/Assets/Scripts/CQBLayoutBrowser.cs.meta": "d862e941e01448357eea4b417b844beb755865902790011894199bd9aa94b53d",
+    "unity/CQBFlow/Assets/Scripts/CQBLayoutChecks.cs": "496ae5dd8a6bb7f4558a2fafa83bbb7389436eedc285de73591256a721db9813",
+    "unity/CQBFlow/Assets/Scripts/CQBLayoutChecks.cs.meta": "7783b092ab36d12e1aaf8e17f8accd894b6fda94f311ccf78d15519401c28b9a",
+    "unity/CQBFlow/Assets/Scripts/CQBLevelGenerator.cs": "f7a136fdf4200f476f78a2dbea799b30bbdcd062ce27f16901ca4ae7679ed8de",
+    "unity/CQBFlow/Assets/Scripts/CQBLevelGenerator.cs.meta": "43ceb47815dab80209cb721e505d6b196a7b615f9a049e7689ec4d451b3d4964",
+    "unity/CQBFlow/Assets/Scripts/CQBNavigationMap.cs": "997fbcf6c7e1fccf72d056d90c7aaa0f04760de08864551d37fb9fce6ddcbf09",
+    "unity/CQBFlow/Assets/Scripts/CQBNavigationMap.cs.meta": "e0e38338bc63e93ed9c90ebee77ef078efbd12c1083e6b019fee92868459005c",
+    "unity/CQBFlow/Assets/Scripts/CQBScenePresentation.cs": "833c6f4a7d4927d0e4f8b8165638aa1afbfae5f88295970b574abdf31a5aa673",
+    "unity/CQBFlow/Assets/Scripts/CQBScenePresentation.cs.meta": "2bcdef415bb4fd9a3d1ca4baca659ed3b6418da50caca09d2fdf1df6dae51a5c",
+    "unity/CQBFlow/Assets/Scripts/CQBSoldierOccupant.cs": "3b109079a80bd795341266ea3d633afe57fa21b690853c37a76922a1df9f04d0",
+    "unity/CQBFlow/Assets/Scripts/CQBSoldierOccupant.cs.meta": "689f208b39fe631b4f3dc5e46f4eab0c31978de41aac5faab0f224221661462c",
+    "unity/CQBFlow/Assets/Scripts/CQBSoldierPopulation.cs": "9fd902c6a1e4f18e39d0b77c4bf11f5933f925f2de1c3a3d95cbd79d7851df82",
+    "unity/CQBFlow/Assets/Scripts/CQBSoldierPopulation.cs.meta": "cba89c8612b988b46dfff751bb7391e8858bfbeedddb1108b570619d1c85d3e8",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBDesktopActivityReview.cs": "0c146ec13c9abfbe7d5d8b5b92250754ff7e9f864fc25a4598d7523e81993ac8",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBDesktopActivityReview.cs.meta": "be98a23cc457446346c68b1f426e0bc4298607c254f130bd88c3ac0fc1ebd4dc",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBActivityGuideReview.cs": "39cf6dcb80798ea4afe3acbb85acc0df1e03f5481d670bfed58ad84b7e2635c8",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBActivityGuideReview.cs.meta": "2f4bd29ba0a0eef0eb4505748365bca8a60ce857cf08044132be9bdf7fbe369f",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBActivityClosureReview.cs": "0d4ece589d194fa47c78a32df2d83e7bc70c6e08b154d39dd9172d9fcee9fc67",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBActivityClosureReview.cs.meta": "304ce03001ffae6a3fb60088c793148ba63f53a6a3dc60f81a706f07ccc3a0fe",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBLevelGeneratorEditor.cs": "a1bc0747f262461aee11022bbe363c0fa14de0f5e8c18fcdd9e69d318dbd23c2",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBLevelGeneratorEditor.cs.meta": "bcec80cf54e7d38c1facc35deab3681a4ecabfbf167a911a3a566f2615b998ed",
+    "unity/CQBFlow/Assets/Resources/CQBDesktopFixtureActual.json": "84041b8971f95319af4fa32ef2ed12f220e971346bdb5f6ab98a8dfd8602a1ba",
+    "unity/CQBFlow/Assets/Resources/CQBDesktopFixtureActual.json.meta": "2069b270a19e5213ee3ff3997e5b67ea9d66952fb3975108e8798017db5ae5f7",
+    "unity/CQBFlow/Assets/Resources/CQBDesktopFixture.json": "72e3e1a59f7b9351010dcf024b8ae523c590b817959cb846fac734f5f1a29da1",
+    "unity/CQBFlow/Assets/Resources/CQBDesktopFixture.json.meta": "2e6fe53a388cc8d6e0ff9a3d8b12fbb6ca9cc1cda25413944814806de026f856",
+    "unity/CQBFlow/ProjectSettings/ProjectVersion.txt": "b51164d22c4d2716ba8aee7f0b59d6b7dd0efa8552fd1db2a8c3b123fae3a1ec",
+    "unity/CQBFlow/ProjectSettings/EditorSettings.asset": "705e5dde8b4ceb8147971b0c8f3781ebbe566a12b8e280379ee24f2bd9ad9474",
+    "unity/CQBFlow/ProjectSettings/InputManager.asset": "1fb1c30f8a1615cf9a4220be6d18a33eccd3a09cc4cd0a3c7cd0a38a7c083134",
+    "unity/CQBFlow/ProjectSettings/TagManager.asset": "e3fa2e4137645ba0d24d1b3083d03fc99247c8979986ea97cc176f7b9145b611",
+    "unity/CQBFlow/ProjectSettings/DynamicsManager.asset": "80ba5565beefddabba07863f19983c62409753fb36bff400fe36cf9a7db94690",
+    "unity/CQBFlow/ProjectSettings/TimeManager.asset": "1a83e54adbbda7c9f4851103a0c6ab7f6448a3343d4ea5b7620452fa08416ecd",
+    "unity/CQBFlow/ProjectSettings/QualitySettings.asset": "2666fdbcc78de7e4b6d74fc5afd5ebaf573a2ae562677c1e13fcb7a0f19a95fc",
+    "unity/CQBFlow/ProjectSettings/GraphicsSettings.asset": "442894020eebc9cfeddc7b95f3e637fdcf033513a507e0fbe231a8e0e4f7d60b",
+    "unity/CQBFlow/ProjectSettings/ProjectSettings.asset": "50d74682046a51ca31af3ec8d427a620e816b56b63d19a412707222eb2886891",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBDesktopDoorCheck.cs": "5085dcb5a217a7b24511e4bc2591e450efef7474f5889126ecb169d31efa0a7b",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBDesktopDoorCheck.cs.meta": "3ecf12a6df60c733fd7f1e86a418ece12f3e91ce8631a81595066b3dc997a326",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBSceneAudit.cs": "d76c9a35bab028e18984a487a180ee6e4627f945eca196cc4bcced0430dc9ba2",
+    "unity/CQBFlow/Assets/Scripts/Editor/CQBSceneAudit.cs.meta": "c2d105b01885e464e41b2052b2d9f29287b489c2a3ff39eaea130e5e0b4a1ef0"
+  },
+  "test_source_commit": "64e726e2b6f0fcf00ebd2f995323afcab26e78ef"
+}

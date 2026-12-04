@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03",
+  "repository_url": "https://github.com/SamuelOrdaz-CIMAT/CQB-PCG-Unity",
+  "visibility": "public",
+  "license": "pending",
+  "prepared_commit": "acdd98209b150986ea4b895bdc28f462ba83f24d",
+  "tested_code_commit": "64e726e2b6f0fcf00ebd2f995323afcab26e78ef",
+  "code_and_data_identical_to_verified_delivery": true,
+  "active_workflows": false,
+  "workflow_template": "docs/ci/checks.yml.example",
+  "publication_method": "New snapshot repository; prepared local history and bundle preserved.",
+  "upstream_project_repositories_modified": false
+}

@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: 54faee8bbd8f67a41b05d4ba85439c55
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - roomMaterial: {fileID: 2100000, guid: 0807ce8b62ff4414082553639050e546, type: 2}
+  - corridorMaterial: {fileID: 2100000, guid: 5022bf0268c96384981cec4a7ded9f32, type: 2}
+  - doorMaterial: {fileID: 2100000, guid: 54048606e53359845917e8d0a5132120, type: 2}
+  - wallMaterial: {fileID: 2100000, guid: 58dd2f07c8242d34fa303f87e6a66ba2, type: 2}
+  - targetCamera: {instanceID: 0}
+  - playerPrefab: {fileID: 467482428395659390, guid: 5eac34361060c0943b11896e79768049, type: 3}
+  - playerSpawnOverride: {instanceID: 0}
+  - trainedAgentPrefab: {fileID: 467482428395659390, guid: 1eea6079e8b27aa40b3b3fbd35d900f9, type: 3}
+  - agentSpawnOverride: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
