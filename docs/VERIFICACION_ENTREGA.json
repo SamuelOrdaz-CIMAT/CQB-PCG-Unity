@@ -36,7 +36,7 @@
   "python_version": "3.12.14",
   "Unity": "2022.3.62f3",
   "public_repository_requested": true,
-  "remote_published": false,
+  "remote_published": true,
   "code_license": "pending_author_advisers_or_institution_agreement",
   "github_actions_executed": false,
   "comparison": "Three new diagnostic runs: one per implementation, map_size=20. Not the historical experiment.",
@@ -45,5 +45,8 @@
   "human_route_and_case_adequacy": "pending",
   "VR": "future_intended_use",
   "visual_review": "Two camera renders of the portable variant inspected; not a human route or exhaustive GUI review.",
-  "previous_packaging_failure": "The smoke helper initially counted files from earlier checks; corrected using an isolated output directory. Failed evidence retained outside the public source tree."
+  "previous_packaging_failure": "The smoke helper initially counted files from earlier checks; corrected using an isolated output directory. Failed evidence retained outside the public source tree.",
+  "repository_url": "https://github.com/SamuelOrdaz-CIMAT/CQB-PCG-Unity",
+  "workflow_activation": "pending_workflow_permission",
+  "workflow_template": "docs/ci/checks.yml.example"
 }

@@ -9,5 +9,8 @@
   "active_workflows": false,
   "workflow_template": "docs/ci/checks.yml.example",
   "publication_method": "New snapshot repository; prepared local history and bundle preserved.",
-  "upstream_project_repositories_modified": false
+  "upstream_project_repositories_modified": false,
+  "published": true,
+  "source_snapshot_commit": "258f1e2c687fbd6e41de537bdd2ffc34873d005e",
+  "remote_main_verified": true
 }
