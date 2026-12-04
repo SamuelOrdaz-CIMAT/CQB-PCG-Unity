@@ -20,6 +20,3 @@ Las bibliotecas Python se instalan desde su distribuidor y mantienen sus licenci
 no se incluye su código dentro del repositorio. La lista de paquetes queda fijada
 en `requirements-lock.txt` y se comprueba con `pip check`.
 
-Antes de la publicación pública, confirmar la licencia del código propio y
-revisar el inventario final. La elección de licencia está pendiente, aunque el
-repositorio pueda prepararse y comprobarse localmente.
