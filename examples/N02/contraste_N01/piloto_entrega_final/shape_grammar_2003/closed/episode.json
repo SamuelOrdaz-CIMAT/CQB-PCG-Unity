@@ -1,0 +1,75 @@
+{
+    "caseId": "shape_grammar_2003",
+    "inputSha256": "ac8db9a754a6a99dba310a984be2beb958627217b24cec0f5e86eee5174a57d9",
+    "mapId": "c01comparison_shape_grammar_2003",
+    "revision": "known_map_mobile_observer_r1_1_20261209",
+    "doorState": "closed_control",
+    "status": "no_discrete_path",
+    "failure": "",
+    "admitted": true,
+    "endpointsFound": true,
+    "pathFound": false,
+    "executionAttempted": false,
+    "success": false,
+    "observationRecorded": false,
+    "referenceVisible": true,
+    "inField": true,
+    "metricAvailability": "Lengths/duration require executionAttempted; plannedLength requires pathFound. Derived tables use null otherwise. RGB acquisition does not imply visible reference.",
+    "seed": 2003,
+    "startRoom": 0,
+    "goalRoom": 5,
+    "gridWidth": 100,
+    "gridHeight": 100,
+    "freeNodes": 7469,
+    "expanded": 1420,
+    "steps": 0,
+    "lateralContacts": 0,
+    "penetrations": 0,
+    "supportLosses": 0,
+    "radius": 0.20000000298023225,
+    "height": 0.699999988079071,
+    "cell": 0.20000000298023225,
+    "speed": 0.800000011920929,
+    "dt": 0.03333333507180214,
+    "plannedLength": 0.0,
+    "executedLength": 0.0,
+    "simulatedSeconds": 0.0,
+    "goalError": 19.61631965637207,
+    "start": {
+        "x": 2.299999952316284,
+        "y": 0.12999999523162843,
+        "z": 2.700000047683716
+    },
+    "goal": {
+        "x": 17.5,
+        "y": 0.12999999523162843,
+        "z": 15.100000381469727
+    },
+    "finalPosition": {
+        "x": 2.299999952316284,
+        "y": 0.12999999523162843,
+        "z": 2.700000047683716
+    },
+    "cameraPosition": {
+        "x": 2.299999952316284,
+        "y": 0.6800000071525574,
+        "z": 2.7799999713897707
+    },
+    "reference": {
+        "x": 3.950000047683716,
+        "y": 1.649999976158142,
+        "z": 4.349999904632568
+    },
+    "referenceId": "A",
+    "firstCollider": "Soldier_A",
+    "sensorImage": "sensor.png",
+    "overviewImage": "overview.png",
+    "path": [],
+    "trajectory": [
+        {
+            "x": 2.299999952316284,
+            "y": 0.12999999523162843,
+            "z": 2.700000047683716
+        }
+    ]
+}

@@ -59,8 +59,10 @@ def example(n02_dir, out, case="bsp_baseline_2000", diameter=0.50, iso=12, name=
     plt.close(fig)
 
 
-def results(n02_dir, out):
-    rows = list(csv.DictReader(open(n02_dir / "resultados" / "resultados_por_plano.csv", encoding="utf-8")))
+def results(n02_dir, out, results_dir=None):
+    source = (results_dir or n02_dir / "resultados") / "resultados_por_plano.csv"
+    with source.open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
     main = [r for r in rows if not r["control"]]
     panels = [
         ("max_diameter_all_m", None, "Diámetro máximo para alcanzar\ntodas las habitaciones (m)"),
@@ -100,7 +102,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--n02", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--results", type=Path, help="Resultados de una revisión posterior; las entradas originales no se duplican.")
     a = ap.parse_args()
     a.output.mkdir(parents=True, exist_ok=True)
     example(a.n02, a.output)
-    results(a.n02, a.output)
+    results(a.n02, a.output, a.results)

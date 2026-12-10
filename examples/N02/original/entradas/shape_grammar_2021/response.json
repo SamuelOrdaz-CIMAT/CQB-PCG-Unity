@@ -1,0 +1,872 @@
+{
+  "ok": true,
+  "accepted": true,
+  "generated": true,
+  "request_completed": true,
+  "schema_version": "1.3",
+  "evaluation_contract_version": "3.0",
+  "timestamp_utc": "2026-12-08T18:39:30.621725+00:00",
+  "meta": {
+    "map_id": "c01comparison_shape_grammar_2021",
+    "algorithm": "shape_grammar",
+    "requested_algorithm": "shape_grammar",
+    "title": "C01 bounded comparison",
+    "bounds": {
+      "min_x": 0.0,
+      "min_y": 0.0,
+      "max_x": 20.0,
+      "max_y": 20.0
+    }
+  },
+  "params": {
+    "MAP_SIZE": 20,
+    "MIN_ROOM_SIZE": 3.8,
+    "MAX_ROOM_SIZE": 10.0,
+    "CORRIDOR_WIDTH_TRUNK": 1.8,
+    "CORRIDOR_WIDTH_BRANCH": 1.2,
+    "DOOR_WIDTH": 0.813,
+    "strict": false,
+    "min_score": 0,
+    "max_retries": 1
+  },
+  "stats": {
+    "seed": 2021,
+    "base_seed": 2021,
+    "attempts": 1,
+    "generated": true,
+    "accepted": true,
+    "valid_technical": true,
+    "room_count": 5,
+    "corridor_count": 0,
+    "door_count": 5,
+    "generator_stats": {
+      "doors_normal": 0,
+      "doors_forced": 0,
+      "doors_emergency": 0,
+      "doors_loop_guarantee": 0,
+      "doors_nested_forced": 2,
+      "failed_door_attempts": 0,
+      "rejected_fatal_funnel": 0,
+      "rejected_nested_obstruction": 0,
+      "rejected_wall_clearance": 0
+    }
+  },
+  "evaluation": {
+    "evaluation_contract_version": "3.0",
+    "evaluation_contract_implementation_revision": "3.0.1-nonfinite-diagnostic-normalization",
+    "generated": true,
+    "evaluable": false,
+    "metrics_evaluable": false,
+    "diagnostics_evaluable": false,
+    "quality_evaluable": false,
+    "scenario_evaluable": true,
+    "valid_config": true,
+    "valid_metric_config": true,
+    "valid_quality_config": true,
+    "valid_structure": true,
+    "valid_technical": true,
+    "valid_computational": true,
+    "meets_layout_profile": false,
+    "meets_exploratory_quality_profile": null,
+    "meets_quality_profile": null,
+    "valid_scenario": true,
+    "accepted": true,
+    "meets_door_reference_0813": true,
+    "config": {
+      "flags": {
+        "config_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "map_size": 20.0,
+            "grid_snap": 0.1,
+            "door_width": 0.813,
+            "min_offset": 1.2,
+            "min_room_size": 3.8,
+            "max_room_size": 10.0,
+            "max_aspect_ratio": 1.5,
+            "min_nested_size": 1.5,
+            "corridor_width_trunk": 1.8,
+            "corridor_width_branch": 1.2,
+            "min_room_area_small": 8,
+            "min_room_area_dominant": 18.58,
+            "nested_room_prob": 0.12,
+            "corridor_second_door_prob": 0.92
+          }
+        },
+        "config_dimensions_positive": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_room_bounds_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_nested_bounds_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_corridor_widths_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_door_compatible": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_aspect_ratio_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_probabilities_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_loop_type_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_metric_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "l_ref": 15.0
+          }
+        },
+        "config_metric_references_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_quality_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "min_choke_ratio": 0.05,
+            "max_choke_ratio": 0.3,
+            "max_funnel_exp": 0.6,
+            "max_los_risk": 0.85,
+            "max_room_elongation": 0.65,
+            "min_spatial_complexity": 0.1,
+            "min_corridor_coherence": 0.3,
+            "max_circulation": 0.35
+          }
+        },
+        "config_quality_thresholds_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_choke_range_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "generation_flags": {
+        "config_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "map_size": 20.0,
+            "grid_snap": 0.1,
+            "door_width": 0.813,
+            "min_offset": 1.2,
+            "min_room_size": 3.8,
+            "max_room_size": 10.0,
+            "max_aspect_ratio": 1.5,
+            "min_nested_size": 1.5,
+            "corridor_width_trunk": 1.8,
+            "corridor_width_branch": 1.2,
+            "min_room_area_small": 8,
+            "min_room_area_dominant": 18.58,
+            "nested_room_prob": 0.12,
+            "corridor_second_door_prob": 0.92
+          }
+        },
+        "config_dimensions_positive": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_room_bounds_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_nested_bounds_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_corridor_widths_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_door_compatible": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_aspect_ratio_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_probabilities_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_loop_type_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "metric_flags": {
+        "config_metric_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "l_ref": 15.0
+          }
+        },
+        "config_metric_references_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "quality_flags": {
+        "config_quality_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "min_choke_ratio": 0.05,
+            "max_choke_ratio": 0.3,
+            "max_funnel_exp": 0.6,
+            "max_los_risk": 0.85,
+            "max_room_elongation": 0.65,
+            "min_spatial_complexity": 0.1,
+            "min_corridor_coherence": 0.3,
+            "max_circulation": 0.35
+          }
+        },
+        "config_quality_thresholds_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_choke_range_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "valid_config": true,
+      "valid_metric_config": true,
+      "valid_quality_config": true,
+      "meets_door_reference_0813": true,
+      "door_reference_m": 0.8128
+    },
+    "structure": {
+      "flags": {
+        "structure_geometry_nonempty": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_geometry_finite": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_dimensions_positive": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_within_map": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_door_references": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_connected": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_door_clearance": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_room_sizes": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_grid_aligned": {
+          "value": true,
+          "active": true,
+          "details": {
+            "tolerance_m": 0.001
+          }
+        },
+        "structure_trunk_requirement": {
+          "value": false,
+          "active": true,
+          "details": null
+        },
+        "structure_cycle_requirement": {
+          "value": true,
+          "active": true,
+          "details": {
+            "beta": 1
+          }
+        },
+        "structure_dominant_requirement": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_nested_requirement": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "technical_flags": {
+        "structure_geometry_nonempty": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_geometry_finite": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_dimensions_positive": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_within_map": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_door_references": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_connected": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_door_clearance": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "layout_profile_flags": {
+        "structure_room_sizes": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_grid_aligned": {
+          "value": true,
+          "active": true,
+          "details": {
+            "tolerance_m": 0.001
+          }
+        },
+        "structure_trunk_requirement": {
+          "value": false,
+          "active": true,
+          "details": null
+        },
+        "structure_cycle_requirement": {
+          "value": true,
+          "active": true,
+          "details": {
+            "beta": 1
+          }
+        },
+        "structure_dominant_requirement": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_nested_requirement": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "valid_structure": true,
+      "meets_layout_profile": false,
+      "profile": {
+        "require_trunk_corridor": true,
+        "require_cycle": true,
+        "require_dominant_room": true,
+        "require_nested_room": true
+      },
+      "diagnostics": {
+        "node_count": 5,
+        "edge_count": 5,
+        "components": 1,
+        "beta": 1,
+        "choke_count": 1,
+        "total_units": 5,
+        "choke_ratio": 0.2
+      }
+    },
+    "quality": {
+      "flags": {
+        "quality_funnel_exposure": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.0,
+            "threshold": 0.6
+          }
+        },
+        "quality_los_risk": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.0,
+            "threshold": 0.85
+          }
+        },
+        "quality_room_elongation": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.031818181818181836,
+            "threshold": 0.65
+          }
+        },
+        "quality_circulation": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.0,
+            "threshold": 0.35
+          }
+        },
+        "quality_spatial_complexity": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.6,
+            "threshold": 0.1
+          }
+        },
+        "quality_corridor_coherence": {
+          "value": null,
+          "active": true,
+          "details": {
+            "value": null,
+            "threshold": 0.3
+          }
+        },
+        "quality_choke_ratio": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.2,
+            "threshold": [
+              0.05,
+              0.3
+            ]
+          }
+        }
+      },
+      "profile": {
+        "quality_funnel_exposure": {
+          "source_metric": "_raw_funnel_exp",
+          "mode": "max",
+          "threshold": 0.6
+        },
+        "quality_los_risk": {
+          "source_metric": "_raw_los_risk",
+          "mode": "max",
+          "threshold": 0.85
+        },
+        "quality_room_elongation": {
+          "source_metric": "_raw_elongation",
+          "mode": "max",
+          "threshold": 0.65
+        },
+        "quality_circulation": {
+          "source_metric": "e_space_ratio",
+          "derived_value": "1 - e_space_ratio",
+          "mode": "max",
+          "threshold": 0.35
+        },
+        "quality_spatial_complexity": {
+          "source_metric": "m_spatial_complexity",
+          "mode": "min",
+          "threshold": 0.1
+        },
+        "quality_corridor_coherence": {
+          "source_metric": "e_corridor_coherence",
+          "mode": "min",
+          "threshold": 0.3
+        },
+        "quality_choke_ratio": {
+          "source_metric": "structure_choke_ratio",
+          "mode": "range",
+          "threshold": [
+            0.05,
+            0.3
+          ]
+        }
+      },
+      "role": "exploratory_calibrated_profile",
+      "quality_evaluable": false,
+      "meets_exploratory_quality_profile": null,
+      "meets_quality_profile": null
+    },
+    "scenario": {
+      "enabled": false,
+      "evaluable": true,
+      "pass": true,
+      "reason": "No scenario requested."
+    },
+    "metrics": {
+      "m_longitudinal_visibility_proxy": 0.0,
+      "m_geometric_exposure_index": 0.010606060606060612,
+      "m_topological_composite_index": 0.44166666666666665,
+      "m_alignment_diversity": 0.6,
+      "e_useful_area_ratio": 1.0,
+      "e_branch_trunk_connection": null,
+      "m_combat_exposure": 0.010606060606060612,
+      "m_topological_complexity": 0.44166666666666665,
+      "m_spatial_complexity": 0.6,
+      "m_cycle_complexity": 0.125,
+      "m_choke_pressure": 0.09444444444444446,
+      "m_repair_burden": null,
+      "m_structural_additions": 2,
+      "e_space_ratio": 1.0,
+      "e_corridor_coherence": null,
+      "rooms": 5,
+      "corridors": 0,
+      "doors": 5,
+      "_raw_funnel_exp": 0.0,
+      "_raw_funnel_exp_geom": 0.0,
+      "_raw_funnel_count_geom": 0,
+      "_raw_funnel_count_los": 0,
+      "_raw_los_risk": 0.0,
+      "_raw_elongation": 0.031818181818181836,
+      "_raw_mean_depth": 1.6,
+      "_raw_norm_depth": 0.30000000000000004,
+      "_raw_graph_diameter": 3,
+      "_raw_between_max": 0.5833333333333333,
+      "_raw_choke_pressure_max": 0.19444444444444445,
+      "_raw_geo_choke_count": 0,
+      "_raw_cycle_count": 1,
+      "_raw_repair_burden": null,
+      "_raw_rejection_ratio": 0.0,
+      "_raw_trunk_count": 0,
+      "_raw_branch_count": 0
+    },
+    "radar_evaluable": false,
+    "radar_role": "exploratory_visual_summary",
+    "radar_axes": {
+      "exposure_balance": null,
+      "topological_complexity": null,
+      "spatial_richness": null,
+      "corridor_coherence": null
+    },
+    "radar_profile_seed": null,
+    "penalized_score_seed": null,
+    "calculation_routes": {
+      "m_los_risk": "length_and_raycast",
+      "m_funnel_exposure": "aligned_doors_with_raycast",
+      "e_branch_trunk_connection": "not_applicable_no_branches",
+      "m_combat_exposure": "equal_weight_components",
+      "m_choke_pressure": "betweenness_redundancy_clearance",
+      "m_repair_burden": "not_applicable_zero_denominator"
+    },
+    "evaluation_errors": [
+      {
+        "stage": "metrics",
+        "name": "e_branch_trunk_connection",
+        "error_type": "MetricNotApplicable",
+        "message": "No branch corridors are available for the denominator.",
+        "calculation_path": "metrics_core.calculate_metrics",
+        "affected_metrics": [
+          "e_branch_trunk_connection",
+          "e_corridor_coherence"
+        ]
+      },
+      {
+        "stage": "metrics",
+        "name": "m_repair_burden",
+        "error_type": "MetricNotApplicable",
+        "message": "No normal, forced, or emergency doors are available.",
+        "calculation_path": "metrics_core.RepairBurden.compute_repair_burden",
+        "affected_metrics": [
+          "m_repair_burden"
+        ]
+      },
+      {
+        "stage": "quality",
+        "name": "e_branch_trunk_connection",
+        "error_type": "MetricNotEvaluable",
+        "message": "Metric is null, missing, or non-finite.",
+        "calculation_path": "not_applicable_no_branches",
+        "affected_metrics": [
+          "e_branch_trunk_connection"
+        ]
+      }
+    ],
+    "deprecated_aliases": {
+      "valid_computational": true,
+      "valid_all": 1,
+      "is_valid": true,
+      "valid_c8": null,
+      "warning": "Use valid_technical, meets_layout_profile, and meets_exploratory_quality_profile; aliases are retained only for migration."
+    }
+  },
+  "metrics": {
+    "m_longitudinal_visibility_proxy": 0.0,
+    "m_geometric_exposure_index": 0.010606060606060612,
+    "m_topological_composite_index": 0.44166666666666665,
+    "m_alignment_diversity": 0.6,
+    "e_useful_area_ratio": 1.0,
+    "e_branch_trunk_connection": null,
+    "m_combat_exposure": 0.010606060606060612,
+    "m_topological_complexity": 0.44166666666666665,
+    "m_spatial_complexity": 0.6,
+    "m_cycle_complexity": 0.125,
+    "m_choke_pressure": 0.09444444444444446,
+    "m_repair_burden": null,
+    "m_structural_additions": 2,
+    "e_space_ratio": 1.0,
+    "e_corridor_coherence": null,
+    "rooms": 5,
+    "corridors": 0,
+    "doors": 5,
+    "_raw_funnel_exp": 0.0,
+    "_raw_funnel_exp_geom": 0.0,
+    "_raw_funnel_count_geom": 0,
+    "_raw_funnel_count_los": 0,
+    "_raw_los_risk": 0.0,
+    "_raw_elongation": 0.031818181818181836,
+    "_raw_mean_depth": 1.6,
+    "_raw_norm_depth": 0.30000000000000004,
+    "_raw_graph_diameter": 3,
+    "_raw_between_max": 0.5833333333333333,
+    "_raw_choke_pressure_max": 0.19444444444444445,
+    "_raw_geo_choke_count": 0,
+    "_raw_cycle_count": 1,
+    "_raw_repair_burden": null,
+    "_raw_rejection_ratio": 0.0,
+    "_raw_trunk_count": 0,
+    "_raw_branch_count": 0
+  },
+  "radar_axes": {
+    "exposure_balance": null,
+    "topological_complexity": null,
+    "spatial_richness": null,
+    "corridor_coherence": null
+  },
+  "rooms": [
+    {
+      "id": 0,
+      "x": 0.0,
+      "y": 0.0,
+      "w": 10.0,
+      "h": 10.0,
+      "room_type": "dominant"
+    },
+    {
+      "id": 1,
+      "x": 10.0,
+      "y": 0.0,
+      "w": 10.0,
+      "h": 10.0,
+      "room_type": "normal"
+    },
+    {
+      "id": 2,
+      "x": 0.0,
+      "y": 10.0,
+      "w": 10.0,
+      "h": 10.0,
+      "room_type": "normal"
+    },
+    {
+      "id": 3,
+      "x": 10.0,
+      "y": 10.0,
+      "w": 10.0,
+      "h": 10.0,
+      "room_type": "normal"
+    },
+    {
+      "id": 4,
+      "x": 6.300000000000001,
+      "y": 10.0,
+      "w": 3.7,
+      "h": 4.4,
+      "nested": true,
+      "host_id": 2
+    }
+  ],
+  "corridors": [],
+  "doors": [
+    {
+      "room_id": 0,
+      "wall": "right",
+      "axis": "y",
+      "pos": 5.0,
+      "x": 10.0,
+      "y": 5.0,
+      "type": "interior",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        10.0,
+        4.5935
+      ],
+      "p1": [
+        10.0,
+        5.4065
+      ],
+      "id": "D_y_10.000_4.593_10.000_5.407",
+      "room_ids": [
+        0,
+        1
+      ]
+    },
+    {
+      "room_id": 0,
+      "wall": "top",
+      "axis": "x",
+      "pos": 5.0,
+      "x": 5.0,
+      "y": 10.0,
+      "type": "interior",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        4.5935,
+        10.0
+      ],
+      "p1": [
+        5.4065,
+        10.0
+      ],
+      "id": "D_x_4.593_10.000_5.407_10.000",
+      "room_ids": [
+        0,
+        2
+      ]
+    },
+    {
+      "room_id": 1,
+      "wall": "top",
+      "axis": "x",
+      "pos": 15.0,
+      "x": 15.0,
+      "y": 10.0,
+      "type": "interior",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        14.5935,
+        10.0
+      ],
+      "p1": [
+        15.4065,
+        10.0
+      ],
+      "id": "D_x_14.594_10.000_15.406_10.000",
+      "room_ids": [
+        1,
+        3
+      ]
+    },
+    {
+      "room_id": 2,
+      "wall": "right",
+      "axis": "y",
+      "pos": 15.0,
+      "x": 10.0,
+      "y": 15.0,
+      "type": "interior",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        10.0,
+        14.5935
+      ],
+      "p1": [
+        10.0,
+        15.4065
+      ],
+      "id": "D_y_10.000_14.594_10.000_15.406",
+      "room_ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "room_id": 4,
+      "wall": "top",
+      "axis": "x",
+      "x": 8.15,
+      "y": 14.4,
+      "pos": 8.15,
+      "type": "interior",
+      "forced": true,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        7.7435,
+        14.4
+      ],
+      "p1": [
+        8.5565,
+        14.4
+      ],
+      "id": "D_x_7.744_14.400_8.556_14.400",
+      "room_ids": [
+        2,
+        4
+      ]
+    }
+  ],
+  "funnel_events": [],
+  "funnel_summary": {},
+  "push_points": []
+}

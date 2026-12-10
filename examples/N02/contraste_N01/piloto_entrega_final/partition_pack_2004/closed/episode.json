@@ -1,0 +1,75 @@
+{
+    "caseId": "partition_pack_2004",
+    "inputSha256": "587dc56aaa21cecdb99e54ce9824701996d6eec350c9d2a493592cab2967d3b7",
+    "mapId": "c01comparison_partition_pack_2004",
+    "revision": "known_map_mobile_observer_r1_1_20261209",
+    "doorState": "closed_control",
+    "status": "no_discrete_path",
+    "failure": "",
+    "admitted": true,
+    "endpointsFound": true,
+    "pathFound": false,
+    "executionAttempted": false,
+    "success": false,
+    "observationRecorded": false,
+    "referenceVisible": false,
+    "inField": true,
+    "metricAvailability": "Lengths/duration require executionAttempted; plannedLength requires pathFound. Derived tables use null otherwise. RGB acquisition does not imply visible reference.",
+    "seed": 2004,
+    "startRoom": 1,
+    "goalRoom": 2,
+    "gridWidth": 100,
+    "gridHeight": 100,
+    "freeNodes": 7883,
+    "expanded": 1748,
+    "steps": 0,
+    "lateralContacts": 0,
+    "penetrations": 0,
+    "supportLosses": 0,
+    "radius": 0.20000000298023225,
+    "height": 0.699999988079071,
+    "cell": 0.20000000298023225,
+    "speed": 0.800000011920929,
+    "dt": 0.03333333507180214,
+    "plannedLength": 0.0,
+    "executedLength": 0.0,
+    "simulatedSeconds": 0.0,
+    "goalError": 15.201315879821778,
+    "start": {
+        "x": 13.100000381469727,
+        "y": 0.12999999523162843,
+        "z": 2.9000000953674318
+    },
+    "goal": {
+        "x": 4.900000095367432,
+        "y": 0.12999999523162843,
+        "z": 15.699999809265137
+    },
+    "finalPosition": {
+        "x": 13.100000381469727,
+        "y": 0.12999999523162843,
+        "z": 2.9000000953674318
+    },
+    "cameraPosition": {
+        "x": 13.100000381469727,
+        "y": 0.6800000071525574,
+        "z": 2.9800000190734865
+    },
+    "reference": {
+        "x": 3.0,
+        "y": 1.649999976158142,
+        "z": 2.880000114440918
+    },
+    "referenceId": "A",
+    "firstCollider": "Wall_right_edge_10.000_3_V_0.00_4.39",
+    "sensorImage": "sensor.png",
+    "overviewImage": "overview.png",
+    "path": [],
+    "trajectory": [
+        {
+            "x": 13.100000381469727,
+            "y": 0.12999999523162843,
+            "z": 2.9000000953674318
+        }
+    ]
+}

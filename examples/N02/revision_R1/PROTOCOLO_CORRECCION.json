@@ -1,0 +1,23 @@
+{
+  "revision": "N02-R1-20261210",
+  "date": "2026-12-10",
+  "original_protocol": "output\\navegabilidad_N02_20261209\\PROTOCOLO_N02.json",
+  "nature": "Corrección posterior de implementación y precisión terminológica. No es una ejecución prospectiva nueva.",
+  "changes": [
+    "Componentes de cuatro vecinos, equivalentes a A* de ocho vecinos sin cortar esquinas.",
+    "El indicador de habitaciones mide permanencia en la componente principal; no rutas alternativas desde un origen fijo."
+  ],
+  "unchanged": [
+    "90 JSON",
+    "diámetros",
+    "margen",
+    "retículas",
+    "semillas bootstrap",
+    "A*",
+    "reglas geométricas",
+    "casos históricos",
+    "C01",
+    "N01"
+  ],
+  "input_folder": "output\\navegabilidad_N02_20261209\\entradas"
+}

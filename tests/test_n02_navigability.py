@@ -1,4 +1,6 @@
 import unittest
+from itertools import combinations
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -23,6 +25,31 @@ SHARED = {"id": "d1", "type": "normal", "axis": "y", "x": 4.0, "y": 2.0, "wall":
 
 
 class N02GeometryTests(unittest.TestCase):
+    def test_diagonal_contact_does_not_connect_components_or_astar(self):
+        mask = np.array([[True, False], [False, True]])
+        labels, count = n02.label_admissible(mask)
+        self.assertEqual(count, 2)
+        self.assertNotEqual(labels[0, 0], labels[1, 1])
+        self.assertIsNone(n02.astar(mask, (0, 0), (1, 1), 1.0))
+
+    def test_components_and_astar_agree_for_every_two_by_two_mask(self):
+        # Enumera todas las configuraciones locales, también las esquinas
+        # bloqueadas que originaron la revisión.
+        for bits in range(16):
+            mask = np.array([bool(bits & (1 << k)) for k in range(4)]).reshape(2, 2)
+            labels, _ = n02.label_admissible(mask)
+            for a, b in combinations(map(tuple, np.argwhere(mask)), 2):
+                with self.subTest(bits=bits, a=a, b=b):
+                    self.assertEqual(labels[a] == labels[b], n02.astar(mask, a, b, 1.0) is not None)
+
+    def test_max_diameter_cannot_bridge_diagonal_only_rooms(self):
+        room_a = np.array([[True, False], [False, False]])
+        room_b = np.array([[False, False], [False, True]])
+        L = SimpleNamespace(clearance=np.array([[0.5, -1.0], [-1.0, 0.5]]),
+                            room_masks=[room_a, room_b])
+        self.assertEqual(n02.components_touch(L, L.clearance >= 0.1, [0, 1])[0], 1)
+        self.assertEqual(n02.max_diameter(L, [0, 1]), 0.0)
+
     def test_door_passes_small_but_not_wide_agent(self):
         L = n02.Layout(layout([SHARED]))
         pair = (0, 1)

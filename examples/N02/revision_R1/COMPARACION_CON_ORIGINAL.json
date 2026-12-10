@@ -1,0 +1,81 @@
+{
+  "navegabilidad": {
+    "rows": 360,
+    "differences": [
+      {
+        "case": [
+          "partition_pack_2012",
+          "",
+          "0.3"
+        ],
+        "field": "max_diameter_all_m",
+        "before": "0.4283",
+        "after": "0.3997"
+      },
+      {
+        "case": [
+          "partition_pack_2012",
+          "",
+          "0.5"
+        ],
+        "field": "max_diameter_all_m",
+        "before": "0.4283",
+        "after": "0.3997"
+      },
+      {
+        "case": [
+          "partition_pack_2012",
+          "",
+          "0.7"
+        ],
+        "field": "max_diameter_all_m",
+        "before": "0.4283",
+        "after": "0.3997"
+      }
+    ]
+  },
+  "puertas": {
+    "rows": 3052,
+    "differences": []
+  },
+  "resumen_puertas": {
+    "rows": 180,
+    "differences": []
+  },
+  "estadisticas_navegabilidad": [
+    {
+      "field": "/per_method/partition_pack/max_diameter_all_range_m",
+      "before": [
+        0.4283,
+        0.69
+      ],
+      "after": [
+        0.3997,
+        0.69
+      ]
+    }
+  ],
+  "estadisticas_puertas": [],
+  "sensibilidad": [
+    {
+      "field": "/0.025/bsp_baseline_2000",
+      "before": 0.3268,
+      "after": 0.3176
+    },
+    {
+      "field": "/0.025/partition_pack_2012",
+      "before": 0.4369,
+      "after": 0.4242
+    },
+    {
+      "field": "/0.05/partition_pack_2012",
+      "before": 0.4283,
+      "after": 0.3997
+    }
+  ],
+  "field_renames": {
+    "habitaciones_con_alternativa": "habitaciones_persistentes_componente_principal",
+    "frac_habitaciones_con_alternativa": "frac_habitaciones_persistentes_componente_principal",
+    "planos_con_alguna_alternativa": "planos_con_habitaciones_persistentes"
+  }
+}

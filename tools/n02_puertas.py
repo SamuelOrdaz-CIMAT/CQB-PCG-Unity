@@ -8,8 +8,10 @@ circular de 0.30 m y de 0.50 m sigue alcanzando todas las habitaciones.
 Por distribución se calculan:
 - puertas críticas: proporción de puertas cuyo cierre deja alguna habitación
   fuera de la componente principal;
-- habitaciones con acceso alternativo: proporción de habitaciones que siguen
-  alcanzables cualquiera que sea la puerta cerrada.
+- habitaciones persistentes en la componente principal: proporción de
+  habitaciones que pertenecen a esa componente ante cada cierre individual.
+  No mide rutas alternativas desde un origen fijo. Si hay empate entre
+  componentes principales, ninguna habitación cuenta como persistente.
 
 Sólo entran las distribuciones que con todas las puertas abiertas alcanzan
 todas sus habitaciones con ese diámetro. El agente no abre puertas.
@@ -26,7 +28,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy import ndimage
 
 from tools import n02_navegabilidad as n02
 
@@ -45,14 +46,14 @@ def sin_puerta(data, clave):
     return out
 
 
-def habitaciones_alcanzables(L, diametro):
+def habitaciones_componente_principal(L, diametro):
     """Habitaciones que tocan la componente admisible que toca más habitaciones.
 
     Si dos componentes empatan en número de habitaciones no hay componente
     principal y ninguna habitación cuenta como alcanzable (criterio conservador).
     """
     mask = n02.admissible(L, diametro)
-    lab, _ = ndimage.label(mask, structure=n02.EIGHT)
+    lab, _ = n02.label_admissible(mask)
     toca = [set(np.unique(lab[m & mask]).tolist()) - {0} for m in L.room_masks]
     cuenta = {}
     for s in toca:
@@ -71,13 +72,13 @@ def analizar(data):
     """Filas por puerta y por diámetro, y resumen por distribución."""
     L = n02.Layout(data)
     n = len(L.rooms)
-    base = {D: habitaciones_alcanzables(L, D) for D in DIAMETROS}
+    base = {D: habitaciones_componente_principal(L, D) for D in DIAMETROS}
     claves = [_clave(d) for d in L.doors]
     por_puerta, perdidas = [], {D: [set() for _ in claves] for D in DIAMETROS}
     for j, k in enumerate(claves):
         Lk = n02.Layout(sin_puerta(data, k))
         for D in DIAMETROS:
-            alc = habitaciones_alcanzables(Lk, D)
+            alc = habitaciones_componente_principal(Lk, D)
             perdidas[D][j] = base[D] - alc
             por_puerta.append({"puerta": k, "tipo": L.doors[j].get("type"), "diametro_m": D,
                                "habitaciones_perdidas": len(perdidas[D][j]), "critica": bool(perdidas[D][j])})
@@ -91,7 +92,8 @@ def analizar(data):
         nunca = set(range(n)).difference(*perdidas[D]) if perdidas[D] else set(range(n))
         resumen[D] = {"incluida": True, "habitaciones": n, "puertas": len(claves), "puertas_criticas": criticas,
                       "frac_puertas_criticas": round(criticas / len(claves), 4),
-                      "habitaciones_con_alternativa": len(nunca), "frac_habitaciones_con_alternativa": round(len(nunca) / n, 4)}
+                      "habitaciones_persistentes_componente_principal": len(nunca),
+                      "frac_habitaciones_persistentes_componente_principal": round(len(nunca) / n, 4)}
     return por_puerta, resumen
 
 
@@ -126,13 +128,14 @@ def ejecutar(n02_dir, salida):
         grupos = {a: [r for r in filas_plano if r["algoritmo"] == a and r["diametro_m"] == D and r["incluida"]] for a in algs}
         for a, g in grupos.items():
             pc = [r["frac_puertas_criticas"] for r in g]
-            ha = [r["frac_habitaciones_con_alternativa"] for r in g]
+            ha = [r["frac_habitaciones_persistentes_componente_principal"] for r in g]
             res["por_metodo"].setdefault(a, {})[clave_d] = {
                 "n_planos": len(g),
                 "puertas": int(sum(r["puertas"] for r in g)), "puertas_criticas": int(sum(r["puertas_criticas"] for r in g)),
                 "frac_puertas_criticas_media": round(n02.mean(pc), 4), "frac_puertas_criticas_ic95": n02.boot(pc, n02.mean, rng, B),
-                "frac_habitaciones_con_alternativa_media": round(n02.mean(ha), 4), "frac_habitaciones_con_alternativa_ic95": n02.boot(ha, n02.mean, rng, B),
-                "planos_con_alguna_alternativa": sum(1 for r in g if r["habitaciones_con_alternativa"] > 0),
+                "frac_habitaciones_persistentes_componente_principal_media": round(n02.mean(ha), 4),
+                "frac_habitaciones_persistentes_componente_principal_ic95": n02.boot(ha, n02.mean, rng, B),
+                "planos_con_habitaciones_persistentes": sum(1 for r in g if r["habitaciones_persistentes_componente_principal"] > 0),
                 "planos_sin_puertas_criticas": sum(1 for r in g if r["puertas_criticas"] == 0),
             }
         for i, a in enumerate(algs):
@@ -140,13 +143,16 @@ def ejecutar(n02_dir, salida):
                 ga, gb = grupos[a], grupos[b]
                 res["diferencias"].setdefault(f"{a} - {b}", {})[clave_d] = {
                     "frac_puertas_criticas_dif_ic95": n02.boot_diff([r["frac_puertas_criticas"] for r in ga], [r["frac_puertas_criticas"] for r in gb], n02.mean, rng, B),
-                    "frac_habitaciones_con_alternativa_dif_ic95": n02.boot_diff([r["frac_habitaciones_con_alternativa"] for r in ga],
-                                                                                 [r["frac_habitaciones_con_alternativa"] for r in gb], n02.mean, rng, B),
+                    "frac_habitaciones_persistentes_componente_principal_dif_ic95": n02.boot_diff(
+                        [r["frac_habitaciones_persistentes_componente_principal"] for r in ga],
+                        [r["frac_habitaciones_persistentes_componente_principal"] for r in gb], n02.mean, rng, B),
                 }
     res["procedencia"] = {"script": "tools/n02_puertas.py", "script_sha256": n02.sha(__file__), "geometria": "tools/n02_navegabilidad.py",
                           "geometria_sha256": n02.sha(n02.__file__), "python": sys.version.split()[0], "platform": platform.platform(),
                           "numpy": np.__version__, "diametros_m": list(DIAMETROS), "bootstrap": {"B": B, "semilla": SEMILLA, "estadistico": "media"},
-                          "declaracion": "Análisis posterior a los resultados de N02, definido el 10 de diciembre de 2026; no modifica ninguna cifra anterior."}
+                          "connectivity_revision": n02.CONNECTIVITY_REVISION,
+                          "room_metric": "Permanencia en la componente que toca más habitaciones ante todos los cierres individuales; sin origen fijo y sin acreditar rutas alternativas.",
+                          "declaracion": "Revisión posterior N02-R1 del 10 de diciembre de 2026. Reconcilia conectividad con A* y precisa el nombre del indicador; conserva la ejecución original de N02."}
     (salida / "RESULTADOS_PUERTAS.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return res
 

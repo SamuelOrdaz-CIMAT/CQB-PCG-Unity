@@ -1,0 +1,34 @@
+{
+  "revision": "N02-R1-20261210",
+  "status": "checked",
+  "inputs": 90,
+  "original_N02_unchanged": true,
+  "historical_sweep_unchanged": true,
+  "numeric_differences": {
+    "navegabilidad": 3,
+    "puertas": 0,
+    "resumen_puertas": 0,
+    "estadisticas_navegabilidad": 1,
+    "estadisticas_puertas": 0,
+    "sensibilidad": 3
+  },
+  "tests": {
+    "returncode": 0,
+    "log": "pruebas.txt"
+  },
+  "files": {
+    "COMPARACION_CON_ORIGINAL.json": "06a796950cedb608a9de3a1bb2d02f2cf9ffba9b92721125820ee4eabcc7dceb",
+    "ENTRADAS_ORIGINALES.json": "689da33bfaa56d25afbd3a6bddc3da52c09d1b973f0edb100a4674cb0feb48c7",
+    "navegabilidad.log": "ee41e1974092ec12da233c1a4190d682b0a03cf7655cb8744057765774e60364",
+    "PROTOCOLO_CORRECCION.json": "c2cf3be5c748da3d397f0f3459a8d031480adfd1799b5fb0154a653c2d133144",
+    "pruebas.txt": "3abd67fb1f75bf80706f487d0154dde22f713ec542aa3e27acd30ce23ed06a86",
+    "puertas.log": "8e43ad689aee361563fd787e315aaf104f78c02a31935390521c869b02e81586",
+    "puertas_cerradas\\puertas_por_cierre.csv": "d69e0dc144bf60a148085f78afdc9f89d5928778b8772481a76ab5fd60d9529c",
+    "puertas_cerradas\\RESULTADOS_PUERTAS.json": "eae776d0aa9ea96a5dbe3167f5374cb6fba589f205db32707b0ff90d6748e315",
+    "puertas_cerradas\\resumen_por_plano.csv": "d091a013cfd12207e0ddeb79eb2fdf0274e8902b5df911f00b4ee69d512b90e8",
+    "resultados\\DIAGNOSTICO_PEORES_CASOS_POSTERIOR.json": "7df537ebabff492aa833eca6740df276ad79c2fe3a0c29ce497c421ba054d0ce",
+    "resultados\\RESULTADOS_N02.json": "e25c9d8132e5d19b2f008c363a476c59c7489b7a933012df41a5f1cc615a5075",
+    "resultados\\resultados_por_plano.csv": "39479ed2ce2f8c97ba1a57f07ad991c2182258a242fcd84595b7734680c4f882",
+    "resultados\\SENSIBILIDAD_RETICULA_POSTERIOR.json": "9288f1378c4bb6a9219c9c30f3a03a2ea25d7b81bf6bfe9eaab9fd5339ee3c40"
+  }
+}

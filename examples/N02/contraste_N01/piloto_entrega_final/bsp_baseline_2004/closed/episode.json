@@ -1,0 +1,75 @@
+{
+    "caseId": "bsp_baseline_2004",
+    "inputSha256": "fdb4493a1031b11bf2d6277ba6757baa35587ec8b0cc8496beed985dce746ce0",
+    "mapId": "c01comparison_bsp_baseline_2004",
+    "revision": "known_map_mobile_observer_r1_1_20261209",
+    "doorState": "closed_control",
+    "status": "no_discrete_path",
+    "failure": "",
+    "admitted": true,
+    "endpointsFound": true,
+    "pathFound": false,
+    "executionAttempted": false,
+    "success": false,
+    "observationRecorded": false,
+    "referenceVisible": true,
+    "inField": true,
+    "metricAvailability": "Lengths/duration require executionAttempted; plannedLength requires pathFound. Derived tables use null otherwise. RGB acquisition does not imply visible reference.",
+    "seed": 2004,
+    "startRoom": 0,
+    "goalRoom": 15,
+    "gridWidth": 100,
+    "gridHeight": 100,
+    "freeNodes": 6636,
+    "expanded": 268,
+    "steps": 0,
+    "lateralContacts": 0,
+    "penetrations": 0,
+    "supportLosses": 0,
+    "radius": 0.20000000298023225,
+    "height": 0.699999988079071,
+    "cell": 0.20000000298023225,
+    "speed": 0.800000011920929,
+    "dt": 0.03333333507180214,
+    "plannedLength": 0.0,
+    "executedLength": 0.0,
+    "simulatedSeconds": 0.0,
+    "goalError": 23.61779022216797,
+    "start": {
+        "x": 1.3000000715255738,
+        "y": 0.12999999523162843,
+        "z": 1.3000000715255738
+    },
+    "goal": {
+        "x": 18.100000381469728,
+        "y": 0.12999999523162843,
+        "z": 17.899999618530275
+    },
+    "finalPosition": {
+        "x": 1.3000000715255738,
+        "y": 0.12999999523162843,
+        "z": 1.3000000715255738
+    },
+    "cameraPosition": {
+        "x": 1.3000000715255738,
+        "y": 0.6800000071525574,
+        "z": 1.380000114440918
+    },
+    "reference": {
+        "x": 2.200000047683716,
+        "y": 1.649999976158142,
+        "z": 2.0
+    },
+    "referenceId": "A",
+    "firstCollider": "Soldier_A",
+    "sensorImage": "sensor.png",
+    "overviewImage": "overview.png",
+    "path": [],
+    "trajectory": [
+        {
+            "x": 1.3000000715255738,
+            "y": 0.12999999523162843,
+            "z": 1.3000000715255738
+        }
+    ]
+}

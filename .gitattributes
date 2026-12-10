@@ -7,3 +7,4 @@
 *.asset text eol=lf
 *.csv -text
 *.png binary
+examples/N02/** -text

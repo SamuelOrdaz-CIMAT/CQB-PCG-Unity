@@ -5,6 +5,8 @@
 <p align="center">
   <a href="https://github.com/SamuelOrdaz-CIMAT/CQB-PCG-Unity/releases/latest"><b>⬇ Descargar la versión portable para Windows</b></a>
   ·
+  <a href="#video-de-demostración">Video</a>
+  ·
   <a href="#inicio-rápido">Inicio rápido</a>
   ·
   <a href="#resultados-principales">Resultados</a>
@@ -17,7 +19,7 @@
 <p align="center">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="Unity" src="https://img.shields.io/badge/Unity-2022.3.62f3-222222?logo=unity&logoColor=white">
-  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-82%20OK-59A14F">
+  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-87%20OK-59A14F">
   <img alt="Contrato" src="https://img.shields.io/badge/contrato%20de%20evaluaci%C3%B3n-3.0-4C78A8">
   <img alt="Plataforma" src="https://img.shields.io/badge/Windows-portable-E15759?logo=windows&logoColor=white">
 </p>
@@ -45,6 +47,7 @@ planifica y ejecuta rutas sobre ellas.
 
 ## Contenido
 
+- [Video de demostración](#video-de-demostración)
 - [Vista rápida](#vista-rápida)
 - [Inicio rápido](#inicio-rápido)
 - [Flujo del sistema](#flujo-del-sistema)
@@ -57,6 +60,21 @@ planifica y ejecuta rutas sobre ellas.
 - [Alcance](#alcance)
 - [Cómo citar](#cómo-citar)
 - [Licencia y recursos](#licencia-y-recursos)
+
+---
+
+## Video de demostración
+
+<p align="center">
+  <a href="docs/video/DEMO_FLUJO_CQB.mp4"><img src="docs/video/PORTADA_DEMO_FLUJO_CQB.png" alt="Portada del video: del plano a Unity" width="100%"></a>
+</p>
+<p align="center"><sub><a href="docs/video/DEMO_FLUJO_CQB.mp4"><b>▶ Ver el video</b></a> (4 min 16 s, MP4, 12 MB, sin audio)</sub></p>
+
+Un plano real recorre todo el flujo: reglas de Shape Grammar, colocación de puertas,
+validez técnica y métricas espaciales, JSON, escena de Unity, identificación y disparo
+simulado y un agente con A*. Después se generan planos nuevos desde Unity, nueve semillas
+distintas, planos de 50 y 80 m, la comparación de las tres implementaciones y su validez
+técnica en 100 semillas por tamaño.
 
 ---
 
@@ -108,7 +126,7 @@ Si Windows muestra «Windows protegió su PC», elige *Más información → Eje
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.\.venv\Scripts\python.exe -B -m unittest discover -s tests      # 82 pruebas
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests      # 87 pruebas
 .\.venv\Scripts\python.exe tools/run_api.py                       # http://127.0.0.1:5000
 ```
 
@@ -192,7 +210,14 @@ el espacio libre para robots de 0.30, 0.50 y 0.70 m. Resultados:
   implementaciones. Partition-Pack tiene más puertas críticas (9.7 % por plano,
   frente a 2.4 % de Binary Space Partitioning y 4.4 % de Shape Grammar); casi
   todas son la única entrada de una habitación. Resultados en
-  [`examples/N02/puertas_cerradas/`](examples/N02/puertas_cerradas/).
+  [`examples/N02/revision_R1/puertas_cerradas/`](examples/N02/revision_R1/puertas_cerradas/).
+
+**Revisión N02-R1 (10 dic. 2026).** La conectividad se calcula sin contacto sólo
+diagonal, igual que A* sin cortar esquinas, y el indicador de habitaciones describe
+la permanencia en la componente principal. Sobre los mismos 90 JSON cambiaron tres
+diámetros mínimos (el mayor cambio, 0.4283 → 0.3997 m); las tasas, las rutas y los
+resúmenes del cierre de puertas se conservan. Original, revisión y comparación en
+[`examples/N02/`](examples/N02/LEEME.md).
 
 A* es completo en un grafo finito: si existe una ruta en la retícula, la encuentra.
 Por eso que un plano sea navegable depende del plano y no del planificador.
@@ -255,9 +280,9 @@ ruta de salida en la variable de entorno `CQB_N01_BUILD`.
 | Figuras en tercias por tamaño de mapa | `python tools/figuras_tercias.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv <carpeta>` |
 | Estudio C01 | `python tools/c01_study.py run --output <carpeta> --unity "<ruta>/Unity.exe"` |
 | Estudio N01 | `python tools/n01_study.py --unity "<ruta>/Unity.exe" --output <carpeta>` |
-| Navegabilidad N02 (unos 2 min; reproduce `examples/N02/resultados/`) | `python tools/n02_navegabilidad.py --inputs examples/N02/entradas --output <carpeta>` |
-| Cierre de una puerta a la vez (unos 3 min; reproduce `examples/N02/puertas_cerradas/`) | `python -B -m tools.n02_puertas --n02 examples/N02 --output <carpeta>` |
-| Comparación con varios criterios | `python tools/criterios_multiples.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv examples/N02/entradas <salida.json>` |
+| Navegabilidad N02-R1 (reproduce `examples/N02/revision_R1/`) | `python -B -m tools.reconcile_n02_revision --original examples/N02/original --n01 examples/N02/contraste_N01/RESULTADOS_N01.json --output <carpeta>` |
+| Cierre de una puerta a la vez (unos 3 min) | `python -B -m tools.n02_puertas --n02 examples/N02/original --output <carpeta>` |
+| Comparación con varios criterios | `python tools/criterios_multiples.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv examples/N02/original/entradas <salida.json>` |
 | Servidor portable | `python -m PyInstaller --onedir --name ServidorPlanos --paths . --collect-submodules generators --collect-submodules utils tools/servidor_portable.py` |
 
 Las herramientas se describen en [tools/LEEME_HERRAMIENTAS.md](tools/LEEME_HERRAMIENTAS.md).
@@ -272,7 +297,7 @@ api/            Servicio Flask local (generación, evaluación, planos guardados
 generators/     Binary Space Partitioning, Partition-Pack y Shape Grammar
 utils/          Contrato de evaluación, métricas, validación, reparaciones, exportación
 tools/          Análisis, estudios C01/N01/N02, verificadores y servidor portable
-tests/          82 pruebas de regresión
+tests/          87 pruebas de regresión
 examples/       Planos y entradas fijadas (C01, N01, N02) para repetir los estudios
 unity/CQBFlow/  Proyecto Unity portable (Assets, Packages, ProjectSettings)
 sweep_results/  Métricas por semilla de la comparación oficial

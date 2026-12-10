@@ -1,0 +1,75 @@
+{
+    "caseId": "partition_pack_2001",
+    "inputSha256": "62b2521d93366be02962b719286b71b2308f36e3de091f14003eb216be4cc79c",
+    "mapId": "c01comparison_partition_pack_2001",
+    "revision": "known_map_mobile_observer_r1_1_20261209",
+    "doorState": "closed_control",
+    "status": "no_discrete_path",
+    "failure": "",
+    "admitted": true,
+    "endpointsFound": true,
+    "pathFound": false,
+    "executionAttempted": false,
+    "success": false,
+    "observationRecorded": false,
+    "referenceVisible": true,
+    "inField": true,
+    "metricAvailability": "Lengths/duration require executionAttempted; plannedLength requires pathFound. Derived tables use null otherwise. RGB acquisition does not imply visible reference.",
+    "seed": 2001,
+    "startRoom": 0,
+    "goalRoom": 10,
+    "gridWidth": 100,
+    "gridHeight": 100,
+    "freeNodes": 7075,
+    "expanded": 526,
+    "steps": 0,
+    "lateralContacts": 0,
+    "penetrations": 0,
+    "supportLosses": 0,
+    "radius": 0.20000000298023225,
+    "height": 0.699999988079071,
+    "cell": 0.20000000298023225,
+    "speed": 0.800000011920929,
+    "dt": 0.03333333507180214,
+    "plannedLength": 0.0,
+    "executedLength": 0.0,
+    "simulatedSeconds": 0.0,
+    "goalError": 24.4663028717041,
+    "start": {
+        "x": 1.7000000476837159,
+        "y": 0.12999999523162843,
+        "z": 1.5
+    },
+    "goal": {
+        "x": 18.899999618530275,
+        "y": 0.12999999523162843,
+        "z": 18.899999618530275
+    },
+    "finalPosition": {
+        "x": 1.7000000476837159,
+        "y": 0.12999999523162843,
+        "z": 1.5
+    },
+    "cameraPosition": {
+        "x": 1.7000000476837159,
+        "y": 0.6800000071525574,
+        "z": 1.5800000429153443
+    },
+    "reference": {
+        "x": 2.950000047683716,
+        "y": 1.649999976158142,
+        "z": 2.450000047683716
+    },
+    "referenceId": "A",
+    "firstCollider": "Soldier_A",
+    "sensorImage": "sensor.png",
+    "overviewImage": "overview.png",
+    "path": [],
+    "trajectory": [
+        {
+            "x": 1.7000000476837159,
+            "y": 0.12999999523162843,
+            "z": 1.5
+        }
+    ]
+}

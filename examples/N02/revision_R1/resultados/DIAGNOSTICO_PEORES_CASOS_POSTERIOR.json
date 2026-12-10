@@ -1,0 +1,29 @@
+{
+  "note": "Casos restrictivos del diagnóstico original reevaluados con N02-R1.",
+  "cases": [
+    {
+      "case": "bsp_baseline_2000",
+      "room": 12,
+      "nested_in_room": 10,
+      "max_diameter_all_m_with_panels": 0.302,
+      "without_panels": 0.69,
+      "cause": "hoja abierta de la puerta dentro de una habitación anidada de 1.7 x 2.7 m"
+    },
+    {
+      "case": "partition_pack_2012",
+      "room": 11,
+      "nested_in_room": 4,
+      "max_diameter_all_m_with_panels": 0.4,
+      "without_panels": 0.69,
+      "cause": "hoja abierta de la puerta dentro de una habitación anidada de 1.9 x 2.6 m"
+    },
+    {
+      "case": "shape_grammar_2028",
+      "room": 5,
+      "nested_in_room": 0,
+      "max_diameter_all_m_with_panels": 0.59,
+      "without_panels": 0.59,
+      "cause": "paso estrecho entre muros de la habitación anidada y de la habitación contenedora; las hojas no influyen"
+    }
+  ]
+}

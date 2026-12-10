@@ -34,7 +34,12 @@ MARGIN = 0.03
 DIAMETERS = (0.30, 0.50, 0.70)
 EPS = 0.001
 DOOR_TYPES = {"normal", "forced", "interior", "repair", "loop", "loop_guarantee"}
-EIGHT = np.ones((3, 3), dtype=bool)
+# Las diagonales de A* requieren las dos celdas ortogonales libres. Por eso,
+# sus componentes son exactamente las de cuatro vecinos: cada diagonal
+# permitida tiene un recorrido ortogonal equivalente. Ocho vecinos sin esta
+# condición unirían falsamente regiones que sólo se tocan por una esquina.
+COMPONENT_NEIGHBORS = ndimage.generate_binary_structure(2, 1)
+CONNECTIVITY_REVISION = "N02-R1-20261210"
 
 
 # ---------------------------------------------------------------- geometry
@@ -230,8 +235,13 @@ def astar(mask, start, goal, g):
     return None
 
 
+def label_admissible(mask):
+    """Componentes con la misma alcanzabilidad que A* sin cortar esquinas."""
+    return ndimage.label(mask, structure=COMPONENT_NEIGHBORS)
+
+
 def components_touch(L, mask, room_ids):
-    lab, _ = ndimage.label(mask, structure=EIGHT)
+    lab, _ = label_admissible(mask)
     best = 0
     sets = []
     for i in room_ids:
@@ -435,6 +445,8 @@ def run(inputs, output, n01=None):
         "script": "tools/n02_navegabilidad.py", "script_sha256": sha(__file__), "python": sys.version.split()[0], "platform": platform.platform(),
         "numpy": np.__version__, "scipy": __import__("scipy").__version__, "grid_m": GRID, "margin_m": MARGIN, "diameters_m": list(DIAMETERS),
         "bootstrap": {"B": 10000, "seed": 20261209}, "inputs": len(layouts),
+        "connectivity_revision": CONNECTIVITY_REVISION,
+        "connectivity": "Componentes de cuatro vecinos; equivalentes a las de A* de ocho vecinos sin cortar esquinas.",
     }
     (output / "RESULTADOS_N02.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     return summary
