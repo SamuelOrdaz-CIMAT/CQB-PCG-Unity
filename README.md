@@ -17,7 +17,7 @@
 <p align="center">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="Unity" src="https://img.shields.io/badge/Unity-2022.3.62f3-222222?logo=unity&logoColor=white">
-  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-78%20OK-59A14F">
+  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-82%20OK-59A14F">
   <img alt="Contrato" src="https://img.shields.io/badge/contrato%20de%20evaluaci%C3%B3n-3.0-4C78A8">
   <img alt="Plataforma" src="https://img.shields.io/badge/Windows-portable-E15759?logo=windows&logoColor=white">
 </p>
@@ -36,7 +36,7 @@ planifica y ejecuta rutas sobre ellas.
 
 | | |
 |---|---|
-| **Generadores** | BSP, Partition-Pack y Shape Grammar (implementaciones propias) |
+| **Generadores** | Binary Space Partitioning, Partition-Pack y Shape Grammar (implementaciones propias) |
 | **Evaluación** | Contrato 3.0: validez técnica, coherencia de corredores, carga de reparación, visibilidad, cuellos de botella y complejidad topológica |
 | **Integración** | API local en Flask → JSON identificado → escena de escritorio en Unity |
 | **Robótica** | Espacio de configuraciones, búsqueda A*, agente cinemático con cámara RGB y estudio de navegabilidad por tamaño de robot |
@@ -108,7 +108,7 @@ Si Windows muestra «Windows protegió su PC», elige *Más información → Eje
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.\.venv\Scripts\python.exe -B -m unittest discover -s tests      # 78 pruebas
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests      # 82 pruebas
 .\.venv\Scripts\python.exe tools/run_api.py                       # http://127.0.0.1:5000
 ```
 
@@ -122,7 +122,7 @@ esté activa; la API hace falta para generar planos nuevos.
 
 ```mermaid
 flowchart LR
-    A[Configuración<br/>LayoutSpec] --> B[Generación<br/>BSP · Partition-Pack · Shape Grammar]
+    A[Configuración<br/>LayoutSpec] --> B[Generación<br/>Binary Space Partitioning · Partition-Pack · Shape Grammar]
     B --> C[Postproceso común<br/>reparación de puertas y conectividad]
     C --> D[Evaluación<br/>contrato 3.0]
     D --> E[Exportación JSON<br/>identidad + geometría + métricas]
@@ -143,17 +143,22 @@ Comparación oficial: 600 corridas (3 implementaciones × 2 tamaños de mapa × 
 
 | Implementación | Validez técnica 50 m | Validez técnica 80 m | Coherencia de corredores 50 m → 80 m | Carga de reparación 80 m |
 |---|---:|---:|---:|---:|
-| BSP | 0.67 | 0.08 | 0.627 → 0.426 | 0.0638 |
+| Binary Space Partitioning | 0.67 | 0.08 | 0.627 → 0.426 | 0.0638 |
 | Partition-Pack | 1.00 | 0.76 | 0.826 → 0.704 | 0.0071 |
 | **Shape Grammar** | **0.99** | **0.95** | **1.000 → 1.000** | **0.0020** |
 
 - **Shape Grammar** tiene el menor descenso de validez técnica al pasar de 50 a 80 m:
-  −0.04 [−0.102, 0.013], frente a −0.24 de Partition-Pack y −0.59 de BSP
+  −0.04 [−0.102, 0.013], frente a −0.24 de Partition-Pack y −0.59 de Binary Space Partitioning
   (intervalos de Newcombe al 95 %).
 - Conserva la coherencia de corredores en ambos tamaños, como corresponde a su
   estructura troncal–ramal.
 - A 80 m su carga de reparación es menor que la de Partition-Pack. A 50 m la
   diferencia con Partition-Pack es mínima.
+- Por eso Shape Grammar es la base al aumentar el tamaño del mapa, no la mejor en
+  todo: a 20 m, el tamaño del caso de uso en Unity, Binary Space Partitioning y
+  Partition-Pack completaron 30/30 solicitudes y Shape Grammar 25/30. Gracias al
+  contrato común, cualquiera de las tres puede sustituir a las otras sin cambiar
+  las demás etapas.
 
 <p align="center">
   <img src="docs/images/fig_4_02_validez_tecnica_tercias.png" alt="Validez técnica por tamaño de mapa e implementación" width="49%">
@@ -182,6 +187,15 @@ el espacio libre para robots de 0.30, 0.50 y 0.70 m. Resultados:
 - Alcanzabilidad completa en **90/90** con 0.30 m y en **88/90** con 0.50 m.
 - El ancho de los vanos de puerta es lo que limita el tamaño máximo del robot.
 - Coincide con N01 en la existencia de ruta en **30/30** episodios.
+- **Cierre de una puerta a la vez** (análisis posterior): cerrar una sola puerta
+  deja todas las habitaciones conectadas en más del 90 % de los casos en las tres
+  implementaciones. Partition-Pack tiene más puertas críticas (9.7 % por plano,
+  frente a 2.4 % de Binary Space Partitioning y 4.4 % de Shape Grammar); casi
+  todas son la única entrada de una habitación. Resultados en
+  [`examples/N02/puertas_cerradas/`](examples/N02/puertas_cerradas/).
+
+A* es completo en un grafo finito: si existe una ruta en la retícula, la encuentra.
+Por eso que un plano sea navegable depende del plano y no del planificador.
 
 <p align="center">
   <img src="docs/images/fig_N02_espacio_configuraciones.png" alt="Espacio de configuraciones para distintos tamaños de robot" width="49%">
@@ -242,6 +256,8 @@ ruta de salida en la variable de entorno `CQB_N01_BUILD`.
 | Estudio C01 | `python tools/c01_study.py run --output <carpeta> --unity "<ruta>/Unity.exe"` |
 | Estudio N01 | `python tools/n01_study.py --unity "<ruta>/Unity.exe" --output <carpeta>` |
 | Navegabilidad N02 (unos 2 min; reproduce `examples/N02/resultados/`) | `python tools/n02_navegabilidad.py --inputs examples/N02/entradas --output <carpeta>` |
+| Cierre de una puerta a la vez (unos 3 min; reproduce `examples/N02/puertas_cerradas/`) | `python -B -m tools.n02_puertas --n02 examples/N02 --output <carpeta>` |
+| Comparación con varios criterios | `python tools/criterios_multiples.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv examples/N02/entradas <salida.json>` |
 | Servidor portable | `python -m PyInstaller --onedir --name ServidorPlanos --paths . --collect-submodules generators --collect-submodules utils tools/servidor_portable.py` |
 
 Las herramientas se describen en [tools/LEEME_HERRAMIENTAS.md](tools/LEEME_HERRAMIENTAS.md).
@@ -253,10 +269,10 @@ Los datos por semilla de la comparación oficial están en `sweep_results/contra
 
 ```
 api/            Servicio Flask local (generación, evaluación, planos guardados)
-generators/     BSP, Partition-Pack y Shape Grammar
+generators/     Binary Space Partitioning, Partition-Pack y Shape Grammar
 utils/          Contrato de evaluación, métricas, validación, reparaciones, exportación
 tools/          Análisis, estudios C01/N01/N02, verificadores y servidor portable
-tests/          78 pruebas de regresión
+tests/          82 pruebas de regresión
 examples/       Planos y entradas fijadas (C01, N01, N02) para repetir los estudios
 unity/CQBFlow/  Proyecto Unity portable (Assets, Packages, ProjectSettings)
 sweep_results/  Métricas por semilla de la comparación oficial
@@ -271,7 +287,8 @@ tesis/scripts/  Scripts que generan las figuras de la tesis
 - Las conclusiones describen **estas tres implementaciones** con una configuración
   experimental y mapas de 50 y 80 m. No describen a toda la familia de cada algoritmo.
 - N01 y N02 usan un agente **holonómico ideal con mapa conocido**; no modelan
-  ruedas, dinámica, ruido de sensores ni robots físicos.
+  ruedas, dinámica, ruido de sensores ni robots físicos. N02 examina puertas
+  abiertas y el cierre de una a la vez; el agente no abre puertas.
 - Los ocupantes son estáticos. El software no modela acciones tácticas ni evalúa
   la eficacia del entrenamiento.
 

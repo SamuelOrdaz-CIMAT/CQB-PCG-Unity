@@ -1,4 +1,4 @@
-"""Figuras del Capítulo 4 agrupadas por tamaño de mapa (tercias BSP, Partition-Pack, Shape Grammar).
+"""Figuras del Capítulo 4 agrupadas por tamaño de mapa (tercias Binary Space Partitioning, Partition-Pack, Shape Grammar).
 
 Uso: python tools/figuras_tercias.py <per_seed_metrics_combined.csv> <carpeta_salida>
 Lee sólo los 600 registros oficiales; no genera ni modifica datos.
@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 ALGOS = ["bsp_baseline", "partition_pack", "shape_grammar"]
-LABELS = {"bsp_baseline": "BSP", "partition_pack": "Partition-Pack", "shape_grammar": "Shape Grammar"}
+LABELS = {"bsp_baseline": "Binary Space Partitioning", "partition_pack": "Partition-Pack", "shape_grammar": "Shape Grammar"}
 COLORS = {"bsp_baseline": "#4C78A8", "partition_pack": "#59A14F", "shape_grammar": "#E15759"}
 SIZES = [50.0, 80.0]
 GAP = 1.0  # separación entre tercias
@@ -42,7 +42,9 @@ def positions():
 
 def axis_groups(ax, pos, centers):
     ax.set_xticks([pos[(s, a)] for s in SIZES for a in ALGOS])
-    ax.set_xticklabels([LABELS[a].replace("-", "-\n", 1) if a == "partition_pack" else LABELS[a].replace(" ", "\n")
+    ax.set_xticklabels([LABELS[a].replace("-", "-\n", 1) if a == "partition_pack"
+                        else LABELS[a].replace("Space ", "Space\n") if a == "bsp_baseline"
+                        else LABELS[a].replace(" ", "\n")
                         for s in SIZES for a in ALGOS], fontsize=8)
     for s in SIZES:
         ax.annotate(f"{int(s)} m", xy=(centers[s], 0), xycoords=("data", "axes fraction"),

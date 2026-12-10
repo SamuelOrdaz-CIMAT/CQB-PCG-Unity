@@ -15,13 +15,13 @@ from matplotlib.colors import ListedColormap
 
 from tools import n02_navegabilidad as n02
 
-METHODS = [("bsp_baseline", "BSP", "#257de0"), ("partition_pack", "Partition-Pack", "#f47230"), ("shape_grammar", "Shape Grammar", "#00b894")]
+METHODS = [("bsp_baseline", "Binary Space\nPartitioning", "#257de0"), ("partition_pack", "Partition-Pack", "#f47230"), ("shape_grammar", "Shape Grammar", "#00b894")]
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT, "xtick.color": TEXT2,
                      "ytick.color": TEXT2, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
 
 
-def example(n02_dir, out, case="bsp_baseline_2000", diameter=0.50):
+def example(n02_dir, out, case="bsp_baseline_2000", diameter=0.50, iso=12, name="fig_N02_espacio_configuraciones"):
     data = json.loads((n02_dir / "entradas" / case / "response.json").read_text(encoding="utf-8"))
     L = n02.Layout(data)
     adm = n02.admissible(L, diameter)
@@ -40,19 +40,22 @@ def example(n02_dir, out, case="bsp_baseline_2000", diameter=0.50):
         x, y = L.point(p)
         ax.plot(x, y, "o", ms=8, mfc="#1757ac", mec="white", mew=2)
         ax.annotate(lab, (x, y), xytext=(6, 6), textcoords="offset points", color=TEXT, fontsize=8)
-    iso = 12
-    r = L.rooms[iso]
-    ax.add_patch(plt.Rectangle((float(r["x"]), float(r["y"])), float(r["w"]), float(r["h"]), fill=False, ec="#f47230", lw=1.8, ls=(0, (3, 2)), zorder=5))
+    if iso is not None:  # habitación anidada que sólo alcanzan agentes pequeños
+        r = L.rooms[iso]
+        ax.add_patch(plt.Rectangle((float(r["x"]), float(r["y"])), float(r["w"]), float(r["h"]), fill=False, ec="#f47230", lw=1.8, ls=(0, (3, 2)), zorder=5))
     ax.set_xlabel("x (m)"); ax.set_ylabel("y (m)")
     ax.set_aspect("equal")
     handles = [plt.Rectangle((0, 0), 1, 1, fc=c, ec=TEXT2, lw=0.5) for c in ("#3a3f44", "#f2f2f2", "#cce3fd")]
-    ax.legend(handles + [plt.Line2D([], [], color="#1757ac", lw=2), plt.Rectangle((0, 0), 1, 1, fill=False, ec="#f47230", lw=1.8, ls=(0, (3, 2)))],
-              ["obstáculo (muro, hoja o exterior)", "libre, no admisible para el centro", f"admisible (diámetro {diameter:.2f} m)", "ruta A*",
-               "habitación interior no alcanzable"],
+    handles += [plt.Line2D([], [], color="#1757ac", lw=2)]
+    labels = ["obstáculo (muro, hoja o exterior)", "libre, no admisible para el centro", f"admisible (diámetro {diameter:.2f} m)", "ruta A*"]
+    if iso is not None:
+        handles.append(plt.Rectangle((0, 0), 1, 1, fill=False, ec="#f47230", lw=1.8, ls=(0, (3, 2))))
+        labels.append("habitación interior no alcanzable")
+    ax.legend(handles, labels,
               loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False, fontsize=7)
     fig.tight_layout()
-    fig.savefig(out / "fig_N02_espacio_configuraciones.pdf", bbox_inches="tight")
-    fig.savefig(out / "fig_N02_espacio_configuraciones.png", dpi=200, bbox_inches="tight")
+    fig.savefig(out / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(out / f"{name}.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -83,7 +86,7 @@ def results(n02_dir, out):
             ax.axhline(0.813 - 2 * n02.MARGIN, color=TEXT2, lw=0.8, ls="--", zorder=2)
             ax.text(2.45, 0.753, "cota por ancho\nde puerta", fontsize=6.5, color=TEXT2, va="bottom", ha="right")
             ax.set_ylim(0.25, 0.82)
-        ax.set_xticks(range(3), [n for _, n, _ in METHODS], rotation=20, ha="right")
+        ax.set_xticks(range(3), [n.replace("Binary Space\n", "Binary\nSpace\n").replace("Partition-Pack", "Partition-\nPack").replace("Shape Grammar", "Shape\nGrammar") for _, n, _ in METHODS], fontsize=7.5)
         ax.set_title(label, fontsize=8, color=TEXT, loc="left")
         ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
         ax.set_xlim(-0.6, 2.6)
