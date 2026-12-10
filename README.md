@@ -66,9 +66,9 @@ planifica y ejecuta rutas sobre ellas.
 ## Video de demostración
 
 <p align="center">
-  <a href="docs/video/DEMO_FLUJO_CQB.mp4"><img src="docs/video/PORTADA_DEMO_FLUJO_CQB.png" alt="Portada del video: del plano a Unity" width="100%"></a>
+  <a href="https://drive.google.com/file/d/1Q5f3ONfR1YhnTVEokF8NtHopvDkmQXZf/view"><img src="docs/video/PORTADA_DEMO_FLUJO_CQB.png" alt="Portada del video: del plano a Unity" width="100%"></a>
 </p>
-<p align="center"><sub><a href="docs/video/DEMO_FLUJO_CQB.mp4"><b>▶ Ver el video</b></a> (4 min 16 s, MP4, 12 MB, sin audio)</sub></p>
+<p align="center"><sub><a href="https://drive.google.com/file/d/1Q5f3ONfR1YhnTVEokF8NtHopvDkmQXZf/view"><b>▶ Ver el video en Google Drive</b></a> (4 min 16 s, sin audio)</sub></p>
 
 Un plano real recorre todo el flujo: reglas de Shape Grammar, colocación de puertas,
 validez técnica y métricas espaciales, JSON, escena de Unity, identificación y disparo
