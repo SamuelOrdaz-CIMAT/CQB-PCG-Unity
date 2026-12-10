@@ -62,6 +62,11 @@ planifica y ejecuta rutas sobre ellas.
 
 ## Vista rápida
 
+<p align="center">
+  <img src="docs/images/escena_ocupante.png" alt="Escena de Unity en primera persona con un ocupante y la pistola del jugador" width="100%">
+</p>
+<p align="center"><sub>Escena generada en Unity a partir del JSON de una distribución: ocupante, puerta y vista en primera persona.</sub></p>
+
 <table>
   <tr>
     <td width="50%"><img src="docs/images/n01_vista_cenital.png" alt="Vista cenital de N01 con la ruta de A*, el recorrido y la cámara del robot"></td>
@@ -76,10 +81,12 @@ planifica y ejecuta rutas sobre ellas.
     <td><img src="docs/images/n01_resumen.png" alt="Resumen de N01: puertas cerradas sin ruta, abiertas con llegada sin choques"></td>
   </tr>
   <tr>
-    <td><b>Planos (F5).</b> Genera un plano nuevo con el servidor local y lo carga en la escena.</td>
+    <td><b>Planos (F5).</b> Identidad del plano activo, generación de planos nuevos con el servidor local y planos guardados.</td>
     <td><b>Resumen de N01.</b> Puertas cerradas: sin ruta. Puertas abiertas: llegada sin choques.</td>
   </tr>
 </table>
+
+> **Sobre los modelos de las capturas.** Las imágenes muestran el proyecto de trabajo, con modelos 3D de terceros (soldados, pistola y manos). Esos modelos no se redistribuyen: el proyecto `unity/CQBFlow` y la versión portable usan figuras equivalentes hechas con primitivas de Unity, con los mismos identificadores, posiciones y colisiones. Generación, evaluación, N01 y N02 funcionan igual en ambas variantes.
 
 ---
 
