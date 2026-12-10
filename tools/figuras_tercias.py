@@ -118,7 +118,9 @@ def ecdf(df, out):
         ax.set_xlabel("Carga de reparación")
         ax.set_ylim(0, 1.02)
     axes[0].set_ylabel("Proporción acumulada")
-    axes[1].legend(loc="lower right", frameon=False, fontsize=8)
+    h, l = axes[1].get_legend_handles_labels()  # leyenda debajo, sin tapar curvas
+    fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=8)
+    fig.subplots_adjust(bottom=0.27)
     save(fig, out, "fig_4_04_reparacion_ecdf_tercias")
 
 
