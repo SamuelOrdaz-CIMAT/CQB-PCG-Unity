@@ -1,0 +1,6 @@
+{
+  "reason": "UI-only changes after the first final pilot: opaque contrasting panel; F2 hide-all and F12 close other panels. Planner, controller, selection and thresholds unchanged.",
+  "before_sha256": "87377c475524227eb318bb21dc701184f888e26e9da3e6eac504e3f1b5833382",
+  "after_sha256": "e781bbdb83ab27ac6e60e2251c1a6e7948e4a9b32afc08fe2fb5d9a85219fdeb",
+  "requires_final_executable_recheck": true
+}

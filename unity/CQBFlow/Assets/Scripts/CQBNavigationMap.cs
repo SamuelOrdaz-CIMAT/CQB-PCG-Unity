@@ -32,6 +32,15 @@ public sealed class CQBNavigationMap
         return root==null?new CQBSoldierOccupant[0]:root.GetComponentsInChildren<CQBSoldierOccupant>()
             .Where(a=>a.mapId==data.meta.map_id&&a.inputSha256==hash).OrderBy(a=>a.occupantId).ToArray();
     }
+    public static CQBSoldierOccupant[] OccupantsForNavigation(CQBLevelData data,string hash,bool evaluationLocked,CQBDesktopActivity.Configuration config,bool enabled=true)
+    {
+        // Fixing an input is not a blind navigation task. In the guided case,
+        // show live A/B positions independently of the observer's P1/P2 points.
+        bool guided=config!=null&&data!=null&&data.meta!=null&&config.mapId==data.meta.map_id&&config.inputSha256==hash;
+        return OccupantsForMap(data,hash,evaluationLocked&&!guided,enabled);
+    }
+    public static string ObservationPointLabel(string point)=>"Tú: "+point;
+    public const string GuidedLegend="P1/P2: tú · A/B: ocupantes · D: puerta";
     float lastDoorRefresh = -1f;
 
     public void Invalidate() { doors.Clear(); lastDoorRefresh = -1f; }
@@ -256,12 +265,12 @@ public sealed class CQBNavigationMap
             foreach(string point in new[]{"P1","P2"})
             {
                 var condition=config.conditions.FirstOrDefault(c=>c.point==point);
-                if(condition!=null)DrawWaypoint(condition.playerPosition,point,Accent,size,map);
+                if(condition!=null)DrawWaypoint(condition.playerPosition,ObservationPointLabel(point),Accent,size,map);
             }
             var target=data.doors!=null?data.doors.FirstOrDefault(d=>d.id==config.doorId):null;
             if(target!=null)DrawWaypoint(new Vector3(target.x,0,target.y),"D",ClosedDoor,size,map);
         }
-        var occupants=OccupantsForMap(data,hash,evaluationLocked,showOccupants);
+        var occupants=OccupantsForNavigation(data,hash,evaluationLocked,config,config!=null||showOccupants);
         LastDrawnOccupants=occupants.Length;
         foreach(var actor in occupants)
         {
@@ -271,7 +280,10 @@ public sealed class CQBNavigationMap
             Card(new Rect(p.x-8f,p.y-8f,16f,16f),Surface);
             Card(new Rect(p.x-5f,p.y-5f,10f,10f),Occupant);
             var label=new GUIStyle(roomLabel);label.normal.textColor=Occupant;
-            GUI.Label(new Rect(Mathf.Clamp(p.x+8f,map.x,map.xMax-24f),Mathf.Clamp(p.y-22f,map.y,map.yMax-19f),24f,19f),actor.occupantId,label);
+            string occupantLabel="Ocupante "+actor.occupantId;
+            float labelWidth=Mathf.Min(map.width,label.CalcSize(new GUIContent(occupantLabel)).x+8f);
+            var occupantRect=new Rect(Mathf.Clamp(p.x+8f,map.x,map.xMax-labelWidth),Mathf.Clamp(p.y-22f,map.y,map.yMax-19f),labelWidth,19f);
+            Fill(occupantRect,Surface);GUI.Label(occupantRect,occupantLabel,label);
         }
         if (showPlayer && inside)
         {
@@ -298,7 +310,7 @@ public sealed class CQBNavigationMap
         Fill(new Rect(x + 158f, footerY + 3f, 8f, 8f), OpenDoor);
         GUI.Label(new Rect(x + 170f, footerY, 70f, 18f), "Abierta", small);
         if(config!=null)
-            GUI.Label(new Rect(x+18f,footerY+21f,width-36f,18f),"P1/P2: puntos · D: puerta de actividad",small);
+            GUI.Label(new Rect(x+18f,footerY+21f,width-36f,18f),GuidedLegend,small);
         else
         {
             Fill(new Rect(x+18f,footerY+25f,8f,8f),Occupant);
@@ -317,7 +329,9 @@ public sealed class CQBNavigationMap
         if(world.x<0||world.x>size||world.z<0||world.z>size)return;
         var p=Project(world.x,world.z,size,map);
         Border(new Rect(p.x-5,p.y-5,10,10),color,2);
-        var labelRect=new Rect(Mathf.Clamp(p.x+7,map.x,map.xMax-29),Mathf.Clamp(p.y-23,map.y,map.yMax-21),29,21);
+        float labelWidth=Mathf.Min(map.width,roomLabel.CalcSize(new GUIContent(text)).x+8f);
+        float labelY=text.StartsWith("Tú:",StringComparison.Ordinal)?p.y+9:p.y-23;
+        var labelRect=new Rect(Mathf.Clamp(p.x+7,map.x,map.xMax-labelWidth),Mathf.Clamp(labelY,map.y,map.yMax-21),labelWidth,21);
         Fill(labelRect,Surface);var style=new GUIStyle(roomLabel);style.normal.textColor=color;
         GUI.Label(labelRect,text,style);
     }

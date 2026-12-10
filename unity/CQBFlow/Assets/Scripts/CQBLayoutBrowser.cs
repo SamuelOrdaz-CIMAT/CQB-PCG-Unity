@@ -135,6 +135,7 @@ public sealed class CQBLayoutBrowser : MonoBehaviour
 
     IEnumerator Generate()
     {
+        GetComponent<CQBTargetPractice>()?.EndPractice("layout_request_or_load");
         Busy=true;generator.DesktopProbeActive=true;Cursor.lockState=CursorLockMode.None;
         string lastFailure="";
         for(int attempt=0;attempt<MaximumCandidatesPerRequest;attempt++)
@@ -174,6 +175,7 @@ public sealed class CQBLayoutBrowser : MonoBehaviour
         if(GetComponent<CQBDesktopActivity>()?.Running==true){Status="Carga rechazada durante el caso. Finaliza o reinicia con F8.";yield break;}
         if(EvaluationLocked&&(!samePlan||activeBytes==null||Hash(bytes)!=Hash(activeBytes)))
         {Status="Modo Evaluación: cambio de JSON rechazado.";Record("load","locked",null,Hash(bytes),source,Status);yield break;}
+        GetComponent<CQBTargetPractice>()?.EndPractice("layout_request_or_load");
         Busy=true;generator.DesktopProbeActive=true;Cursor.lockState=CursorLockMode.None;
         string hash=Hash(bytes);CQBLevelData data=null;string failure=null;
         File.WriteAllBytes(Path.Combine(StorageDirectory,"Attempts",hash+".json"),bytes);

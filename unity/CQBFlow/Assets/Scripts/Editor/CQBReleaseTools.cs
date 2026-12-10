@@ -33,6 +33,12 @@ public static class CQBReleaseTools
     {
         if(EditorApplication.isPlaying)throw new InvalidOperationException("Preparar fuera de Play.");
         EnsureFolder("Assets/Scenes");EnsureFolder("Assets/Materials");EnsureFolder("Assets/Resources");AssetDatabase.Refresh();
+        var practiceMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/CQBPracticeColor.mat");
+        if(practiceMaterial==null)
+        {
+            var shader=Shader.Find("Unlit/Color");if(shader==null)throw new InvalidOperationException("Unlit/Color not found in Editor.");
+            practiceMaterial=new Material(shader);AssetDatabase.CreateAsset(practiceMaterial,"Assets/Resources/CQBPracticeColor.mat");
+        }
         var red=Material("Assets/Materials/PortableOccupant.mat",new Color(.45f,.12f,.13f));
         var dark=Material("Assets/Materials/PortableDark.mat",new Color(.18f,.22f,.25f));
         var actor=new GameObject("CQBSoldierOccupantVisual");
@@ -59,9 +65,30 @@ public static class CQBReleaseTools
         g.autoConfigureTrainingProfile=false;g.enableDesktopTrainingRig=true;g.finish3DScene=true;
         g.usePlayerPrefab=false;g.spawnTrainedAgent=false;g.showTacticalMarkersIn3D=false;g.showFunnelMarkersOnPlan=false;
         EditorSceneManager.SaveScene(scene,ScenePath);EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};
-        PlayerSettings.companyName="CQBResearchPortable";PlayerSettings.productName="CQBFlowPortable";
+        PlayerSettings.companyName="CQBResearchPortable";PlayerSettings.productName="CQBFlowRepro20261208";
+        PreparePlayer();
         AssetDatabase.SaveAssets();Debug.Log("[CQB_PORTABLE] Scene and procedural visual prepared.");
     }
+    static void PreparePlayer()
+    {
+        EnsureFolder("Assets/Resources/CQBPlayerVisual");AssetDatabase.Refresh();
+        var green=Material("Assets/Materials/PortablePlayerGreen.mat",new Color(.16f,.29f,.15f));
+        var dark=Material("Assets/Materials/PortablePistol.mat",new Color(.12f,.14f,.15f));
+        var body=new GameObject("PortablePlayerBody");
+        Part(body.transform,"Torso",PrimitiveType.Capsule,new Vector3(0,1.05f,0),new Vector3(.45f,.4f,.28f),green);
+        Part(body.transform,"Head",PrimitiveType.Sphere,new Vector3(0,1.60f,0),new Vector3(.29f,.30f,.29f),green);
+        foreach(float x in new[]{-.12f,.12f})Part(body.transform,"Leg",PrimitiveType.Cube,new Vector3(x,.38f,0),new Vector3(.19f,.76f,.22f),green);
+        PrefabUtility.SaveAsPrefabAsset(body,"Assets/Resources/CQBPlayerVisual/Body.prefab");UnityEngine.Object.DestroyImmediate(body);
+        var view=new GameObject("PortableRightHandAndPistol");
+        Part(view.transform,"RightForearm",PrimitiveType.Cube,new Vector3(.04f,1.30f,.10f),new Vector3(.10f,.10f,.36f),green);
+        Part(view.transform,"RightHand",PrimitiveType.Cube,new Vector3(0,1.40f,.25f),new Vector3(.10f,.10f,.11f),green);
+        Part(view.transform,"Grip",PrimitiveType.Cube,new Vector3(0,1.43f,.28f),new Vector3(.055f,.15f,.075f),dark);
+        Part(view.transform,"Barrel",PrimitiveType.Cube,new Vector3(0,1.54f,.36f),new Vector3(.065f,.07f,.22f),dark);
+        PrefabUtility.SaveAsPrefabAsset(view,"Assets/Resources/CQBPlayerVisual/FirstPerson.prefab");UnityEngine.Object.DestroyImmediate(view);
+        File.WriteAllText("Assets/Resources/CQBPlayerVisual/AimAnchors.json",JsonUtility.ToJson(new CQBDesktopPlayerVisual.AimAnchors{grip=new Vector3(0,1.40f,.25f),muzzle=new Vector3(0,1.54f,.47f),barrelForward=Vector3.forward,barrelUp=Vector3.up}));
+        AssetDatabase.Refresh();
+    }
+
     [MenuItem("Tools/CQB/Portable/Compilar escritorio")]
     public static void BuildDesktop()
     {

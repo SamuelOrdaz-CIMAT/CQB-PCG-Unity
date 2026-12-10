@@ -17,6 +17,6 @@ movimiento autónomo ni una política aprendida.
 
 El editor y el motor Unity son requisitos externos sujetos a sus condiciones.
 Las bibliotecas Python se instalan desde su distribuidor y mantienen sus licencias;
-no se incluye su código dentro del repositorio. La lista de paquetes queda fijada
+no se incluye su código dentro del repositorio. La versión portable publicada como *Release* sí las incluye, empaquetadas con PyInstaller, bajo sus propias licencias (véase `docs/DEPENDENCIAS_LICENCIAS.json`). La lista de paquetes queda fijada
 en `requirements-lock.txt` y se comprueba con `pip check`.
 

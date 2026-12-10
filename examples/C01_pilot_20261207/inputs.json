@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "seed": 100,
+      "caseId": "recorded_100",
+      "algorithm": "shape_grammar",
+      "path": "seed_100.json",
+      "technical": true
+    },
+    {
+      "seed": 101,
+      "caseId": "recorded_101",
+      "algorithm": "shape_grammar",
+      "path": "seed_101.json",
+      "technical": true
+    },
+    {
+      "seed": 102,
+      "caseId": "recorded_102",
+      "algorithm": "shape_grammar",
+      "path": "seed_102.json",
+      "technical": true
+    },
+    {
+      "seed": 103,
+      "caseId": "recorded_103",
+      "algorithm": "shape_grammar",
+      "path": "seed_103.json",
+      "technical": true
+    },
+    {
+      "seed": 104,
+      "caseId": "recorded_104",
+      "algorithm": "shape_grammar",
+      "path": "seed_104.json",
+      "technical": true
+    }
+  ],
+  "scope": "Exact historical inputs for new replay; this does not regenerate them."
+}

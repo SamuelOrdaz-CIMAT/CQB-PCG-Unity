@@ -27,7 +27,7 @@ public static class CQBSoldierPopulation
         var previous=root.transform.Find("CQB_Soldier_Occupants");
         if(previous!=null){previous.gameObject.SetActive(false);UnityEngine.Object.Destroy(previous.gameObject);}
         var record=new Record{utc=DateTime.UtcNow.ToString("o"),mapId=data.meta.map_id,
-            inputSha256=generator.OfflineFixtureSha256,source="portable_procedural_occupant_v1",
+            inputSha256=generator.OfflineFixtureSha256,source="portable_procedural_occupant_r2_20261208",
             scope="Two stationary deterministic occupants, later desktop revision. Not a formal VR case, learned behavior or CQB suitability."};
         var prefab=Resources.Load<GameObject>("CQBSoldierOccupantVisual");
         if(prefab==null){record.status="missing_visual_prefab";Save(record);return;}

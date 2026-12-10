@@ -1,0 +1,1533 @@
+{
+  "ok": true,
+  "accepted": true,
+  "generated": true,
+  "request_completed": true,
+  "schema_version": "1.3",
+  "evaluation_contract_version": "3.0",
+  "timestamp_utc": "2026-12-08T18:39:32.869135+00:00",
+  "meta": {
+    "map_id": "c01comparison_bsp_baseline_2028",
+    "algorithm": "bsp_baseline",
+    "requested_algorithm": "bsp_baseline",
+    "title": "C01 bounded comparison",
+    "bounds": {
+      "min_x": 0,
+      "min_y": 0,
+      "max_x": 20.0,
+      "max_y": 20.0
+    }
+  },
+  "params": {
+    "MAP_SIZE": 20,
+    "MIN_ROOM_SIZE": 3.8,
+    "MAX_ROOM_SIZE": 10.0,
+    "CORRIDOR_WIDTH_TRUNK": 1.8,
+    "CORRIDOR_WIDTH_BRANCH": 1.2,
+    "DOOR_WIDTH": 0.813,
+    "strict": false,
+    "min_score": 0,
+    "max_retries": 1
+  },
+  "stats": {
+    "seed": 2028,
+    "base_seed": 2028,
+    "attempts": 1,
+    "generated": true,
+    "accepted": true,
+    "valid_technical": true,
+    "room_count": 14,
+    "corridor_count": 9,
+    "door_count": 27,
+    "generator_stats": {
+      "doors_normal": 22,
+      "doors_forced": 0,
+      "doors_emergency": 0,
+      "doors_loop_guarantee": 0,
+      "doors_nested_forced": 0,
+      "failed_door_attempts": 0,
+      "rejected_fatal_funnel": 66,
+      "rejected_nested_obstruction": 0,
+      "rejected_wall_clearance": 0
+    }
+  },
+  "evaluation": {
+    "evaluation_contract_version": "3.0",
+    "evaluation_contract_implementation_revision": "3.0.1-nonfinite-diagnostic-normalization",
+    "generated": true,
+    "evaluable": true,
+    "metrics_evaluable": true,
+    "diagnostics_evaluable": true,
+    "quality_evaluable": true,
+    "scenario_evaluable": true,
+    "valid_config": true,
+    "valid_metric_config": true,
+    "valid_quality_config": true,
+    "valid_structure": true,
+    "valid_technical": true,
+    "valid_computational": true,
+    "meets_layout_profile": false,
+    "meets_exploratory_quality_profile": false,
+    "meets_quality_profile": false,
+    "valid_scenario": true,
+    "accepted": true,
+    "meets_door_reference_0813": true,
+    "config": {
+      "flags": {
+        "config_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "map_size": 20.0,
+            "grid_snap": 0.1,
+            "door_width": 0.813,
+            "min_offset": 1.2,
+            "min_room_size": 3.8,
+            "max_room_size": 10.0,
+            "max_aspect_ratio": 1.5,
+            "min_nested_size": 1.5,
+            "corridor_width_trunk": 1.8,
+            "corridor_width_branch": 1.2,
+            "min_room_area_small": 8,
+            "min_room_area_dominant": 18.58,
+            "nested_room_prob": 0.12,
+            "corridor_second_door_prob": 0.92
+          }
+        },
+        "config_dimensions_positive": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_room_bounds_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_nested_bounds_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_corridor_widths_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_door_compatible": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_aspect_ratio_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_probabilities_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_loop_type_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_metric_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "l_ref": 15.0
+          }
+        },
+        "config_metric_references_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_quality_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "min_choke_ratio": 0.05,
+            "max_choke_ratio": 0.3,
+            "max_funnel_exp": 0.6,
+            "max_los_risk": 0.85,
+            "max_room_elongation": 0.65,
+            "min_spatial_complexity": 0.1,
+            "min_corridor_coherence": 0.3,
+            "max_circulation": 0.35
+          }
+        },
+        "config_quality_thresholds_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_choke_range_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "generation_flags": {
+        "config_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "map_size": 20.0,
+            "grid_snap": 0.1,
+            "door_width": 0.813,
+            "min_offset": 1.2,
+            "min_room_size": 3.8,
+            "max_room_size": 10.0,
+            "max_aspect_ratio": 1.5,
+            "min_nested_size": 1.5,
+            "corridor_width_trunk": 1.8,
+            "corridor_width_branch": 1.2,
+            "min_room_area_small": 8,
+            "min_room_area_dominant": 18.58,
+            "nested_room_prob": 0.12,
+            "corridor_second_door_prob": 0.92
+          }
+        },
+        "config_dimensions_positive": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_room_bounds_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_nested_bounds_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_corridor_widths_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_door_compatible": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_aspect_ratio_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_probabilities_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_loop_type_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "metric_flags": {
+        "config_metric_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "l_ref": 15.0
+          }
+        },
+        "config_metric_references_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "quality_flags": {
+        "config_quality_values_finite": {
+          "value": true,
+          "active": true,
+          "details": {
+            "min_choke_ratio": 0.05,
+            "max_choke_ratio": 0.3,
+            "max_funnel_exp": 0.6,
+            "max_los_risk": 0.85,
+            "max_room_elongation": 0.65,
+            "min_spatial_complexity": 0.1,
+            "min_corridor_coherence": 0.3,
+            "max_circulation": 0.35
+          }
+        },
+        "config_quality_thresholds_valid": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "config_choke_range_ordered": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "valid_config": true,
+      "valid_metric_config": true,
+      "valid_quality_config": true,
+      "meets_door_reference_0813": true,
+      "door_reference_m": 0.8128
+    },
+    "structure": {
+      "flags": {
+        "structure_geometry_nonempty": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_geometry_finite": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_dimensions_positive": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_within_map": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_door_references": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_connected": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_door_clearance": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_room_sizes": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_grid_aligned": {
+          "value": true,
+          "active": true,
+          "details": {
+            "tolerance_m": 0.001
+          }
+        },
+        "structure_trunk_requirement": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_cycle_requirement": {
+          "value": true,
+          "active": true,
+          "details": {
+            "beta": 14
+          }
+        },
+        "structure_dominant_requirement": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_nested_requirement": {
+          "value": false,
+          "active": true,
+          "details": null
+        }
+      },
+      "technical_flags": {
+        "structure_geometry_nonempty": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_geometry_finite": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_dimensions_positive": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_within_map": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_door_references": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_connected": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_door_clearance": {
+          "value": true,
+          "active": true,
+          "details": null
+        }
+      },
+      "layout_profile_flags": {
+        "structure_room_sizes": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_grid_aligned": {
+          "value": true,
+          "active": true,
+          "details": {
+            "tolerance_m": 0.001
+          }
+        },
+        "structure_trunk_requirement": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_cycle_requirement": {
+          "value": true,
+          "active": true,
+          "details": {
+            "beta": 14
+          }
+        },
+        "structure_dominant_requirement": {
+          "value": true,
+          "active": true,
+          "details": null
+        },
+        "structure_nested_requirement": {
+          "value": false,
+          "active": true,
+          "details": null
+        }
+      },
+      "valid_structure": true,
+      "meets_layout_profile": false,
+      "profile": {
+        "require_trunk_corridor": true,
+        "require_cycle": true,
+        "require_dominant_room": true,
+        "require_nested_room": true
+      },
+      "diagnostics": {
+        "node_count": 23,
+        "edge_count": 36,
+        "components": 1,
+        "beta": 14,
+        "choke_count": 1,
+        "total_units": 23,
+        "choke_ratio": 0.043478260869565216
+      }
+    },
+    "quality": {
+      "flags": {
+        "quality_funnel_exposure": {
+          "value": false,
+          "active": true,
+          "details": {
+            "value": 0.6428571428571429,
+            "threshold": 0.6
+          }
+        },
+        "quality_los_risk": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.4013419216317767,
+            "threshold": 0.85
+          }
+        },
+        "quality_room_elongation": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.13843422327143498,
+            "threshold": 0.65
+          }
+        },
+        "quality_circulation": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.30300000000000005,
+            "threshold": 0.35
+          }
+        },
+        "quality_spatial_complexity": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.42857142857142855,
+            "threshold": 0.1
+          }
+        },
+        "quality_corridor_coherence": {
+          "value": true,
+          "active": true,
+          "details": {
+            "value": 0.75,
+            "threshold": 0.3
+          }
+        },
+        "quality_choke_ratio": {
+          "value": false,
+          "active": true,
+          "details": {
+            "value": 0.043478260869565216,
+            "threshold": [
+              0.05,
+              0.3
+            ]
+          }
+        }
+      },
+      "profile": {
+        "quality_funnel_exposure": {
+          "source_metric": "_raw_funnel_exp",
+          "mode": "max",
+          "threshold": 0.6
+        },
+        "quality_los_risk": {
+          "source_metric": "_raw_los_risk",
+          "mode": "max",
+          "threshold": 0.85
+        },
+        "quality_room_elongation": {
+          "source_metric": "_raw_elongation",
+          "mode": "max",
+          "threshold": 0.65
+        },
+        "quality_circulation": {
+          "source_metric": "e_space_ratio",
+          "derived_value": "1 - e_space_ratio",
+          "mode": "max",
+          "threshold": 0.35
+        },
+        "quality_spatial_complexity": {
+          "source_metric": "m_spatial_complexity",
+          "mode": "min",
+          "threshold": 0.1
+        },
+        "quality_corridor_coherence": {
+          "source_metric": "e_corridor_coherence",
+          "mode": "min",
+          "threshold": 0.3
+        },
+        "quality_choke_ratio": {
+          "source_metric": "structure_choke_ratio",
+          "mode": "range",
+          "threshold": [
+            0.05,
+            0.3
+          ]
+        }
+      },
+      "role": "exploratory_calibrated_profile",
+      "quality_evaluable": true,
+      "meets_exploratory_quality_profile": false,
+      "meets_quality_profile": false
+    },
+    "scenario": {
+      "enabled": false,
+      "evaluable": true,
+      "pass": true,
+      "reason": "No scenario requested."
+    },
+    "metrics": {
+      "m_longitudinal_visibility_proxy": 0.4013419216317767,
+      "m_geometric_exposure_index": 0.3942110959201182,
+      "m_topological_composite_index": 0.4948271535228057,
+      "m_alignment_diversity": 0.42857142857142855,
+      "e_useful_area_ratio": 0.697,
+      "e_branch_trunk_connection": 0.75,
+      "m_combat_exposure": 0.3942110959201182,
+      "m_topological_complexity": 0.4948271535228057,
+      "m_spatial_complexity": 0.42857142857142855,
+      "m_cycle_complexity": 1.0,
+      "m_choke_pressure": 0.011143543199337488,
+      "m_repair_burden": 0.0,
+      "m_structural_additions": 0,
+      "e_space_ratio": 0.697,
+      "e_corridor_coherence": 0.75,
+      "rooms": 14,
+      "corridors": 9,
+      "doors": 27,
+      "_raw_funnel_exp": 0.6428571428571429,
+      "_raw_funnel_exp_geom": 0.8571428571428571,
+      "_raw_funnel_count_geom": 12,
+      "_raw_funnel_count_los": 9,
+      "_raw_los_risk": 0.4013419216317767,
+      "_raw_elongation": 0.13843422327143498,
+      "_raw_mean_depth": 2.8537549407114624,
+      "_raw_norm_depth": 0.37075098814229246,
+      "_raw_graph_diameter": 6,
+      "_raw_between_max": 0.618903318903319,
+      "_raw_choke_pressure_max": 0.0625263213429437,
+      "_raw_geo_choke_count": 12,
+      "_raw_cycle_count": 14,
+      "_raw_repair_burden": 0.0,
+      "_raw_rejection_ratio": 0.75,
+      "_raw_trunk_count": 5,
+      "_raw_branch_count": 4
+    },
+    "radar_evaluable": true,
+    "radar_role": "exploratory_visual_summary",
+    "radar_axes": {
+      "exposure_balance": 0.0386,
+      "topological_complexity": 0.9828,
+      "spatial_richness": 0.4286,
+      "corridor_coherence": 0.75
+    },
+    "radar_profile_seed": 0.5106,
+    "penalized_score_seed": 0.5106,
+    "calculation_routes": {
+      "m_los_risk": "length_and_raycast",
+      "m_funnel_exposure": "aligned_doors_with_raycast",
+      "m_combat_exposure": "equal_weight_components",
+      "m_choke_pressure": "betweenness_redundancy_clearance",
+      "m_repair_burden": "forced_plus_emergency_over_normal_plus_repairs"
+    },
+    "evaluation_errors": [],
+    "deprecated_aliases": {
+      "valid_computational": true,
+      "valid_all": 1,
+      "is_valid": true,
+      "valid_c8": 0,
+      "warning": "Use valid_technical, meets_layout_profile, and meets_exploratory_quality_profile; aliases are retained only for migration."
+    }
+  },
+  "metrics": {
+    "m_longitudinal_visibility_proxy": 0.4013419216317767,
+    "m_geometric_exposure_index": 0.3942110959201182,
+    "m_topological_composite_index": 0.4948271535228057,
+    "m_alignment_diversity": 0.42857142857142855,
+    "e_useful_area_ratio": 0.697,
+    "e_branch_trunk_connection": 0.75,
+    "m_combat_exposure": 0.3942110959201182,
+    "m_topological_complexity": 0.4948271535228057,
+    "m_spatial_complexity": 0.42857142857142855,
+    "m_cycle_complexity": 1.0,
+    "m_choke_pressure": 0.011143543199337488,
+    "m_repair_burden": 0.0,
+    "m_structural_additions": 0,
+    "e_space_ratio": 0.697,
+    "e_corridor_coherence": 0.75,
+    "rooms": 14,
+    "corridors": 9,
+    "doors": 27,
+    "_raw_funnel_exp": 0.6428571428571429,
+    "_raw_funnel_exp_geom": 0.8571428571428571,
+    "_raw_funnel_count_geom": 12,
+    "_raw_funnel_count_los": 9,
+    "_raw_los_risk": 0.4013419216317767,
+    "_raw_elongation": 0.13843422327143498,
+    "_raw_mean_depth": 2.8537549407114624,
+    "_raw_norm_depth": 0.37075098814229246,
+    "_raw_graph_diameter": 6,
+    "_raw_between_max": 0.618903318903319,
+    "_raw_choke_pressure_max": 0.0625263213429437,
+    "_raw_geo_choke_count": 12,
+    "_raw_cycle_count": 14,
+    "_raw_repair_burden": 0.0,
+    "_raw_rejection_ratio": 0.75,
+    "_raw_trunk_count": 5,
+    "_raw_branch_count": 4
+  },
+  "radar_axes": {
+    "exposure_balance": 0.0386,
+    "topological_complexity": 0.9828,
+    "spatial_richness": 0.4286,
+    "corridor_coherence": 0.75
+  },
+  "rooms": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0,
+      "w": 7.1000000000000005,
+      "h": 4.3,
+      "room_type": "dominant"
+    },
+    {
+      "id": 1,
+      "x": 0,
+      "y": 4.3,
+      "w": 7.1000000000000005,
+      "h": 4.3,
+      "room_type": "normal"
+    },
+    {
+      "id": 2,
+      "x": 8.9,
+      "y": 0,
+      "w": 4.9,
+      "h": 4.3,
+      "room_type": "normal"
+    },
+    {
+      "id": 3,
+      "x": 15.0,
+      "y": 0,
+      "w": 4.999999999999997,
+      "h": 4.3,
+      "room_type": "normal"
+    },
+    {
+      "id": 4,
+      "x": 8.9,
+      "y": 4.3,
+      "w": 4.7,
+      "h": 4.3,
+      "room_type": "normal"
+    },
+    {
+      "id": 5,
+      "x": 14.8,
+      "y": 4.3,
+      "w": 5.1999999999999975,
+      "h": 4.3,
+      "room_type": "normal"
+    },
+    {
+      "id": 6,
+      "x": 0,
+      "y": 10.4,
+      "w": 4.5,
+      "h": 3.9000000000000004,
+      "room_type": "normal"
+    },
+    {
+      "id": 7,
+      "x": 4.5,
+      "y": 10.4,
+      "w": 4.5,
+      "h": 3.9000000000000004,
+      "room_type": "normal"
+    },
+    {
+      "id": 8,
+      "x": 0,
+      "y": 16.1,
+      "w": 4.3,
+      "h": 3.8999999999999995,
+      "room_type": "normal"
+    },
+    {
+      "id": 9,
+      "x": 4.3,
+      "y": 16.1,
+      "w": 4.7,
+      "h": 3.8999999999999995,
+      "room_type": "normal"
+    },
+    {
+      "id": 10,
+      "x": 10.8,
+      "y": 10.4,
+      "w": 3.9000000000000004,
+      "h": 3.8000000000000003,
+      "room_type": "normal"
+    },
+    {
+      "id": 11,
+      "x": 15.9,
+      "y": 10.4,
+      "w": 4.099999999999999,
+      "h": 3.8000000000000003,
+      "room_type": "normal"
+    },
+    {
+      "id": 12,
+      "x": 10.8,
+      "y": 16.0,
+      "w": 4.0,
+      "h": 3.999999999999999,
+      "room_type": "normal"
+    },
+    {
+      "id": 13,
+      "x": 16.0,
+      "y": 16.0,
+      "w": 3.999999999999999,
+      "h": 3.999999999999999,
+      "room_type": "normal"
+    }
+  ],
+  "corridors": [
+    {
+      "x": 0,
+      "y": 8.6,
+      "w": 20.0,
+      "h": 1.8000000000000007,
+      "orientation": "horizontal",
+      "type": "trunk"
+    },
+    {
+      "x": 9.0,
+      "y": 10.4,
+      "w": 1.8000000000000007,
+      "h": 9.6,
+      "orientation": "vertical",
+      "type": "trunk"
+    },
+    {
+      "x": 10.8,
+      "y": 14.200000000000001,
+      "w": 9.2,
+      "h": 1.799999999999999,
+      "orientation": "horizontal",
+      "type": "trunk"
+    },
+    {
+      "x": 14.8,
+      "y": 16.0,
+      "w": 1.1999999999999993,
+      "h": 3.999999999999999,
+      "orientation": "vertical",
+      "type": "branch"
+    },
+    {
+      "x": 14.700000000000001,
+      "y": 10.4,
+      "w": 1.1999999999999993,
+      "h": 3.8000000000000003,
+      "orientation": "vertical",
+      "type": "branch"
+    },
+    {
+      "x": 0,
+      "y": 14.3,
+      "w": 9.0,
+      "h": 1.8000000000000007,
+      "orientation": "horizontal",
+      "type": "trunk"
+    },
+    {
+      "x": 7.1000000000000005,
+      "y": 0,
+      "w": 1.7999999999999998,
+      "h": 8.6,
+      "orientation": "vertical",
+      "type": "trunk"
+    },
+    {
+      "x": 13.600000000000001,
+      "y": 4.3,
+      "w": 1.1999999999999993,
+      "h": 4.3,
+      "orientation": "vertical",
+      "type": "branch"
+    },
+    {
+      "x": 13.8,
+      "y": 0,
+      "w": 1.1999999999999993,
+      "h": 4.3,
+      "orientation": "vertical",
+      "type": "branch"
+    }
+  ],
+  "doors": [
+    {
+      "room_id": 0,
+      "wall": "right",
+      "axis": "y",
+      "pos": 2.15,
+      "x": 7.1000000000000005,
+      "y": 2.15,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        7.1000000000000005,
+        1.7435
+      ],
+      "p1": [
+        7.1000000000000005,
+        2.5564999999999998
+      ],
+      "id": "D_y_7.100_1.744_7.100_2.556",
+      "room_ids": [
+        0,
+        "C:6"
+      ]
+    },
+    {
+      "room_id": 1,
+      "wall": "top",
+      "axis": "x",
+      "pos": 3.5500000000000003,
+      "x": 3.5500000000000003,
+      "y": 8.6,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        3.1435000000000004,
+        8.6
+      ],
+      "p1": [
+        3.9565,
+        8.6
+      ],
+      "id": "D_x_3.144_8.600_3.957_8.600",
+      "room_ids": [
+        1,
+        "C:0"
+      ]
+    },
+    {
+      "room_id": 1,
+      "wall": "right",
+      "axis": "y",
+      "pos": 6.449999999999999,
+      "x": 7.1000000000000005,
+      "y": 6.449999999999999,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        7.1000000000000005,
+        6.043499999999999
+      ],
+      "p1": [
+        7.1000000000000005,
+        6.8565
+      ],
+      "id": "D_y_7.100_6.043_7.100_6.856",
+      "room_ids": [
+        1,
+        "C:6"
+      ]
+    },
+    {
+      "room_id": 2,
+      "wall": "left",
+      "axis": "y",
+      "pos": 2.15,
+      "x": 8.9,
+      "y": 2.15,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        8.9,
+        1.7435
+      ],
+      "p1": [
+        8.9,
+        2.5564999999999998
+      ],
+      "id": "D_y_8.900_1.744_8.900_2.556",
+      "room_ids": [
+        "C:6",
+        2
+      ]
+    },
+    {
+      "room_id": 3,
+      "wall": "left",
+      "axis": "y",
+      "pos": 2.15,
+      "x": 15.0,
+      "y": 2.15,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        15.0,
+        1.7435
+      ],
+      "p1": [
+        15.0,
+        2.5564999999999998
+      ],
+      "id": "D_y_15.000_1.744_15.000_2.556",
+      "room_ids": [
+        3,
+        "C:8"
+      ]
+    },
+    {
+      "room_id": 4,
+      "wall": "right",
+      "axis": "y",
+      "pos": 6.449999999999999,
+      "x": 13.600000000000001,
+      "y": 6.449999999999999,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        13.600000000000001,
+        6.043499999999999
+      ],
+      "p1": [
+        13.600000000000001,
+        6.8565
+      ],
+      "id": "D_y_13.600_6.043_13.600_6.856",
+      "room_ids": [
+        "C:7",
+        4
+      ]
+    },
+    {
+      "room_id": 4,
+      "wall": "left",
+      "axis": "y",
+      "pos": 6.449999999999999,
+      "x": 8.9,
+      "y": 6.449999999999999,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        8.9,
+        6.043499999999999
+      ],
+      "p1": [
+        8.9,
+        6.8565
+      ],
+      "id": "D_y_8.900_6.043_8.900_6.856",
+      "room_ids": [
+        "C:6",
+        4
+      ]
+    },
+    {
+      "room_id": 5,
+      "wall": "left",
+      "axis": "y",
+      "pos": 7.6499999999999995,
+      "x": 14.8,
+      "y": 7.6499999999999995,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        14.8,
+        7.243499999999999
+      ],
+      "p1": [
+        14.8,
+        8.0565
+      ],
+      "id": "D_y_14.800_7.243_14.800_8.056",
+      "room_ids": [
+        "C:7",
+        5
+      ]
+    },
+    {
+      "room_id": 6,
+      "wall": "top",
+      "axis": "x",
+      "pos": 2.25,
+      "x": 2.25,
+      "y": 14.3,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        1.8435000000000001,
+        14.3
+      ],
+      "p1": [
+        2.6565,
+        14.3
+      ],
+      "id": "D_x_1.844_14.300_2.656_14.300",
+      "room_ids": [
+        "C:5",
+        6
+      ]
+    },
+    {
+      "room_id": 6,
+      "wall": "bottom",
+      "axis": "x",
+      "pos": 2.25,
+      "x": 2.25,
+      "y": 10.4,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        1.8435000000000001,
+        10.4
+      ],
+      "p1": [
+        2.6565,
+        10.4
+      ],
+      "id": "D_x_1.844_10.400_2.656_10.400",
+      "room_ids": [
+        6,
+        "C:0"
+      ]
+    },
+    {
+      "room_id": 7,
+      "wall": "right",
+      "axis": "y",
+      "pos": 12.350000000000001,
+      "x": 9.0,
+      "y": 12.350000000000001,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        9.0,
+        11.943500000000002
+      ],
+      "p1": [
+        9.0,
+        12.7565
+      ],
+      "id": "D_y_9.000_11.944_9.000_12.757",
+      "room_ids": [
+        "C:1",
+        7
+      ]
+    },
+    {
+      "room_id": 7,
+      "wall": "bottom",
+      "axis": "x",
+      "pos": 6.75,
+      "x": 6.75,
+      "y": 10.4,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        6.3435,
+        10.4
+      ],
+      "p1": [
+        7.1565,
+        10.4
+      ],
+      "id": "D_x_6.343_10.400_7.157_10.400",
+      "room_ids": [
+        "C:0",
+        7
+      ]
+    },
+    {
+      "room_id": 8,
+      "wall": "bottom",
+      "axis": "x",
+      "pos": 2.15,
+      "x": 2.15,
+      "y": 16.1,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        1.7435,
+        16.1
+      ],
+      "p1": [
+        2.5564999999999998,
+        16.1
+      ],
+      "id": "D_x_1.744_16.100_2.556_16.100",
+      "room_ids": [
+        8,
+        "C:5"
+      ]
+    },
+    {
+      "room_id": 9,
+      "wall": "right",
+      "axis": "y",
+      "pos": 18.05,
+      "x": 9.0,
+      "y": 18.05,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        9.0,
+        17.6435
+      ],
+      "p1": [
+        9.0,
+        18.456500000000002
+      ],
+      "id": "D_y_9.000_17.643_9.000_18.457",
+      "room_ids": [
+        9,
+        "C:1"
+      ]
+    },
+    {
+      "room_id": 9,
+      "wall": "bottom",
+      "axis": "x",
+      "pos": 6.65,
+      "x": 6.65,
+      "y": 16.1,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        6.2435,
+        16.1
+      ],
+      "p1": [
+        7.056500000000001,
+        16.1
+      ],
+      "id": "D_x_6.244_16.100_7.057_16.100",
+      "room_ids": [
+        9,
+        "C:5"
+      ]
+    },
+    {
+      "room_id": 10,
+      "wall": "top",
+      "axis": "x",
+      "pos": 12.75,
+      "x": 12.75,
+      "y": 14.200000000000001,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        12.3435,
+        14.200000000000001
+      ],
+      "p1": [
+        13.1565,
+        14.200000000000001
+      ],
+      "id": "D_x_12.344_14.200_13.156_14.200",
+      "room_ids": [
+        10,
+        "C:2"
+      ]
+    },
+    {
+      "room_id": 10,
+      "wall": "bottom",
+      "axis": "x",
+      "pos": 12.75,
+      "x": 12.75,
+      "y": 10.4,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        12.3435,
+        10.4
+      ],
+      "p1": [
+        13.1565,
+        10.4
+      ],
+      "id": "D_x_12.344_10.400_13.156_10.400",
+      "room_ids": [
+        10,
+        "C:0"
+      ]
+    },
+    {
+      "room_id": 11,
+      "wall": "bottom",
+      "axis": "x",
+      "pos": 17.95,
+      "x": 17.95,
+      "y": 10.4,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        17.543499999999998,
+        10.4
+      ],
+      "p1": [
+        18.3565,
+        10.4
+      ],
+      "id": "D_x_17.543_10.400_18.357_10.400",
+      "room_ids": [
+        11,
+        "C:0"
+      ]
+    },
+    {
+      "room_id": 11,
+      "wall": "top",
+      "axis": "x",
+      "pos": 17.95,
+      "x": 17.95,
+      "y": 14.200000000000001,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        17.543499999999998,
+        14.200000000000001
+      ],
+      "p1": [
+        18.3565,
+        14.200000000000001
+      ],
+      "id": "D_x_17.543_14.200_18.357_14.200",
+      "room_ids": [
+        11,
+        "C:2"
+      ]
+    },
+    {
+      "room_id": 12,
+      "wall": "bottom",
+      "axis": "x",
+      "pos": 12.8,
+      "x": 12.8,
+      "y": 16.0,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        12.393500000000001,
+        16.0
+      ],
+      "p1": [
+        13.2065,
+        16.0
+      ],
+      "id": "D_x_12.394_16.000_13.207_16.000",
+      "room_ids": [
+        "C:2",
+        12
+      ]
+    },
+    {
+      "room_id": 13,
+      "wall": "bottom",
+      "axis": "x",
+      "pos": 18.0,
+      "x": 18.0,
+      "y": 16.0,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        17.5935,
+        16.0
+      ],
+      "p1": [
+        18.4065,
+        16.0
+      ],
+      "id": "D_x_17.593_16.000_18.407_16.000",
+      "room_ids": [
+        "C:2",
+        13
+      ]
+    },
+    {
+      "room_id": 13,
+      "wall": "left",
+      "axis": "y",
+      "pos": 18.0,
+      "x": 16.0,
+      "y": 18.0,
+      "type": "normal",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        16.0,
+        17.5935
+      ],
+      "p1": [
+        16.0,
+        18.4065
+      ],
+      "id": "D_y_16.000_17.593_16.000_18.407",
+      "room_ids": [
+        "C:3",
+        13
+      ]
+    },
+    {
+      "room_id": 8,
+      "wall": "right",
+      "axis": "y",
+      "pos": 18.05,
+      "x": 4.3,
+      "y": 18.05,
+      "type": "interior",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        4.3,
+        17.6435
+      ],
+      "p1": [
+        4.3,
+        18.456500000000002
+      ],
+      "id": "D_y_4.300_17.643_4.300_18.457",
+      "room_ids": [
+        8,
+        9
+      ]
+    },
+    {
+      "room_id": 6,
+      "wall": "right",
+      "axis": "y",
+      "pos": 12.350000000000001,
+      "x": 4.5,
+      "y": 12.350000000000001,
+      "type": "interior",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        4.5,
+        11.943500000000002
+      ],
+      "p1": [
+        4.5,
+        12.7565
+      ],
+      "id": "D_y_4.500_11.944_4.500_12.757",
+      "room_ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "room_id": 2,
+      "wall": "top",
+      "axis": "x",
+      "pos": 11.25,
+      "x": 11.25,
+      "y": 4.3,
+      "type": "interior",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        10.8435,
+        4.3
+      ],
+      "p1": [
+        11.6565,
+        4.3
+      ],
+      "id": "D_x_10.844_4.300_11.656_4.300",
+      "room_ids": [
+        2,
+        4
+      ]
+    },
+    {
+      "room_id": 3,
+      "wall": "top",
+      "axis": "x",
+      "pos": 16.7,
+      "x": 16.7,
+      "y": 4.3,
+      "type": "interior",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        16.293499999999998,
+        4.3
+      ],
+      "p1": [
+        17.1065,
+        4.3
+      ],
+      "id": "D_x_16.293_4.300_17.107_4.300",
+      "room_ids": [
+        3,
+        5
+      ]
+    },
+    {
+      "room_id": 0,
+      "wall": "top",
+      "axis": "x",
+      "pos": 4.8500000000000005,
+      "x": 4.8500000000000005,
+      "y": 4.3,
+      "type": "interior",
+      "forced": false,
+      "width": 0.813,
+      "height": 2.1,
+      "p0": [
+        4.4435,
+        4.3
+      ],
+      "p1": [
+        5.256500000000001,
+        4.3
+      ],
+      "id": "D_x_4.444_4.300_5.257_4.300",
+      "room_ids": [
+        0,
+        1
+      ]
+    }
+  ],
+  "funnel_events": [],
+  "funnel_summary": {},
+  "push_points": []
+}

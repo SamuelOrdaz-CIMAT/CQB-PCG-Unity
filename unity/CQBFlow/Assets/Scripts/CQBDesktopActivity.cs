@@ -12,7 +12,8 @@ public sealed class CQBDesktopActivity : MonoBehaviour
     { public string id,point,occupant; public Vector3 playerPosition; public bool doorOpen,expectedVisible; }
     [Serializable] public class Configuration
     {
-        public string caseId="C01",revision="desktop_r3",inputSha256,mapId,doorId;
+        public string caseId="C01",revision="desktop_r4_map_identity_20261204",inputSha256,mapId,doorId;
+        public string navigationAid="Observer P1/P2 and live occupant A/B map positions. No expected-visibility answer is shown.";
         public long seed;
         public float zoneRadius=.30f,aimToleranceDegrees=8f,referenceHeight=1.55f;
         public string selection="Technical candidate, not an advisor-approved case. First usable door in ID order and fixed candidate offsets.";
@@ -50,7 +51,7 @@ public sealed class CQBDesktopActivity : MonoBehaviour
     public bool PanelVisible=true;
     public int Step => Current!=null?Current.observations.Count:0;
     public Condition ActiveCondition => Running&&Config!=null&&Step<Config.conditions.Length?Config.conditions[Step]:null;
-    public bool PreparedForActiveInput => IdentityMatches();
+    public bool PreparedForActiveInput => IdentityMatches()&&OccupantPositionsMatch();
     public sealed class StepGuide
     {
         public string instruction,orientation;
@@ -61,7 +62,7 @@ public sealed class CQBDesktopActivity : MonoBehaviour
     public CQBDoorInteractable TargetDoor {get;private set;}
     CQBLevelGenerator generator;
     CQBLayoutBrowser browser;
-    Camera camera;
+    new Camera camera;
     float nextSample;
     bool lastDoor,priorLock;
     [NonSerialized] GUIStyle label,button,activityHeading,activitySection,activityValue,activityHint;
@@ -69,8 +70,14 @@ public sealed class CQBDesktopActivity : MonoBehaviour
     void Awake(){generator=GetComponent<CQBLevelGenerator>();}
     CQBSoldierOccupant Actor(string id) => CQBNavigationMap.OccupantsForMap(generator.CurrentLevelData,generator.OfflineFixtureSha256,false).FirstOrDefault(a=>a.occupantId==id);
     bool IdentityMatches()=>Config!=null&&generator!=null&&browser!=null&&browser.Active!=null&&browser.Active.hash==Config.inputSha256&&generator.OfflineFixtureSha256==Config.inputSha256;
+    bool OccupantPositionsMatch()
+    {
+        if(Config==null||generator==null||generator.CurrentLevelData==null)return false;
+        var a=Actor("A");var b=Actor("B");
+        return a!=null&&b!=null&&Vector3.Distance(a.transform.position,Config.occupantA)<=.01f&&Vector3.Distance(b.transform.position,Config.occupantB)<=.01f;
+    }
     public Configuration NavigationConfiguration(string mapId,string hash)
-    {return IdentityMatches()&&Config.mapId==mapId&&Config.inputSha256==hash?Config:null;}
+    {return PreparedForActiveInput&&!browser.Busy&&Config.mapId==mapId&&Config.inputSha256==hash?Config:null;}
     public StepGuide GetStepGuide()
     {
         var guide=new StepGuide{instruction="Prepara e inicia la actividad en F9.",orientation="Sin referencia disponible"};
@@ -87,7 +94,7 @@ public sealed class CQBDesktopActivity : MonoBehaviour
         float yaw=Vector3.SignedAngle(Vector3.ProjectOnPlane(camera.transform.forward,Vector3.up),Vector3.ProjectOnPlane(delta,Vector3.up),Vector3.up);
         guide.orientation=guide.aimReady?"Orientación lista":Mathf.Abs(yaw)>Config.aimToleranceDegrees?(yaw>0?"Gira a la derecha":"Gira a la izquierda"):projected.y>.5f?"Sube la mira":"Baja la mira";
         if(!guide.doorReady)guide.instruction=TargetDoor.IsAnimating?"Espera a que la puerta D deje de moverse.":(c.doorOpen?"Abre":"Cierra")+" la puerta D con E; después vuelve a "+c.point+". Ubícala en el mapa F4.";
-        else if(!guide.pointReady)guide.instruction="Camina hasta "+c.point+" (mapa F4). Faltan "+guide.distance.ToString("0.0")+" m en línea recta; busca el recorrido por los espacios.";
+        else if(!guide.pointReady)guide.instruction="Colócate tú en "+c.point+" (F4). Es tu punto de observación, no la posición del ocupante. Faltan "+guide.distance.ToString("0.0")+" m en línea recta.";
         else if(!guide.aimReady)guide.instruction=guide.orientation+" hacia la referencia de "+c.occupant+" (altura del pecho). Usa botón derecho + ratón.";
         else guide.instruction="Observa la referencia de "+c.occupant+" y responde Y si la ves o U si no la ves.";
         return guide;
@@ -111,6 +118,7 @@ public sealed class CQBDesktopActivity : MonoBehaviour
     }
     public IEnumerator Prepare()
     {
+        GetComponent<CQBTargetPractice>()?.EndPractice("case_prepare");
         browser=generator.LayoutBrowser;
         if(Preparing||Running||browser==null||browser.Busy||browser.Active==null){Status="Espera a que termine la carga.";yield break;}
         Preparing=true;generator.DesktopProbeActive=true;browser.CollapseControls();
@@ -167,9 +175,9 @@ public sealed class CQBDesktopActivity : MonoBehaviour
                 }
                 if(Config!=null)break;
             }
-            if(Config==null){Status="Este plano no ofrece las condiciones fijadas. Conserva el rechazo y prueba otro en Exploración.";yield break;}
+            if(Config==null){Status="La búsqueda configurada no encontró las condiciones. Conserva el resultado; no demuestra que sean imposibles en este plano.";yield break;}
             File.WriteAllText(Path.Combine(preparation,"configuration.json"),JsonUtility.ToJson(Config,true));
-            Status="Candidato preparado. F7 inicia; la pertinencia CQB sigue pendiente de revisión.";
+            Status="Candidato preparado. F7 inicia las comprobaciones del caso C01; no es una certificación táctica.";
         }
         finally
         {
@@ -222,8 +230,9 @@ public sealed class CQBDesktopActivity : MonoBehaviour
     }
     public bool Begin(string source)
     {
+        GetComponent<CQBTargetPractice>()?.EndPractice("case_begin");
         browser=generator.LayoutBrowser;
-        if(Running||Preparing||!IdentityMatches()||browser.Busy){Status="Prepara de nuevo el caso del JSON activo.";return false;}
+        if(Running||Preparing||!PreparedForActiveInput||browser.Busy){Status="Prepara de nuevo el caso: deben coincidir el JSON y las posiciones actuales de A/B.";return false;}
         foreach(var door in FindObjectsOfType<CQBDoorInteractable>())door.SetOpen(false,true);
         Actor("A").Initialize("A",Actor("A").roomId,Config.mapId,Config.inputSha256);
         Actor("B").Initialize("B",Actor("B").roomId,Config.mapId,Config.inputSha256);
@@ -272,6 +281,7 @@ public sealed class CQBDesktopActivity : MonoBehaviour
     }
     public void ResetCase(string reason)
     {
+        GetComponent<CQBTargetPractice>()?.EndPractice("case_reset");
         if(Running)Abort(reason);
         if(!IdentityMatches()){Status="El JSON cambió. Prepara otro caso.";return;}
         foreach(var door in FindObjectsOfType<CQBDoorInteractable>())door.SetOpen(false,true);
@@ -350,7 +360,7 @@ public sealed class CQBDesktopActivity : MonoBehaviour
                 GUILayout.Label(guide.instruction,label);GUILayout.Space(12);
                 GUILayout.Label((guide.pointReady?"Listo":"Pendiente")+" · Estar en "+condition.point+"   |   "+(guide.doorReady?"Listo":"Pendiente")+" · Puerta "+(condition.doorOpen?"abierta":"cerrada"),activityHint);
                 GUILayout.Label((guide.aimReady?"Listo":"Pendiente")+" · Mirar hacia "+condition.occupant,activityHint);GUILayout.Space(12);
-                GUILayout.Label("PUNTO DE OBSERVACIÓN",activitySection);
+                GUILayout.Label("DONDE DEBES COLOCARTE TÚ",activitySection);
                 GUILayout.Label(condition.point+"     X "+condition.playerPosition.x.ToString("0.00")+" m     Z "+condition.playerPosition.z.ToString("0.00")+" m",activityValue);
                 GUILayout.Space(8);
                 GUILayout.Label("PUERTA REQUERIDA",activitySection);
@@ -362,7 +372,7 @@ public sealed class CQBDesktopActivity : MonoBehaviour
                     GUILayout.Label("X "+p.x.ToString("0.00")+" m     Z "+p.z.ToString("0.00")+" m",label);
                 }
                 GUILayout.Space(12);
-                GUILayout.Label("F4: P1, P2 y puerta D. Los puntos son destinos, no una ruta calculada.",activityHint);
+                GUILayout.Label("F4: Tú en P1/P2; ocupantes A/B en sus posiciones reales; D es la puerta. No se calcula una ruta.",activityHint);
             }
             else
             {

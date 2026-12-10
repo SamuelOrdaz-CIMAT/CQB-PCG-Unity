@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "episodes": 30,
+  "tolerance": 0.001,
+  "Editor": "piloto_entrega_final",
+  "Windows": "Windows_final",
+  "note": "Same inputs repeated, not another independent sample."
+}

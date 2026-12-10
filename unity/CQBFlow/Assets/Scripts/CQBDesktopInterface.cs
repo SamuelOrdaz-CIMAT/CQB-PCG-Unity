@@ -18,6 +18,16 @@ public sealed class CQBDesktopInterface : MonoBehaviour
     Vector2 scroll;
     [System.NonSerialized] GUIStyle body,heading,small,button;
     int helpTab;
+    bool confirmQuit;
+    public bool QuitPromptOpen=>confirmQuit;
+    public static void QuitApplication()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying=false;
+#else
+        Application.Quit();
+#endif
+    }
     public static float InterfaceScale => Mathf.Clamp(Mathf.Min(Screen.width/1280f,Screen.height/600f),.8f,2f);
     public void Initialize(CQBLevelGenerator value)
     {
@@ -50,6 +60,14 @@ public sealed class CQBDesktopInterface : MonoBehaviour
     void Update()
     {
         if(generator==null)return;
+        bool ctrl=Input.GetKey(KeyCode.LeftControl)||Input.GetKey(KeyCode.RightControl);
+        if(ctrl&&Input.GetKeyDown(KeyCode.Q)){confirmQuit=!confirmQuit;if(confirmQuit)Cursor.lockState=CursorLockMode.None;}
+        if(confirmQuit)
+        {
+            if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter))QuitApplication();
+            if(Input.GetKeyDown(KeyCode.Escape))confirmQuit=false;
+            return;
+        }
         if(Input.GetKeyDown(KeyCode.F2))ToggleHidden();
         if(Input.GetKeyDown(KeyCode.F1))Toggle(Panel.Help);
         if(Input.GetKeyDown(KeyCode.F4))Toggle(Panel.Map);
@@ -68,22 +86,23 @@ public sealed class CQBDesktopInterface : MonoBehaviour
     {var c=GUI.color;GUI.color=new Color(.045f,.075f,.115f,.98f);GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=c;}
     void OnGUI()
     {
-        if(generator==null||Hidden)return;
+        if(generator==null||(Hidden&&!confirmQuit))return;
         EnsureStyles();var matrix=GUI.matrix;int depth=GUI.depth;GUI.depth=-50;
         float scale=InterfaceScale;
         GUI.matrix=matrix*Matrix4x4.Scale(new Vector3(scale,scale,1));
         float sw=Screen.width/scale,sh=Screen.height/scale;
         try
         {
-            float barWidth=Mathf.Min(628,sw-24),x=12,y=sh-43;
+            float barWidth=Mathf.Min(751,sw-24),x=12,y=sh-43;
+            if(confirmQuit){DrawQuit(sw,sh);return;}
             Card(new Rect(x,y,barWidth,33));
-            string[] texts={"F1 Instrucciones","F4 Mapa","F5 Planos","F9 Actividad","F2 Ocultar todo"};
-            float[] widths={139,95,102,116,140};float left=x+5;
+            string[] texts={"F1 Instrucciones","F4 Mapa","F5 Planos","F9 Actividad","F2 Ocultar todo","Salir · Ctrl+Q"};
+            float[] widths={139,95,102,116,140,118};float left=x+5;
             for(int i=0;i<texts.Length;i++)
             {
                 if(left+widths[i]>x+barWidth-4)break;
                 if(GUI.Button(new Rect(left,y+4,widths[i],25),texts[i],button))
-                {if(i==4)ToggleHidden();else Toggle(new[]{Panel.Help,Panel.Map,Panel.Plans,Panel.Activity}[i]);}
+                {if(i==5){confirmQuit=true;Cursor.lockState=CursorLockMode.None;}else if(i==4)ToggleHidden();else Toggle(new[]{Panel.Help,Panel.Map,Panel.Plans,Panel.Activity}[i]);}
                 left+=widths[i]+5;
             }
             if((OpenPanel==Panel.None||OpenPanel==Panel.Map)&&activity!=null&&activity.ActiveCondition!=null)
@@ -98,6 +117,15 @@ public sealed class CQBDesktopInterface : MonoBehaviour
             if(OpenPanel==Panel.Diagnostics&&GUI.Button(new Rect(sw-97,12,83,27),"Cerrar · F3",button))ClosePanels();
         }
         finally{GUI.matrix=matrix;GUI.depth=depth;}
+    }
+    void DrawQuit(float sw,float sh)
+    {
+        float w=Mathf.Min(420,sw-32),h=150,x=(sw-w)/2,y=(sh-h)/2;
+        Card(new Rect(x,y,w,h));
+        GUI.Label(new Rect(x+20,y+16,w-40,28),"¿Salir del programa?",heading);
+        GUI.Label(new Rect(x+20,y+50,w-40,40),"Enter confirma · Escape cancela",body);
+        if(GUI.Button(new Rect(x+20,y+h-48,(w-50)/2,32),"Salir",button))QuitApplication();
+        if(GUI.Button(new Rect(x+30+(w-50)/2,y+h-48,(w-50)/2,32),"Cancelar",button))confirmQuit=false;
     }
     void DrawHelp(float sw,float sh)
     {
@@ -117,7 +145,7 @@ public sealed class CQBDesktopInterface : MonoBehaviour
             GUILayout.Space(12);GUILayout.Label("Durante la actividad",heading);
             GUILayout.Label("Paso 1 · En P1, con D cerrada, mira hacia A y registra Y / U.\nPaso 2 · Acércate a D, ábrela con E, vuelve a P1 y registra otra observación de A.\nPaso 3 · Deja D abierta, camina hasta P2 y registra una observación de B.\nPaso 4 · Vuelve a D, ciérrala con E, regresa a P2 y registra otra observación de B.",body);
             GUILayout.Space(10);GUILayout.Label("La indicación inferior dice qué falta: ajustar D, llegar al punto u orientar la mira. F9 muestra las comprobaciones. Orienta con botón derecho + ratón; Escape libera el cursor. Cuando estés listo, Y registra que ves la referencia y U que no la ves. Una respuesta aceptada avanza al siguiente paso; una respuesta fuera de las condiciones no avanza. La guía no revela la respuesta esperada.",body);
-            GUILayout.Space(10);GUILayout.Label("Si la puerta se atasca, aléjate de su recorrido y vuelve a pulsar E. La distancia al punto es en línea recta, no una ruta que atraviese paredes. Las posiciones de los ocupantes permanecen ocultas en el mapa durante la sesión.",body);
+            GUILayout.Space(10);GUILayout.Label("Si la puerta se atasca, aléjate de su recorrido y vuelve a pulsar E. La distancia al punto es en línea recta, no una ruta que atraviese paredes. El mapa distingue tus destinos P1/P2 de las posiciones actuales A/B; no revela la respuesta de visibilidad.",body);
             GUILayout.Space(12);GUILayout.Label("Cierre y reinicio",heading);
             GUILayout.Label("Tras la cuarta respuesta aparece Secuencia guardada en F9, con la carpeta del registro. No hace falta pulsar otro botón para guardar. F8 (o R) interrumpe y restaura el inicio; conserva el registro anterior. Detener Play también interrumpe una sesión activa. Completar las respuestas no sustituye la revisión de imágenes, recorrido y pertinencia del caso.",body);
         }
@@ -125,8 +153,10 @@ public sealed class CQBDesktopInterface : MonoBehaviour
         {
             GUILayout.Label("Desplazamiento e interacción",heading);
             GUILayout.Label("WASD   Moverse\nBotón derecho + ratón   Orientar la vista\nEscape   Liberar el cursor\nE   Accionar la puerta enfocada\nY / U   Registrar visible / no visible",body);
+            GUILayout.Space(14);GUILayout.Label("Práctica opcional de interacción",heading);
+            GUILayout.Label("Fuera de C01 y en Exploración: F10 activa D02. Observa el distintivo y apunta al cuerpo: I declara azul/círculo; O declara naranja/rombo. El azul correctamente identificado permite clic izquierdo; el naranja permanece como control. F11 restaura. Modo libre omite la clasificación. Cierra los paneles para interactuar. No hay percepción del jugador por los ocupantes ni disparo automático. El sonido y el movimiento visual del arma son presentación. La postura se fija al preparar C01; sus registros se guardan aparte.",body);
             GUILayout.Space(14);GUILayout.Label("Ventanas",heading);
-            GUILayout.Label("F1   Instrucciones\nF2   Ocultar o restaurar toda la interfaz\nF4   Abrir o cerrar el mapa\nM   Ampliar el mapa abierto\nF5   Planos guardados y generación\nF9   Controles y estado de actividad\nF3   Diagnóstico",body);
+            GUILayout.Label("F1   Instrucciones\nF2   Ocultar o restaurar toda la interfaz\nF4   Abrir o cerrar el mapa\nM   Ampliar el mapa abierto\nF5   Planos guardados y generación\nF9   Controles y estado de actividad\nF3   Diagnóstico\nCtrl+Q   Salir del programa (Enter confirma)",body);
             GUILayout.Space(14);GUILayout.Label("Actividad",heading);
             GUILayout.Label("F6   Preparar el candidato\nF7   Iniciar una sesión\nF8 / R   Reiniciar conservando el registro\nDurante la sesión, el JSON permanece fijo. Ocultar ventanas no detiene ni reinicia la actividad.",body);
             GUILayout.Space(10);GUILayout.Label("Al abrir esta ayuda se bloquean el movimiento y la interacción con la puerta para facilitar la lectura. La sesión y su registro continúan.",small);

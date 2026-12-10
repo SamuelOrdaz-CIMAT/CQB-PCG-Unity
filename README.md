@@ -1,121 +1,302 @@
-# Generación de distribuciones espaciales e integración con Unity
+<p align="center">
+  <img src="docs/images/portada.png" alt="CQB · PCG · Unity: entornos procedurales para entrenamiento CQB y robots móviles simulados" width="100%">
+</p>
 
-Flujo de investigación que configura, genera, postprocesa, enriquece y deduplica,
-evalúa y exporta distribuciones de habitaciones, corredores y puertas. Compara
-implementaciones propias de BSP, Partition-Pack y Shape Grammar. La API del
-demostrador utiliza Shape Grammar.
+<p align="center">
+  <a href="https://github.com/SamuelOrdaz-CIMAT/CQB-PCG-Unity/releases/latest"><b>⬇ Descargar la versión portable para Windows</b></a>
+  ·
+  <a href="#inicio-rápido">Inicio rápido</a>
+  ·
+  <a href="#resultados-principales">Resultados</a>
+  ·
+  <a href="#robots-móviles-simulados-n01-y-n02">Robots móviles</a>
+  ·
+  <a href="#cómo-citar">Cómo citar</a>
+</p>
 
-El proyecto Unity permite cargar un JSON identificado, orientarse con el plano,
-observar ocupantes estáticos, interactuar con una puerta y conservar registros.
-Esta entrega portable utiliza figuras humanas simples hechas con primitivas de
-Unity. Los modelos detallados, armas, efectos y ML-Agents del proyecto de trabajo
-no se distribuyen ni son necesarios para este caso.
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="Unity" src="https://img.shields.io/badge/Unity-2022.3.62f3-222222?logo=unity&logoColor=white">
+  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-78%20OK-59A14F">
+  <img alt="Contrato" src="https://img.shields.io/badge/contrato%20de%20evaluaci%C3%B3n-3.0-4C78A8">
+  <img alt="Plataforma" src="https://img.shields.io/badge/Windows-portable-E15759?logo=windows&logoColor=white">
+</p>
 
-## Requisitos
+# Generación procedural y evaluación de distribuciones interiores para CQB
 
-- Python 3.12 de 64 bits.
-- Unity **2022.3.62f3** para abrir la escena o compilarla.
-- Windows para el ejecutable de escritorio y los comandos de este documento.
-- Git para conservar versiones. La licencia del código propio está pendiente;
-  véase [docs/LICENCIA_Y_RECURSOS.md](docs/LICENCIA_Y_RECURSOS.md).
+Software de la tesis **«Generación procedural y evaluación de distribuciones
+interiores orientadas a la simulación de combate en espacios cerrados»**
+(Maestría en Ciencias con orientación en Robótica, CIMAT, 2026).
 
-## Inicio rápido en Windows
+El proyecto genera plantas interiores (habitaciones, corredores y puertas) con
+tres algoritmos implementados desde cero, las evalúa con un contrato de métricas
+fijado de antemano y las lleva a una escena de Unity. En esa escena se pueden
+recorrer, se puede interactuar con las puertas y un **robot móvil simulado**
+planifica y ejecuta rutas sobre ellas.
 
-Desde la raíz de este repositorio:
+| | |
+|---|---|
+| **Generadores** | BSP, Partition-Pack y Shape Grammar (implementaciones propias) |
+| **Evaluación** | Contrato 3.0: validez técnica, coherencia de corredores, carga de reparación, visibilidad, cuellos de botella y complejidad topológica |
+| **Integración** | API local en Flask → JSON identificado → escena de escritorio en Unity |
+| **Robótica** | Espacio de configuraciones, búsqueda A*, agente cinemático con cámara RGB y estudio de navegabilidad por tamaño de robot |
+
+---
+
+## Contenido
+
+- [Vista rápida](#vista-rápida)
+- [Inicio rápido](#inicio-rápido)
+- [Flujo del sistema](#flujo-del-sistema)
+- [Resultados principales](#resultados-principales)
+- [Robots móviles simulados (N01 y N02)](#robots-móviles-simulados-n01-y-n02)
+- [Uso de la API](#uso-de-la-api)
+- [Proyecto Unity y controles](#proyecto-unity-y-controles)
+- [Reproducir los análisis](#reproducir-los-análisis)
+- [Estructura del repositorio](#estructura-del-repositorio)
+- [Alcance](#alcance)
+- [Cómo citar](#cómo-citar)
+- [Licencia y recursos](#licencia-y-recursos)
+
+---
+
+## Vista rápida
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/n01_vista_cenital.png" alt="Vista cenital de N01 con la ruta de A*, el recorrido y la cámara del robot"></td>
+    <td width="50%"><img src="docs/images/n01_explicacion.png" alt="Panel de N01 que explica qué es el robot, qué hace y para qué sirve"></td>
+  </tr>
+  <tr>
+    <td><b>N01 en ejecución.</b> Ruta planificada con A* (cian), recorrido real (amarillo) y lo que ve la cámara del robot.</td>
+    <td><b>Panel F12.</b> Qué es el agente, qué hace y para qué sirve, antes de evaluar el plano.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/planos_generacion.png" alt="Panel de planos con generación de un plano nuevo"></td>
+    <td><img src="docs/images/n01_resumen.png" alt="Resumen de N01: puertas cerradas sin ruta, abiertas con llegada sin choques"></td>
+  </tr>
+  <tr>
+    <td><b>Planos (F5).</b> Genera un plano nuevo con el servidor local y lo carga en la escena.</td>
+    <td><b>Resumen de N01.</b> Puertas cerradas: sin ruta. Puertas abiertas: llegada sin choques.</td>
+  </tr>
+</table>
+
+---
+
+## Inicio rápido
+
+### Opción A: versión portable (sin instalar nada)
+
+1. Descarga `CQB_PORTABLE_N02_OE7_20261209.zip` desde
+   [Releases](https://github.com/SamuelOrdaz-CIMAT/CQB-PCG-Unity/releases/latest).
+2. Descomprímelo en cualquier carpeta.
+3. Abre **`INICIAR_DEMOSTRACION.bat`**. Se abren el servidor de planos y la aplicación de Unity.
+
+Requisitos: Windows 10 u 11 de 64 bits. No hace falta instalar Python ni Unity.
+Si Windows muestra «Windows protegió su PC», elige *Más información → Ejecutar de todas formas*
+(los ejecutables no están firmados).
+
+### Opción B: desde el código
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe tools/run_api.py
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests      # 78 pruebas
+.\.venv\Scripts\python.exe tools/run_api.py                       # http://127.0.0.1:5000
 ```
 
-El servicio escucha en `http://127.0.0.1:5000`. Está configurado para uso local.
-En otra terminal:
+Después abre `unity/CQBFlow/` con Unity **2022.3.62f3** y entra en Play en
+`Assets/Scenes/CQBFlow.unity`. La escena carga un plano incluido aunque la API no
+esté activa; la API hace falta para generar planos nuevos.
+
+---
+
+## Flujo del sistema
+
+```mermaid
+flowchart LR
+    A[Configuración<br/>LayoutSpec] --> B[Generación<br/>BSP · Partition-Pack · Shape Grammar]
+    B --> C[Postproceso común<br/>reparación de puertas y conectividad]
+    C --> D[Evaluación<br/>contrato 3.0]
+    D --> E[Exportación JSON<br/>identidad + geometría + métricas]
+    E --> F[Unity<br/>escena de escritorio]
+    F --> G[C01: caso de uso<br/>puerta y observación]
+    F --> H[N01: robot móvil<br/>A* + ejecución + cámara]
+    E --> I[N02: navegabilidad<br/>espacio de configuraciones]
+```
+
+Las métricas se calculan en Python. Unity no recalcula el contrato: carga el JSON,
+construye la escena y conserva registros de lo que ocurre en ella.
+
+---
+
+## Resultados principales
+
+Comparación oficial: 600 corridas (3 implementaciones × 2 tamaños de mapa × 100 semillas).
+
+| Implementación | Validez técnica 50 m | Validez técnica 80 m | Coherencia de corredores 50 m → 80 m | Carga de reparación 80 m |
+|---|---:|---:|---:|---:|
+| BSP | 0.67 | 0.08 | 0.627 → 0.426 | 0.0638 |
+| Partition-Pack | 1.00 | 0.76 | 0.826 → 0.704 | 0.0071 |
+| **Shape Grammar** | **0.99** | **0.95** | **1.000 → 1.000** | **0.0020** |
+
+- **Shape Grammar** tiene el menor descenso de validez técnica al pasar de 50 a 80 m:
+  −0.04 [−0.102, 0.013], frente a −0.24 de Partition-Pack y −0.59 de BSP
+  (intervalos de Newcombe al 95 %).
+- Conserva la coherencia de corredores en ambos tamaños, como corresponde a su
+  estructura troncal–ramal.
+- A 80 m su carga de reparación es menor que la de Partition-Pack. A 50 m la
+  diferencia con Partition-Pack es mínima.
+
+<p align="center">
+  <img src="docs/images/fig_4_02_validez_tecnica_tercias.png" alt="Validez técnica por tamaño de mapa e implementación" width="49%">
+  <img src="docs/images/fig_4_03_coherencia_tercias.png" alt="Coherencia de corredores por tamaño de mapa e implementación" width="49%">
+</p>
+
+---
+
+## Robots móviles simulados (N01 y N02)
+
+**N01: navegación ejecutada en Unity.** Un agente cinemático (0.40 m de diámetro,
+0.70 m de alto, cámara RGB) conoce el mapa y su posición exacta.
+
+1. Construye una retícula de configuraciones libres de 0.20 m.
+2. Elige los dos cuartos más alejados entre sí.
+3. Planifica con **A***.
+4. Ejecuta la ruta con `CharacterController` y cuenta choques y pérdidas de piso.
+5. Orienta la cámara hacia un ocupante y guarda la imagen.
+
+En 15 planos de las tres implementaciones llegó a la meta en **15 de 15** casos con
+las puertas abiertas, sin colisiones. Con las puertas cerradas no encontró ruta,
+lo que confirma que las puertas son las que conectan los espacios.
+
+**N02: navegabilidad comparada.** Sobre 90 distribuciones de 20 m se reconstruye
+el espacio libre para robots de 0.30, 0.50 y 0.70 m. Resultados:
+- Alcanzabilidad completa en **90/90** con 0.30 m y en **88/90** con 0.50 m.
+- El ancho de los vanos de puerta es lo que limita el tamaño máximo del robot.
+- Coincide con N01 en la existencia de ruta en **30/30** episodios.
+
+<p align="center">
+  <img src="docs/images/fig_N02_espacio_configuraciones.png" alt="Espacio de configuraciones para distintos tamaños de robot" width="49%">
+  <img src="docs/images/fig_N02_resultados.png" alt="Resultados de navegabilidad N02" width="49%">
+</p>
+
+---
+
+## Uso de la API
 
 ```powershell
 curl.exe http://127.0.0.1:5000/health
-curl.exe "http://127.0.0.1:5000/generate?algo=shape_grammar&seed=10&map_size=20&max_retries=1&min_score=0&strict=false"
+curl.exe "http://127.0.0.1:5000/generate?algo=shape_grammar&seed=10&map_size=20"
 ```
 
-`/health` declara el contrato 3.0 y el motor del servicio. `/generate` devuelve
-JSON con configuración, semilla, identidad, geometría, métricas y estados.
-Una respuesta rechazada debe conservarse como tal. `ok` refleja aceptación;
-generar una distribución no garantiza su aceptación técnica o de escenario.
+| Ruta | Método | Uso |
+|---|---|---|
+| `/health` | GET | Estado del servicio, motor y versión del contrato |
+| `/generate` | GET | Genera y evalúa un plano (`seed`, `map_size`, `algo`, `instruction`, `include_image`, …) |
+| `/layout-spec/parse` | POST | Interpreta una instrucción de texto como especificación del plano |
+| `/pipeline/run` | POST | Ejecuta el flujo completo y guarda el resultado |
+| `/maps`, `/maps/load` | GET | Lista y carga planos guardados |
 
-## Abrir Unity
+El servicio escucha sólo en `127.0.0.1`. La demostración usa Shape Grammar; los
+alias `bsp` y `partition_pack` se conservan por compatibilidad y no comparan los
+tres métodos (la comparación está en `tools/`).
 
-1. Añade `unity/CQBFlow/` a Unity Hub y abre con la versión indicada.
-2. Abre `Assets/Scenes/CQBFlow.unity` y entra en Play.
-3. La escena carga inicialmente el JSON incluido; no requiere la API para esa
-   carga. El selector permite solicitar otros planos cuando la API está activa.
-4. Usa F1 para instrucciones, F4 para el plano y F9 para el estado del caso.
-   El panel identifica el siguiente paso y sus condiciones.
-5. F6 prepara el candidato y F7 inicia. Desplázate con WASD, mira manteniendo
-   el botón derecho y acciona puertas con E. Registra observaciones con Y/U;
-   F8 reinicia conservando el registro. Sigue las instrucciones del panel.
+---
 
-Los puntos P1/P2 son de observación; D identifica la puerta y A/B los ocupantes.
-El caso conserva el orden V1, V2, V4, V3 y distingue la puerta cerrada y abierta.
-Las poses automáticas de comprobación no sustituyen un recorrido humano.
+## Proyecto Unity y controles
 
-![Vista de la puerta abierta y el ocupante procedural](docs/images/puerta_abierta.png)
+Proyecto: `unity/CQBFlow/` · Escena: `Assets/Scenes/CQBFlow.unity` · Unity 2022.3.62f3.
 
-Vista capturada durante una comprobación automática de la variante portable.
-La puerta oculta o permite observar a A; esta imagen no documenta una actividad
-humana completa ni un dictamen de adecuación.
+| Tecla | Acción |
+|---|---|
+| `F1` | Instrucciones |
+| `F4` / `M` | Mapa del plano / ampliarlo |
+| `F5` | Planos guardados y generación de planos nuevos |
+| `E` | Abrir o cerrar la puerta cercana |
+| `F9` → `F6` · `F7` · `F8` | Actividad C01: preparar · iniciar · reiniciar (responder con `Y`/`U`) |
+| `F10` · `F11` | Práctica de objetivos · restaurar objetivos |
+| `F12` | Robot móvil N01: explicación, evaluación del plano y resumen (`Esc` detiene) |
+| `F3` · `F2` | Diagnóstico · ocultar la interfaz |
+| `Ctrl` + `Q` | Salir (Enter confirma, Escape cancela) |
 
-Los JSON, estados, sesiones y eventos se escriben en
-`Application.persistentDataPath/CQBPlans_UnityCaso/`, bajo la identidad
-`CQBResearchPortable/CQBFlowPortable`. La ubicación exacta aparece en los registros
-de Unity. Las comprobaciones del editor escriben también en `DesktopEvidence/`.
+Para compilar el ejecutable de Windows: método de editor `CQBRobotBuild.Run`, con la
+ruta de salida en la variable de entorno `CQB_N01_BUILD`.
 
-Para regenerar la escena y los recursos procedurales se incluye
-`Tools > CQB > Portable > Preparar escena`. Para compilar:
-`Tools > CQB > Portable > Compilar escritorio`.
+---
 
-## Comparar las tres implementaciones
+## Reproducir los análisis
 
-```powershell
-.\.venv\Scripts\python.exe tools/benchmark_algorithms.py --algorithms bsp_baseline partition_pack shape_grammar --num-seeds 1 --seed-start 0 --map-size 20 --output-dir output/ejemplo_comparativo
+| Análisis | Comando |
+|---|---|
+| Pruebas | `python -B -m unittest discover -s tests` |
+| Intervalos de diferencias (Newcombe y *bootstrap*) | `python tools/ic_diferencias.py <per_seed_metrics_combined.csv> <salida.json>` |
+| Figuras en tercias por tamaño de mapa | `python tools/figuras_tercias.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv <carpeta>` |
+| Estudio C01 | `python tools/c01_study.py run --output <carpeta> --unity "<ruta>/Unity.exe"` |
+| Estudio N01 | `python tools/n01_study.py --unity "<ruta>/Unity.exe" --output <carpeta>` |
+| Navegabilidad N02 (unos 2 min; reproduce `examples/N02/resultados/`) | `python tools/n02_navegabilidad.py --inputs examples/N02/entradas --output <carpeta>` |
+| Servidor portable | `python -m PyInstaller --onedir --name ServidorPlanos --paths . --collect-submodules generators --collect-submodules utils tools/servidor_portable.py` |
+
+Las herramientas se describen en [tools/LEEME_HERRAMIENTAS.md](tools/LEEME_HERRAMIENTAS.md).
+Los datos por semilla de la comparación oficial están en `sweep_results/contract_v3/analysis/`.
+
+---
+
+## Estructura del repositorio
+
+```
+api/            Servicio Flask local (generación, evaluación, planos guardados)
+generators/     BSP, Partition-Pack y Shape Grammar
+utils/          Contrato de evaluación, métricas, validación, reparaciones, exportación
+tools/          Análisis, estudios C01/N01/N02, verificadores y servidor portable
+tests/          78 pruebas de regresión
+examples/       Planos y entradas fijadas (C01, N01, N02) para repetir los estudios
+unity/CQBFlow/  Proyecto Unity portable (Assets, Packages, ProjectSettings)
+sweep_results/  Métricas por semilla de la comparación oficial
+docs/           Contrato, procedencia, evidencia N01, licencias e imágenes
+tesis/scripts/  Scripts que generan las figuras de la tesis
 ```
 
-Este comando crea una comparación nueva y pequeña; no reproduce el experimento
-histórico. La API conserva alias de compatibilidad como `bsp`, pero los resuelve
-a Shape Grammar. Para comparar realmente los métodos utiliza el comando anterior.
-
-## Comprobaciones y procedencia
-
-```powershell
-.\.venv\Scripts\python.exe tools/verify_geometry_revision.py --output output/verificacion_geometrica.json
-.\.venv\Scripts\python.exe tools/verify_delivery.py --output output/verificacion_entrega.json
-```
-
-Las pruebas geométricas cubren casos focales y no constituyen verificación
-exhaustiva. El CSV histórico incluido contiene los 600 registros conservados y
-se utiliza para regresiones de presentación; no contiene sus geometrías completas
-ni permite reconstruir el ejecutable histórico. El ejemplo JSON de semilla 10 es
-una exportación archivada, no una ejecución nueva. Sus huellas y las copias de
-código constan en [docs/PROCEDENCIA_COPIA.json](docs/PROCEDENCIA_COPIA.json).
-
-[docs/VERIFICACION_ENTREGA.json](docs/VERIFICACION_ENTREGA.json) identifica las
-comprobaciones de esta entrega y sus límites. La plantilla para GitHub Actions
-se conserva en `docs/ci/checks.yml.example`. Su activación está pendiente porque
-la conexión de publicación no autoriza escribir workflows. No se ha ejecutado
-CI en GitHub.
-
-La guía de [publicación](docs/PUBLICACION.md) separa el contenido del repositorio,
-los ejecutables y las decisiones de licencia aún pendientes.
+---
 
 ## Alcance
 
-Las métricas describen propiedades computacionales de las distribuciones.
-Validez técnica, aceptación y perfiles espacial y exploratorio son estados
-distintos. La coherencia ramal–troncal no equivale a conectividad global y la
-carga de reparación es un cociente parcial de contadores del postproceso.
+- Las conclusiones describen **estas tres implementaciones** con una configuración
+  experimental y mapas de 50 y 80 m. No describen a toda la familia de cada algoritmo.
+- N01 y N02 usan un agente **holonómico ideal con mapa conocido**; no modelan
+  ruedas, dinámica, ruido de sensores ni robots físicos.
+- Los ocupantes son estáticos. El software no modela acciones tácticas ni evalúa
+  la eficacia del entrenamiento.
 
-La actividad se realiza en escritorio. VR es un uso posterior previsto. El
-recorrido humano completo y el dictamen de adecuación del caso siguen pendientes;
-las comprobaciones automáticas no acreditan eficacia de entrenamiento, desempeño
-robótico ni adecuación táctica general. Esta variante portable no sustituye las
-capturas ni los recursos visuales identificados en la tesis.
+---
+
+## Cómo citar
+
+```bibtex
+@mastersthesis{OrdazSanchez2026CQB,
+  author = {Ordaz S{\'a}nchez, Samuel},
+  title  = {Generaci{\'o}n procedural y evaluaci{\'o}n de distribuciones interiores
+            orientadas a la simulaci{\'o}n de combate en espacios cerrados},
+  school = {Centro de Investigaci{\'o}n en Matem{\'a}ticas (CIMAT)},
+  year   = {2026},
+  type   = {Tesis de Maestr{\'i}a en Ciencias con orientaci{\'o}n en Rob{\'o}tica}
+}
+```
+
+También puedes usar el botón *Cite this repository* (archivo `CITATION.cff`).
+
+---
+
+## Licencia y recursos
+
+La licencia del código propio **aún no está definida**: el repositorio es público
+para consulta, pero esto no concede una licencia de software libre. Detalles en
+[docs/LICENCIA_Y_RECURSOS.md](docs/LICENCIA_Y_RECURSOS.md).
+
+- La variante de Unity publicada usa figuras y armas hechas con primitivas. Los
+  modelos de terceros del proyecto de trabajo no se distribuyen.
+- La versión portable incluye bibliotecas de Python (Flask, NumPy, SciPy, pandas,
+  Shapely, Matplotlib, NetworkX) con sus propias licencias, listadas en
+  [docs/DEPENDENCIAS_LICENCIAS.json](docs/DEPENDENCIAS_LICENCIAS.json).
+
+**Autor:** Samuel Ordaz Sánchez · CIMAT

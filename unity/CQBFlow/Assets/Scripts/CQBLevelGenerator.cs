@@ -1617,6 +1617,11 @@ public class CQBLevelGenerator : MonoBehaviour
         EnsureRuntimeLight();
         if (finish3DScene) root.AddComponent<CQBScenePresentation>().Build(levelData, this);
         FrameRuntimeCamera(levelData);
+        if (enableDesktopTrainingRig && !usingPlayerPrefabRuntime && playerRig != null && trainingCamera != null)
+        {
+            CQBDesktopPlayerVisual.Attach(playerRig.transform, trainingCamera);
+            if (GetComponent<CQBTargetPractice>() == null) gameObject.AddComponent<CQBTargetPractice>();
+        }
 
         if (verboseLogs)
             PrintReport(levelData, doorsUnique, doorsRemoved, unassignedDoors);

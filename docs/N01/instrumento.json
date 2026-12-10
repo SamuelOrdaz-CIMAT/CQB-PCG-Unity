@@ -1,0 +1,530 @@
+{
+    "revision": "known_map_mobile_observer_r1_1_20261209",
+    "utc": "2026-12-09T06:51:00.2460587Z",
+    "failure": "",
+    "completed": true,
+    "checks": [
+        {
+            "id": "open_grid_analytic_cost",
+            "detail": "Two diagonals and one axial edge.",
+            "passed": true
+        },
+        {
+            "id": "diagonal_no_corner_cut",
+            "detail": "Diagonal corner crossing is forbidden.",
+            "passed": true
+        },
+        {
+            "id": "blocked_start",
+            "detail": "Occupied endpoint is not moved to a convenient alternative.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_0",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_1",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_2",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_3",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_4",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_5",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_6",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_7",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_8",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_9",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_10",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_11",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_12",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_13",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_14",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_15",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_16",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_17",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_18",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_19",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_20",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_21",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_22",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_23",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_24",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_25",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_26",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_27",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_28",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "dijkstra_cost_29",
+            "detail": "Seeded known-grid graph; independent dense shortest-path implementation.",
+            "passed": true
+        },
+        {
+            "id": "capsule_wall_occupancy",
+            "detail": "Known box blocks a volume sample.",
+            "passed": true
+        },
+        {
+            "id": "capsule_empty_occupancy",
+            "detail": "Known empty space outside scene.",
+            "passed": true
+        },
+        {
+            "id": "swept_volume_known_wall",
+            "detail": "A two-meter segment must hit the known wall.",
+            "passed": true
+        },
+        {
+            "id": "controller_blocks_known_wall",
+            "detail": "Measured stop before wall, not a teleported goal.",
+            "passed": true
+        },
+        {
+            "id": "controller_executes_free_motion",
+            "detail": "Known free segment and expected final position.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_bsp_baseline_2000",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_bsp_baseline_2000",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_bsp_baseline_2000",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_partition_pack_2000",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_partition_pack_2000",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_partition_pack_2000",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_shape_grammar_2000",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_shape_grammar_2000",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_shape_grammar_2000",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_bsp_baseline_2001",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_bsp_baseline_2001",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_bsp_baseline_2001",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_partition_pack_2001",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_partition_pack_2001",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_partition_pack_2001",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_shape_grammar_2001",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_shape_grammar_2001",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_shape_grammar_2001",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_bsp_baseline_2002",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_bsp_baseline_2002",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_bsp_baseline_2002",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_partition_pack_2002",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_partition_pack_2002",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_partition_pack_2002",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_shape_grammar_2002",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_shape_grammar_2002",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_shape_grammar_2002",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_bsp_baseline_2003",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_bsp_baseline_2003",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_bsp_baseline_2003",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_partition_pack_2003",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_partition_pack_2003",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_partition_pack_2003",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_shape_grammar_2003",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_shape_grammar_2003",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_shape_grammar_2003",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_bsp_baseline_2004",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_bsp_baseline_2004",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_bsp_baseline_2004",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_partition_pack_2004",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_partition_pack_2004",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_partition_pack_2004",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        },
+        {
+            "id": "input_hash_shape_grammar_2004",
+            "detail": "Prespecified retained response.",
+            "passed": true
+        },
+        {
+            "id": "state_restored_shape_grammar_2004",
+            "detail": "Original player restored after both states.",
+            "passed": true
+        },
+        {
+            "id": "paired_records_shape_grammar_2004",
+            "detail": "Both states retained, including no-path or execution failures.",
+            "passed": true
+        }
+    ],
+    "cases": [
+        {
+            "caseId": "bsp_baseline_2000",
+            "algorithm": "bsp_baseline",
+            "status": "reached",
+            "seed": 2000,
+            "hash": "fbd5b33c5c7a0203a689a0527cb7c0b4f9c36e2bcc5508246ac7e0c0d6c880e7"
+        },
+        {
+            "caseId": "partition_pack_2000",
+            "algorithm": "partition_pack",
+            "status": "reached",
+            "seed": 2000,
+            "hash": "539b32ffc8e748bbf506fc6407d04f91591d441d7f69da727d37f3676f4aa715"
+        },
+        {
+            "caseId": "shape_grammar_2000",
+            "algorithm": "shape_grammar",
+            "status": "reached",
+            "seed": 2000,
+            "hash": "65ef2a8b8011a9e4955e0a2b54cbc87061e37a5e8522d0764caf1f1680989d2a"
+        },
+        {
+            "caseId": "bsp_baseline_2001",
+            "algorithm": "bsp_baseline",
+            "status": "reached",
+            "seed": 2001,
+            "hash": "3d1f631eb362f9149ea9ca099002f931fc9bb6e6fa5f65d70e246ec5ce449206"
+        },
+        {
+            "caseId": "partition_pack_2001",
+            "algorithm": "partition_pack",
+            "status": "reached",
+            "seed": 2001,
+            "hash": "62b2521d93366be02962b719286b71b2308f36e3de091f14003eb216be4cc79c"
+        },
+        {
+            "caseId": "shape_grammar_2001",
+            "algorithm": "shape_grammar",
+            "status": "reached",
+            "seed": 2001,
+            "hash": "63eecefea9a30767a37461a653da3f7b597f42a74d6e9bb186ebcb022376c56c"
+        },
+        {
+            "caseId": "bsp_baseline_2002",
+            "algorithm": "bsp_baseline",
+            "status": "reached",
+            "seed": 2002,
+            "hash": "e106b7a7bca0ba460b1762568f41271fe649a580993a8d219d719dda3334a065"
+        },
+        {
+            "caseId": "partition_pack_2002",
+            "algorithm": "partition_pack",
+            "status": "reached",
+            "seed": 2002,
+            "hash": "169960d1c67b5202c18e5bc39861c36362f491214bead7e7da0617f2b32ed5e1"
+        },
+        {
+            "caseId": "shape_grammar_2002",
+            "algorithm": "shape_grammar",
+            "status": "reached",
+            "seed": 2002,
+            "hash": "41473e100fc2215ddaead402a804fbcea20440c18b0fc10ea8dc5b6cd70f912e"
+        },
+        {
+            "caseId": "bsp_baseline_2003",
+            "algorithm": "bsp_baseline",
+            "status": "reached",
+            "seed": 2003,
+            "hash": "c3810ab95cf9b74ddb5cd9e4cc69c8dbc64c0159ab4b870c58daa4c00312c847"
+        },
+        {
+            "caseId": "partition_pack_2003",
+            "algorithm": "partition_pack",
+            "status": "reached",
+            "seed": 2003,
+            "hash": "9d73a9d264c9a2c2df8c64a01d92633c6ab05fcb4f6c7d28cfebffb95bc6e5dd"
+        },
+        {
+            "caseId": "shape_grammar_2003",
+            "algorithm": "shape_grammar",
+            "status": "reached",
+            "seed": 2003,
+            "hash": "ac8db9a754a6a99dba310a984be2beb958627217b24cec0f5e86eee5174a57d9"
+        },
+        {
+            "caseId": "bsp_baseline_2004",
+            "algorithm": "bsp_baseline",
+            "status": "reached",
+            "seed": 2004,
+            "hash": "fdb4493a1031b11bf2d6277ba6757baa35587ec8b0cc8496beed985dce746ce0"
+        },
+        {
+            "caseId": "partition_pack_2004",
+            "algorithm": "partition_pack",
+            "status": "reached",
+            "seed": 2004,
+            "hash": "587dc56aaa21cecdb99e54ce9824701996d6eec350c9d2a493592cab2967d3b7"
+        },
+        {
+            "caseId": "shape_grammar_2004",
+            "algorithm": "shape_grammar",
+            "status": "reached",
+            "seed": 2004,
+            "hash": "0aa8a0e20364be06a5dfcc372e3d686114b05b53a696862398efc4fcd63ecec3"
+        }
+    ]
+}

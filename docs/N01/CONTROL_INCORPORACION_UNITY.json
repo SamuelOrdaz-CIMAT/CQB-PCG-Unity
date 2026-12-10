@@ -1,0 +1,25 @@
+{
+  "base_R5_files_preserved": 322,
+  "added": [
+    {
+      "path": "Assets/Scripts/CQBRobotNavigation.cs",
+      "sha256": "e781bbdb83ab27ac6e60e2251c1a6e7948e4a9b32afc08fe2fb5d9a85219fdeb"
+    },
+    {
+      "path": "Assets/Scripts/CQBRobotNavigation.cs.meta",
+      "sha256": "09f3ea54974d090aa6b797671fb16093013bb0d02cde5b31c4f8e90f7bb5545f"
+    },
+    {
+      "path": "Assets/Scripts/CQBRobotBatch.cs",
+      "sha256": "d95ca568318974f7ef18404a33daaa3b90d703fe677c193c33a012f54ccb621f"
+    },
+    {
+      "path": "Assets/Scripts/CQBRobotBatch.cs.meta",
+      "sha256": "c9be98d9d6700307b1179bd9edd9b38b4bfeeefebdd17763819c4134938b4ce8"
+    }
+  ],
+  "existing_files_modified": [],
+  "project": "output\\caso_Unity_paso1_20261202\\Unity_Caso_CQB",
+  "restart_Play_required": true,
+  "portable_revision": "N01_20261209"
+}

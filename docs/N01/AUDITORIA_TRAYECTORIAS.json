@@ -1,0 +1,216 @@
+{
+  "passed": true,
+  "records": 30,
+  "checks": [
+    {
+      "caseId": "bsp_baseline_2000",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "73b1d1e9a8dcfec6681566c521ec522c5d63f3456e5eb701e613bccdcbbb8023"
+    },
+    {
+      "caseId": "bsp_baseline_2000",
+      "state": "open",
+      "maximum_step_m": 0.026669177038541395,
+      "trajectory_points": 1099,
+      "record_sha256": "7a91ffafe6facc17cd5d51d37d3a67554861ba98e593c84c1d6bbf27d57a7551"
+    },
+    {
+      "caseId": "partition_pack_2000",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "e0f915738408709fb8467056bfd2529b87ef6ea02c59f5025db3037fb6469424"
+    },
+    {
+      "caseId": "partition_pack_2000",
+      "state": "open",
+      "maximum_step_m": 0.026668548583984375,
+      "trajectory_points": 960,
+      "record_sha256": "abdf76bb854d935b69bc8bda0e13684f02a8922d992ed5a461802dec504f835a"
+    },
+    {
+      "caseId": "shape_grammar_2000",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "0fdab835c5beca0e1549cf8b0c50052204a40d47e556c0090841147589212bd1"
+    },
+    {
+      "caseId": "shape_grammar_2000",
+      "state": "open",
+      "maximum_step_m": 0.02666759490966797,
+      "trajectory_points": 867,
+      "record_sha256": "301b6948ed6fccd1a33b0164d47de996833be63417a17c727ec0acd9b0020f6b"
+    },
+    {
+      "caseId": "bsp_baseline_2001",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "b6046726d85a901e1292504041ca1a3bed1e5d9f55a50afc6bd5e270d17fe148"
+    },
+    {
+      "caseId": "bsp_baseline_2001",
+      "state": "open",
+      "maximum_step_m": 0.026667828373493612,
+      "trajectory_points": 1072,
+      "record_sha256": "e30f48a4a01860792a1a154efc1864ccaffb011e3fc95d7d80bcf2ea53eb4f38"
+    },
+    {
+      "caseId": "partition_pack_2001",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "77fa73dae05a1a9ba39743177ac449141e7d038705acaf9b7aaef29b11b45649"
+    },
+    {
+      "caseId": "partition_pack_2001",
+      "state": "open",
+      "maximum_step_m": 0.026668548583984375,
+      "trajectory_points": 1180,
+      "record_sha256": "5a644a25e92978770824063352432dc8969207620c64956f461db5563c22452b"
+    },
+    {
+      "caseId": "shape_grammar_2001",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "d32ba2529bd5a9688a1e0c6c68a4ce9f839e0eec8fc67b132f9a7887adbd1dc5"
+    },
+    {
+      "caseId": "shape_grammar_2001",
+      "state": "open",
+      "maximum_step_m": 0.026667828339389046,
+      "trajectory_points": 975,
+      "record_sha256": "bf8a2a3921ef794e7c53b1311a58060378ca307074ebb0952379b0ee812426f3"
+    },
+    {
+      "caseId": "bsp_baseline_2002",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "1c76e1c28801e9057d1edbe7c62005cd8ed48b26e4c6d33e0fbadd8d758caf08"
+    },
+    {
+      "caseId": "bsp_baseline_2002",
+      "state": "open",
+      "maximum_step_m": 0.026667828373493612,
+      "trajectory_points": 1086,
+      "record_sha256": "f39498080aebea55863c40dec26745be4d7e62235e0ff71b659a1694cfbe375d"
+    },
+    {
+      "caseId": "partition_pack_2002",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "ecbef28ca8ef99bddd0f4771bc3e9c951372d5bcd66e81d1701c9a0f3c0c055f"
+    },
+    {
+      "caseId": "partition_pack_2002",
+      "state": "open",
+      "maximum_step_m": 0.026667828373493612,
+      "trajectory_points": 955,
+      "record_sha256": "70762aad3180a1b7daedbe6af5429533150f82eac9404194fe1752f82f998805"
+    },
+    {
+      "caseId": "shape_grammar_2002",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "23556ec1e9abb309e7ba65f2aa4f66508109869946718f8f6626f38694001164"
+    },
+    {
+      "caseId": "shape_grammar_2002",
+      "state": "open",
+      "maximum_step_m": 0.026667828339389046,
+      "trajectory_points": 888,
+      "record_sha256": "7f3886bd980b50be707d238c6d7478cbafcf639fd7763ea26c48eb65f2a6465f"
+    },
+    {
+      "caseId": "bsp_baseline_2003",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "f38fa2c4a2a79d27131a437a21eece1d805cb174b0de72992189bc71e698bc67"
+    },
+    {
+      "caseId": "bsp_baseline_2003",
+      "state": "open",
+      "maximum_step_m": 0.026669177038541395,
+      "trajectory_points": 1168,
+      "record_sha256": "13e022456dbbd19810601aa801b60860a7121574ae6545b6e9705af9b70c653c"
+    },
+    {
+      "caseId": "partition_pack_2003",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "ad53981e3dfb91d5204c4e02d155dd1cb5172fc4270dc36c6aba0b4ac7aa4843"
+    },
+    {
+      "caseId": "partition_pack_2003",
+      "state": "open",
+      "maximum_step_m": 0.026668548583984375,
+      "trajectory_points": 1037,
+      "record_sha256": "4b7dd2fce6a21cf55f1b5c893f84473ee0059ac4b74791458bb7bb23da2eb7cc"
+    },
+    {
+      "caseId": "shape_grammar_2003",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "da156b66d163657d9fae027d7525cead2cebe790883052256f94af6b7b74fd5e"
+    },
+    {
+      "caseId": "shape_grammar_2003",
+      "state": "open",
+      "maximum_step_m": 0.026668548583984375,
+      "trajectory_points": 985,
+      "record_sha256": "53d8bf088806f3b44ee22dbc9918c04cad62a1e7e1d68e934c924b1e12c16b55"
+    },
+    {
+      "caseId": "bsp_baseline_2004",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "aa0becbd8053b384beaad98fa719f9f01d4437ee0826a64bd269bac5680c5976"
+    },
+    {
+      "caseId": "bsp_baseline_2004",
+      "state": "open",
+      "maximum_step_m": 0.026669177038541395,
+      "trajectory_points": 1132,
+      "record_sha256": "6d74295616c37330d176891098d776e2e67a55d9d9e54889a1bc14e0de9312ad"
+    },
+    {
+      "caseId": "partition_pack_2004",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "ffd78ecbe2b56c628921cd70d01be9f20dad64144c9cd4443cc1c6c1f5748cba"
+    },
+    {
+      "caseId": "partition_pack_2004",
+      "state": "open",
+      "maximum_step_m": 0.02666759490966797,
+      "trajectory_points": 681,
+      "record_sha256": "bab9d9f1c6e8cf8256b658014821b544153ee961b0dc5cec09ef2abafba596e1"
+    },
+    {
+      "caseId": "shape_grammar_2004",
+      "state": "closed",
+      "maximum_step_m": null,
+      "trajectory_points": 1,
+      "record_sha256": "d78a149571dceda3f3a447595cfe8cbf297715ebc28899bc69233e628defdc8d"
+    },
+    {
+      "caseId": "shape_grammar_2004",
+      "state": "open",
+      "maximum_step_m": 0.02666759490966797,
+      "trajectory_points": 947,
+      "record_sha256": "b5755a0cdfba2fdcd76b719d7326daf9b84bd2df18d50709bced3fce97c78371"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "N02",
+  "title": "Navegabilidad comparada de las distribuciones para agentes móviles de base circular",
+  "date": "2026-12-09",
+  "question": "¿Difieren las distribuciones de BSP, Partition-Pack y Shape Grammar en su navegabilidad para agentes móviles holonómicos de distinto diámetro, con mapa conocido y puertas abiertas?",
+  "nature": "Estudio computacional exploratorio y descriptivo, fijado antes de calcular resultados. No hay hipótesis confirmatoria ni regla de selección. No modifica la comparación histórica, C01, D02 ni N01.",
+  "inputs": {
+    "source": "90 respuestas JSON conservadas de la comparación complementaria a 20 m (Comparacion_C01_20m.zip de la entrega N01), 30 por implementación, semillas 2000-2029.",
+    "policy": "Se incluyen las 90 entradas, también las que no obtuvieron candidato de preparación en C01. No se genera, sustituye ni excluye ninguna distribución.",
+    "hashes": "entradas_sha256.json"
+  },
+  "free_space_model": {
+    "reference": "Reproduce la regla de construcción de Unity (CQBLevelGenerator.cs): piso = unión de rectángulos de habitaciones y corredores; muros sólo en los bordes de habitaciones, grosor 0.20 m centrado en el borde; vano de ancho DOOR_WIDTH centrado en la posición de la puerta en cada borde paralelo situado a <= 0.30 m de la línea de la puerta; puertas deduplicadas por id y filtradas por tipo (normal, forced, interior, repair, loop, loop_guarantee).",
+    "door_open": "Hoja de 0.08 m de grosor y longitud igual al ancho de la puerta, girada 95 grados hacia la habitación indicada por door.wall con bisagra en pos - ancho/2; se modela como obstáculo.",
+    "door_closed": "Hoja en el plano del muro: el vano queda cerrado.",
+    "obstacles": "Complemento del piso dentro de los límites del mapa, muros y hojas de puerta. Ocupantes y mobiliario no se incluyen.",
+    "grid_m": 0.05
+  },
+  "agent": {
+    "model": "Disco plano holonómico, traslación pura; espacio de configuraciones obtenido por inflado de obstáculos (diferencia de Minkowski con un disco).",
+    "diameters_m": [0.30, 0.50, 0.70],
+    "safety_margin_m": 0.03,
+    "admissible_cell": "Distancia euclidiana del centro de la celda al obstáculo más cercano, menos medio paso de retícula, >= diámetro/2 + margen.",
+    "connectivity": 8
+  },
+  "metrics": {
+    "reach_all": "Todas las habitaciones tienen al menos una celda admisible en una misma componente conexa.",
+    "reach_fraction": "Máxima fracción de habitaciones alcanzadas por una sola componente conexa.",
+    "endpoints": "Par de habitaciones con mayor distancia euclidiana entre centros (empate: identificadores ordenados). En cada habitación, la celda admisible de mayor holgura para el diámetro evaluado (empate: menor índice fila, columna).",
+    "pair_success": "Existe ruta entre los dos extremos en el espacio admisible.",
+    "path_length_m": "Longitud de la ruta A* de 8 vecinos con costos euclidianos sobre celdas admisibles.",
+    "tortuosity": "Longitud de ruta / distancia euclidiana entre extremos.",
+    "doors_crossed": "Número de vanos distintos atravesados por la ruta.",
+    "path_min_clearance_m": "Holgura mínima a lo largo de la ruta.",
+    "max_diameter_all_m": "Mayor diámetro con el que todas las habitaciones son mutuamente alcanzables (camino de máxima holgura mínima; 0 si ninguno).",
+    "max_diameter_pair_m": "Mayor diámetro con el que el par de extremos es alcanzable."
+  },
+  "controls": {
+    "closed_doors": "Mismo cálculo con todas las puertas cerradas para el diámetro 0.30 m; se espera que las habitaciones queden aisladas.",
+    "cross_validation_N01": "Para las 15 entradas de N01 (semillas 2000-2004), diámetro 0.40 m y margen 0.03 m, y los extremos registrados por Unity: comparar existencia de ruta con N01 en los 30 episodios (puertas abiertas y cerradas). Criterio: coincidencia 30/30. La razón de longitudes N02/N01 se informa sólo de forma descriptiva (N01 usa retícula de 0.20 m y ocupantes como obstáculos). Si no hay coincidencia se informa; no se ajustan parámetros."
+  },
+  "analysis": {
+    "per_method": "n = 30. Proporción de reach_all por diámetro con intervalo de Wilson al 95 %. Mediana de max_diameter_all_m, tortuosidad y doors_crossed con intervalo bootstrap percentil al 95 % (10000 remuestreos, semilla 20261209).",
+    "differences": "Diferencias entre implementaciones en proporciones y medianas mediante bootstrap independiente por grupo (las semillas comunes no implican emparejamiento).",
+    "missing": "Las métricas de ruta no se calculan si no hay ruta; se informan como null y su denominador se declara.",
+    "interpretation": "Resultados para estas 90 distribuciones a 20 m, este modelo de agente y estas reglas de construcción. No acreditan desempeño de robots físicos, dinámica, percepción ni localización."
+  }
+}

@@ -1,0 +1,953 @@
+{
+    "revision": "desktop_identification_articulated_r5_20261208",
+    "failure": "",
+    "completed": true,
+    "passed": true,
+    "checks": [
+        {
+            "name": "input_admitted_100",
+            "detail": "Exact archived input.",
+            "passed": true
+        },
+        {
+            "name": "visual_attached_100",
+            "detail": "Sanitized visual resources attached to the existing rig.",
+            "passed": true
+        },
+        {
+            "name": "one_rig_visual_100",
+            "detail": "No leaked view model after a layout change.",
+            "passed": true
+        },
+        {
+            "name": "controller_unchanged_100",
+            "detail": "Original controller dimensions.",
+            "passed": true
+        },
+        {
+            "name": "no_visual_physics_100",
+            "detail": "Body/weapon do not add colliders or rigidbodies.",
+            "passed": true
+        },
+        {
+            "name": "no_visual_behaviour_100",
+            "detail": "No gun script, policy, sensors or duplicate movement controller on either visual.",
+            "passed": true
+        },
+        {
+            "name": "camera_preserved_100",
+            "detail": "Original evaluation camera FOV and eye height.",
+            "passed": true
+        },
+        {
+            "name": "rendering_separated_100",
+            "detail": "Cosmetic view model in a depth-only overlay camera, outside physics.",
+            "passed": true
+        },
+        {
+            "name": "barrel_anchors_100",
+            "detail": "Explicit procedural barrel and grip anchors.",
+            "passed": true
+        },
+        {
+            "name": "one_listener_100",
+            "detail": "No second AudioListener.",
+            "passed": true
+        },
+        {
+            "name": "scene_passage_100",
+            "detail": "Sampled scene and local door passage remain valid.",
+            "passed": true
+        },
+        {
+            "name": "case_prepared_100",
+            "detail": "C01 remains preparable.",
+            "passed": true
+        },
+        {
+            "name": "visibility_unchanged_100_V1",
+            "detail": "Enabling visual body/weapon does not change the physical reference result.",
+            "passed": true
+        },
+        {
+            "name": "barrel_alignment_100_V1",
+            "detail": "Actual barrel ray converges on the visual camera-center target; error=0",
+            "passed": true
+        },
+        {
+            "name": "screen_center_alignment_100_V1",
+            "detail": "Barrel extension projects to center: (0.50, 0.50, 8.00)",
+            "passed": true
+        },
+        {
+            "name": "center_clear_100_V1",
+            "detail": "Central 80x80 reference region remains unobscured; changed=0",
+            "passed": true
+        },
+        {
+            "name": "answer_recorded_100_V1",
+            "detail": "Measured answer, not forced desired response.",
+            "passed": true
+        },
+        {
+            "name": "door_100_V2",
+            "detail": "Original door component Toggle.",
+            "passed": true
+        },
+        {
+            "name": "visibility_unchanged_100_V2",
+            "detail": "Enabling visual body/weapon does not change the physical reference result.",
+            "passed": true
+        },
+        {
+            "name": "barrel_alignment_100_V2",
+            "detail": "Actual barrel ray converges on the visual camera-center target; error=0",
+            "passed": true
+        },
+        {
+            "name": "screen_center_alignment_100_V2",
+            "detail": "Barrel extension projects to center: (0.50, 0.50, 8.00)",
+            "passed": true
+        },
+        {
+            "name": "center_clear_100_V2",
+            "detail": "Central 80x80 reference region remains unobscured; changed=0",
+            "passed": true
+        },
+        {
+            "name": "answer_recorded_100_V2",
+            "detail": "Measured answer, not forced desired response.",
+            "passed": true
+        },
+        {
+            "name": "visibility_unchanged_100_V4",
+            "detail": "Enabling visual body/weapon does not change the physical reference result.",
+            "passed": true
+        },
+        {
+            "name": "barrel_alignment_100_V4",
+            "detail": "Actual barrel ray converges on the visual camera-center target; error=0",
+            "passed": true
+        },
+        {
+            "name": "screen_center_alignment_100_V4",
+            "detail": "Barrel extension projects to center: (0.50, 0.50, 8.00)",
+            "passed": true
+        },
+        {
+            "name": "center_clear_100_V4",
+            "detail": "Central 80x80 reference region remains unobscured; changed=0",
+            "passed": true
+        },
+        {
+            "name": "answer_recorded_100_V4",
+            "detail": "Measured answer, not forced desired response.",
+            "passed": true
+        },
+        {
+            "name": "door_100_V3",
+            "detail": "Original door component Toggle.",
+            "passed": true
+        },
+        {
+            "name": "visibility_unchanged_100_V3",
+            "detail": "Enabling visual body/weapon does not change the physical reference result.",
+            "passed": true
+        },
+        {
+            "name": "barrel_alignment_100_V3",
+            "detail": "Actual barrel ray converges on the visual camera-center target; error=0",
+            "passed": true
+        },
+        {
+            "name": "screen_center_alignment_100_V3",
+            "detail": "Barrel extension projects to center: (0.50, 0.50, 8.00)",
+            "passed": true
+        },
+        {
+            "name": "center_clear_100_V3",
+            "detail": "Central 80x80 reference region remains unobscured; changed=0",
+            "passed": true
+        },
+        {
+            "name": "answer_recorded_100_V3",
+            "detail": "Measured answer, not forced desired response.",
+            "passed": true
+        },
+        {
+            "name": "sequence_complete_100",
+            "detail": "Four controlled conditions remain completable; not a human route.",
+            "passed": true
+        },
+        {
+            "name": "practice_component_100",
+            "detail": "Explicit optional component, outside the evaluated C01 case.",
+            "passed": true
+        },
+        {
+            "name": "inactive_control_visible_100",
+            "detail": "An activation control is visible before F10.",
+            "passed": true
+        },
+        {
+            "name": "disabled_click_explained_100",
+            "detail": "Disabled click shows how to enable practice.",
+            "passed": true
+        },
+        {
+            "name": "hide_all_hides_practice_100",
+            "detail": "F2 hides this control too.",
+            "passed": true
+        },
+        {
+            "name": "evaluation_enable_explained_100",
+            "detail": "No silent failure: explicit exploration instruction.",
+            "passed": true
+        },
+        {
+            "name": "presentation_component_100",
+            "detail": "Cosmetic controller attached to the generator, not to the collision rig.",
+            "passed": true
+        },
+        {
+            "name": "presentation_audio_100",
+            "detail": "Original designed audio resource.",
+            "passed": true
+        },
+        {
+            "name": "idle_visible_transform_100",
+            "detail": "Articulated head/torso/arm motion above two degrees, not whole-body micro-scaling.",
+            "passed": true
+        },
+        {
+            "name": "articulated_motion_renders_100",
+            "detail": "Different rendered pixels between two poses: 1680",
+            "passed": true
+        },
+        {
+            "name": "no_live_physics_or_behaviour_100",
+            "detail": "Only visual renderers and explicit joint rotations are active.",
+            "passed": true
+        },
+        {
+            "name": "idle_root_reference_physics_100",
+            "detail": "Root, body reference and capsule unchanged.",
+            "passed": true
+        },
+        {
+            "name": "instrument_freezes_visuals_100",
+            "detail": "Exact baseline restored while instrument runs.",
+            "passed": true
+        },
+        {
+            "name": "evaluation_lock_freezes_idle_100",
+            "detail": "Evaluation lock fixes the cosmetic posture too.",
+            "passed": true
+        },
+        {
+            "name": "weapon_cosmetic_kick_100",
+            "detail": "Weapon model moves without changing the observation camera.",
+            "passed": true
+        },
+        {
+            "name": "kick_preserves_world_camera_100",
+            "detail": "Reticle camera and cosmetic convergence preserved.",
+            "passed": true
+        },
+        {
+            "name": "identification_starts_100",
+            "detail": "Identifica: I = azul/círculo, O = naranja/rombo. Sólo azul permite interacción.",
+            "passed": true
+        },
+        {
+            "name": "identification_default_100",
+            "detail": "Two neutral depth-tested badges; no new colliders.",
+            "passed": true
+        },
+        {
+            "name": "runtime_material_resource_100",
+            "detail": "Explicit Resources dependency survives shader stripping in a standalone build.",
+            "passed": true
+        },
+        {
+            "name": "neutral_category_assignment_100",
+            "detail": "Explicit task labels, not hostile/friendly classification.",
+            "passed": true
+        },
+        {
+            "name": "occluded_actor_not_identified_100",
+            "detail": "First collider blocks actor metadata behind the door.",
+            "passed": true
+        },
+        {
+            "name": "closed_door_hides_badge_100",
+            "detail": "Closed-view pixels changed by badge: 0",
+            "passed": true
+        },
+        {
+            "name": "identification_required_100",
+            "detail": "No simulated shot before a matching declaration.",
+            "passed": true
+        },
+        {
+            "name": "invalid_category_rejected_100",
+            "detail": "Only the declared protocol categories accepted.",
+            "passed": true
+        },
+        {
+            "name": "wrong_category_no_interaction_100",
+            "detail": "A wrong declaration cannot remove the character.",
+            "passed": true
+        },
+        {
+            "name": "matching_category_recorded_100",
+            "detail": "Explicit response linked to the exact map input.",
+            "passed": true
+        },
+        {
+            "name": "blue_badge_renders_100",
+            "detail": "Blue badge visible in render: 386 pixels.",
+            "passed": true
+        },
+        {
+            "name": "changed_pose_invalidates_100",
+            "detail": "The declaration is scoped to a bounded observation pose.",
+            "passed": true
+        },
+        {
+            "name": "panel_blocks_identification_100",
+            "detail": "UI actions are not scene identification responses.",
+            "passed": true
+        },
+        {
+            "name": "matched_actor_interaction_100",
+            "detail": "Interaction carries its matching identification record.",
+            "passed": true
+        },
+        {
+            "name": "restore_clears_identification_100",
+            "detail": "A restored actor requires a fresh declaration.",
+            "passed": true
+        },
+        {
+            "name": "control_identified_100",
+            "detail": "matched B",
+            "passed": true
+        },
+        {
+            "name": "control_preserved_100",
+            "detail": "Control does not disappear even after a matching declaration.",
+            "passed": true
+        },
+        {
+            "name": "evaluation_blocks_identification_100",
+            "detail": "C01 lock not bypassed.",
+            "passed": true
+        },
+        {
+            "name": "markers_removed_on_exit_100",
+            "detail": "No badges or retired characters carried into C01.",
+            "passed": true
+        },
+        {
+            "name": "separate_identification_log_100",
+            "detail": "Positive and negative probes preserved outside pilot/study records.",
+            "passed": true
+        },
+        {
+            "name": "practice_enable_100",
+            "detail": "Identifica: I = azul/círculo, O = naranja/rombo. Sólo azul permite interacción.",
+            "passed": true
+        },
+        {
+            "name": "free_practice_explicit_100",
+            "detail": "Legacy regression is explicitly free practice, not identification.",
+            "passed": true
+        },
+        {
+            "name": "HUD_click_does_not_shoot_100",
+            "detail": "Clicking activation/restore/exit controls must not shoot behind the UI.",
+            "passed": true
+        },
+        {
+            "name": "toolbar_click_does_not_shoot_100",
+            "detail": "Bottom toolbar consumes its click.",
+            "passed": true
+        },
+        {
+            "name": "closed_door_blocks_shot_100",
+            "detail": "Closed door: geometry_hit; collider=Door_1_Room0_normal_Panel",
+            "passed": true
+        },
+        {
+            "name": "practice_door_opens_100",
+            "detail": "Door component completes normally.",
+            "passed": true
+        },
+        {
+            "name": "visible_target_hit_100",
+            "detail": "target_hit; collider=Soldier_A",
+            "passed": true
+        },
+        {
+            "name": "designed_sound_used_100",
+            "detail": "CQBShotPresentation(Clone)",
+            "passed": true
+        },
+        {
+            "name": "only_hit_target_removed_100",
+            "detail": "Hit target is hidden, not destroyed; other occupant retained.",
+            "passed": true
+        },
+        {
+            "name": "no_automatic_fire_100",
+            "detail": "No subsequent shot without another explicit input.",
+            "passed": true
+        },
+        {
+            "name": "removed_target_not_hit_twice_100",
+            "detail": "Inactive target no longer receives the ray.",
+            "passed": true
+        },
+        {
+            "name": "restore_targets_100",
+            "detail": "F11-equivalent component action restores targets and colliders.",
+            "passed": true
+        },
+        {
+            "name": "panel_does_not_fire_100",
+            "detail": "Clicking a help/control panel does not fire.",
+            "passed": true
+        },
+        {
+            "name": "panel_rejection_explained_100",
+            "detail": "An open panel explains why firing is blocked.",
+            "passed": true
+        },
+        {
+            "name": "evaluation_does_not_fire_100",
+            "detail": "Evaluation lock blocks the action.",
+            "passed": true
+        },
+        {
+            "name": "practice_can_restart_100",
+            "detail": "Identifica: I = azul/círculo, O = naranja/rombo. Sólo azul permite interacción.",
+            "passed": true
+        },
+        {
+            "name": "retire_before_prepare_100",
+            "detail": "target_hit",
+            "passed": true
+        },
+        {
+            "name": "prepare_restores_and_stops_practice_100",
+            "detail": "Preparing C01 restores actors before searching for observation conditions.",
+            "passed": true
+        },
+        {
+            "name": "case_begin_after_practice_100",
+            "detail": "V1: P1, puerta cerrada. Y visible / U no visible. Mira al ocupante de referencia.",
+            "passed": true
+        },
+        {
+            "name": "cannot_enable_during_C01_100",
+            "detail": "Running C01 does not allow the shooting mode.",
+            "passed": true
+        },
+        {
+            "name": "C01_rejection_explained_100",
+            "detail": "Do not silently unlock or interrupt C01.",
+            "passed": true
+        },
+        {
+            "name": "C01_target_preserved_100",
+            "detail": "Case targets remain present.",
+            "passed": true
+        },
+        {
+            "name": "practice_record_saved_100",
+            "detail": "Separate event log, not added to pilot observations.",
+            "passed": true
+        },
+        {
+            "name": "enable_for_layout_transition",
+            "detail": "Identifica: I = azul/círculo, O = naranja/rombo. Sólo azul permite interacción.",
+            "passed": true
+        },
+        {
+            "name": "retire_before_layout_change",
+            "detail": "target_hit",
+            "passed": true
+        },
+        {
+            "name": "layout_change_stops_practice",
+            "detail": "New input has fresh targets, no carried removal state.",
+            "passed": true
+        },
+        {
+            "name": "input_admitted_104",
+            "detail": "Exact archived input.",
+            "passed": true
+        },
+        {
+            "name": "visual_attached_104",
+            "detail": "Sanitized visual resources attached to the existing rig.",
+            "passed": true
+        },
+        {
+            "name": "one_rig_visual_104",
+            "detail": "No leaked view model after a layout change.",
+            "passed": true
+        },
+        {
+            "name": "controller_unchanged_104",
+            "detail": "Original controller dimensions.",
+            "passed": true
+        },
+        {
+            "name": "no_visual_physics_104",
+            "detail": "Body/weapon do not add colliders or rigidbodies.",
+            "passed": true
+        },
+        {
+            "name": "no_visual_behaviour_104",
+            "detail": "No gun script, policy, sensors or duplicate movement controller on either visual.",
+            "passed": true
+        },
+        {
+            "name": "camera_preserved_104",
+            "detail": "Original evaluation camera FOV and eye height.",
+            "passed": true
+        },
+        {
+            "name": "rendering_separated_104",
+            "detail": "Cosmetic view model in a depth-only overlay camera, outside physics.",
+            "passed": true
+        },
+        {
+            "name": "barrel_anchors_104",
+            "detail": "Explicit procedural barrel and grip anchors.",
+            "passed": true
+        },
+        {
+            "name": "one_listener_104",
+            "detail": "No second AudioListener.",
+            "passed": true
+        },
+        {
+            "name": "scene_passage_104",
+            "detail": "Sampled scene and local door passage remain valid.",
+            "passed": true
+        },
+        {
+            "name": "case_prepared_104",
+            "detail": "C01 remains preparable.",
+            "passed": true
+        },
+        {
+            "name": "visibility_unchanged_104_V1",
+            "detail": "Enabling visual body/weapon does not change the physical reference result.",
+            "passed": true
+        },
+        {
+            "name": "barrel_alignment_104_V1",
+            "detail": "Actual barrel ray converges on the visual camera-center target; error=0",
+            "passed": true
+        },
+        {
+            "name": "screen_center_alignment_104_V1",
+            "detail": "Barrel extension projects to center: (0.50, 0.50, 8.00)",
+            "passed": true
+        },
+        {
+            "name": "center_clear_104_V1",
+            "detail": "Central 80x80 reference region remains unobscured; changed=0",
+            "passed": true
+        },
+        {
+            "name": "answer_recorded_104_V1",
+            "detail": "Measured answer, not forced desired response.",
+            "passed": true
+        },
+        {
+            "name": "door_104_V2",
+            "detail": "Original door component Toggle.",
+            "passed": true
+        },
+        {
+            "name": "visibility_unchanged_104_V2",
+            "detail": "Enabling visual body/weapon does not change the physical reference result.",
+            "passed": true
+        },
+        {
+            "name": "barrel_alignment_104_V2",
+            "detail": "Actual barrel ray converges on the visual camera-center target; error=0",
+            "passed": true
+        },
+        {
+            "name": "screen_center_alignment_104_V2",
+            "detail": "Barrel extension projects to center: (0.50, 0.50, 8.00)",
+            "passed": true
+        },
+        {
+            "name": "center_clear_104_V2",
+            "detail": "Central 80x80 reference region remains unobscured; changed=0",
+            "passed": true
+        },
+        {
+            "name": "answer_recorded_104_V2",
+            "detail": "Measured answer, not forced desired response.",
+            "passed": true
+        },
+        {
+            "name": "visibility_unchanged_104_V4",
+            "detail": "Enabling visual body/weapon does not change the physical reference result.",
+            "passed": true
+        },
+        {
+            "name": "barrel_alignment_104_V4",
+            "detail": "Actual barrel ray converges on the visual camera-center target; error=0",
+            "passed": true
+        },
+        {
+            "name": "screen_center_alignment_104_V4",
+            "detail": "Barrel extension projects to center: (0.50, 0.50, 8.00)",
+            "passed": true
+        },
+        {
+            "name": "center_clear_104_V4",
+            "detail": "Central 80x80 reference region remains unobscured; changed=0",
+            "passed": true
+        },
+        {
+            "name": "answer_recorded_104_V4",
+            "detail": "Measured answer, not forced desired response.",
+            "passed": true
+        },
+        {
+            "name": "door_104_V3",
+            "detail": "Original door component Toggle.",
+            "passed": true
+        },
+        {
+            "name": "visibility_unchanged_104_V3",
+            "detail": "Enabling visual body/weapon does not change the physical reference result.",
+            "passed": true
+        },
+        {
+            "name": "barrel_alignment_104_V3",
+            "detail": "Actual barrel ray converges on the visual camera-center target; error=0",
+            "passed": true
+        },
+        {
+            "name": "screen_center_alignment_104_V3",
+            "detail": "Barrel extension projects to center: (0.50, 0.50, 8.00)",
+            "passed": true
+        },
+        {
+            "name": "center_clear_104_V3",
+            "detail": "Central 80x80 reference region remains unobscured; changed=0",
+            "passed": true
+        },
+        {
+            "name": "answer_recorded_104_V3",
+            "detail": "Measured answer, not forced desired response.",
+            "passed": true
+        },
+        {
+            "name": "sequence_complete_104",
+            "detail": "Four controlled conditions remain completable; not a human route.",
+            "passed": true
+        },
+        {
+            "name": "practice_component_104",
+            "detail": "Explicit optional component, outside the evaluated C01 case.",
+            "passed": true
+        },
+        {
+            "name": "inactive_control_visible_104",
+            "detail": "An activation control is visible before F10.",
+            "passed": true
+        },
+        {
+            "name": "disabled_click_explained_104",
+            "detail": "Disabled click shows how to enable practice.",
+            "passed": true
+        },
+        {
+            "name": "hide_all_hides_practice_104",
+            "detail": "F2 hides this control too.",
+            "passed": true
+        },
+        {
+            "name": "evaluation_enable_explained_104",
+            "detail": "No silent failure: explicit exploration instruction.",
+            "passed": true
+        },
+        {
+            "name": "presentation_component_104",
+            "detail": "Cosmetic controller attached to the generator, not to the collision rig.",
+            "passed": true
+        },
+        {
+            "name": "presentation_audio_104",
+            "detail": "Original designed audio resource.",
+            "passed": true
+        },
+        {
+            "name": "idle_visible_transform_104",
+            "detail": "Articulated head/torso/arm motion above two degrees, not whole-body micro-scaling.",
+            "passed": true
+        },
+        {
+            "name": "articulated_motion_renders_104",
+            "detail": "Different rendered pixels between two poses: 396",
+            "passed": true
+        },
+        {
+            "name": "no_live_physics_or_behaviour_104",
+            "detail": "Only visual renderers and explicit joint rotations are active.",
+            "passed": true
+        },
+        {
+            "name": "idle_root_reference_physics_104",
+            "detail": "Root, body reference and capsule unchanged.",
+            "passed": true
+        },
+        {
+            "name": "instrument_freezes_visuals_104",
+            "detail": "Exact baseline restored while instrument runs.",
+            "passed": true
+        },
+        {
+            "name": "evaluation_lock_freezes_idle_104",
+            "detail": "Evaluation lock fixes the cosmetic posture too.",
+            "passed": true
+        },
+        {
+            "name": "weapon_cosmetic_kick_104",
+            "detail": "Weapon model moves without changing the observation camera.",
+            "passed": true
+        },
+        {
+            "name": "kick_preserves_world_camera_104",
+            "detail": "Reticle camera and cosmetic convergence preserved.",
+            "passed": true
+        },
+        {
+            "name": "identification_starts_104",
+            "detail": "Identifica: I = azul/círculo, O = naranja/rombo. Sólo azul permite interacción.",
+            "passed": true
+        },
+        {
+            "name": "identification_default_104",
+            "detail": "Two neutral depth-tested badges; no new colliders.",
+            "passed": true
+        },
+        {
+            "name": "runtime_material_resource_104",
+            "detail": "Explicit Resources dependency survives shader stripping in a standalone build.",
+            "passed": true
+        },
+        {
+            "name": "neutral_category_assignment_104",
+            "detail": "Explicit task labels, not hostile/friendly classification.",
+            "passed": true
+        },
+        {
+            "name": "occluded_actor_not_identified_104",
+            "detail": "First collider blocks actor metadata behind the door.",
+            "passed": true
+        },
+        {
+            "name": "closed_door_hides_badge_104",
+            "detail": "Closed-view pixels changed by badge: 0",
+            "passed": true
+        },
+        {
+            "name": "identification_required_104",
+            "detail": "No simulated shot before a matching declaration.",
+            "passed": true
+        },
+        {
+            "name": "invalid_category_rejected_104",
+            "detail": "Only the declared protocol categories accepted.",
+            "passed": true
+        },
+        {
+            "name": "wrong_category_no_interaction_104",
+            "detail": "A wrong declaration cannot remove the character.",
+            "passed": true
+        },
+        {
+            "name": "matching_category_recorded_104",
+            "detail": "Explicit response linked to the exact map input.",
+            "passed": true
+        },
+        {
+            "name": "blue_badge_renders_104",
+            "detail": "Blue badge visible in render: 208 pixels.",
+            "passed": true
+        },
+        {
+            "name": "changed_pose_invalidates_104",
+            "detail": "The declaration is scoped to a bounded observation pose.",
+            "passed": true
+        },
+        {
+            "name": "panel_blocks_identification_104",
+            "detail": "UI actions are not scene identification responses.",
+            "passed": true
+        },
+        {
+            "name": "matched_actor_interaction_104",
+            "detail": "Interaction carries its matching identification record.",
+            "passed": true
+        },
+        {
+            "name": "restore_clears_identification_104",
+            "detail": "A restored actor requires a fresh declaration.",
+            "passed": true
+        },
+        {
+            "name": "control_identified_104",
+            "detail": "matched B",
+            "passed": true
+        },
+        {
+            "name": "control_preserved_104",
+            "detail": "Control does not disappear even after a matching declaration.",
+            "passed": true
+        },
+        {
+            "name": "evaluation_blocks_identification_104",
+            "detail": "C01 lock not bypassed.",
+            "passed": true
+        },
+        {
+            "name": "markers_removed_on_exit_104",
+            "detail": "No badges or retired characters carried into C01.",
+            "passed": true
+        },
+        {
+            "name": "separate_identification_log_104",
+            "detail": "Positive and negative probes preserved outside pilot/study records.",
+            "passed": true
+        },
+        {
+            "name": "practice_enable_104",
+            "detail": "Identifica: I = azul/círculo, O = naranja/rombo. Sólo azul permite interacción.",
+            "passed": true
+        },
+        {
+            "name": "free_practice_explicit_104",
+            "detail": "Legacy regression is explicitly free practice, not identification.",
+            "passed": true
+        },
+        {
+            "name": "HUD_click_does_not_shoot_104",
+            "detail": "Clicking activation/restore/exit controls must not shoot behind the UI.",
+            "passed": true
+        },
+        {
+            "name": "toolbar_click_does_not_shoot_104",
+            "detail": "Bottom toolbar consumes its click.",
+            "passed": true
+        },
+        {
+            "name": "closed_door_blocks_shot_104",
+            "detail": "Closed door: geometry_hit; collider=Door_1_Room0_interior_Panel",
+            "passed": true
+        },
+        {
+            "name": "practice_door_opens_104",
+            "detail": "Door component completes normally.",
+            "passed": true
+        },
+        {
+            "name": "visible_target_hit_104",
+            "detail": "target_hit; collider=Soldier_A",
+            "passed": true
+        },
+        {
+            "name": "designed_sound_used_104",
+            "detail": "CQBShotPresentation(Clone)",
+            "passed": true
+        },
+        {
+            "name": "only_hit_target_removed_104",
+            "detail": "Hit target is hidden, not destroyed; other occupant retained.",
+            "passed": true
+        },
+        {
+            "name": "no_automatic_fire_104",
+            "detail": "No subsequent shot without another explicit input.",
+            "passed": true
+        },
+        {
+            "name": "removed_target_not_hit_twice_104",
+            "detail": "Inactive target no longer receives the ray.",
+            "passed": true
+        },
+        {
+            "name": "restore_targets_104",
+            "detail": "F11-equivalent component action restores targets and colliders.",
+            "passed": true
+        },
+        {
+            "name": "panel_does_not_fire_104",
+            "detail": "Clicking a help/control panel does not fire.",
+            "passed": true
+        },
+        {
+            "name": "panel_rejection_explained_104",
+            "detail": "An open panel explains why firing is blocked.",
+            "passed": true
+        },
+        {
+            "name": "evaluation_does_not_fire_104",
+            "detail": "Evaluation lock blocks the action.",
+            "passed": true
+        },
+        {
+            "name": "practice_can_restart_104",
+            "detail": "Identifica: I = azul/círculo, O = naranja/rombo. Sólo azul permite interacción.",
+            "passed": true
+        },
+        {
+            "name": "retire_before_prepare_104",
+            "detail": "target_hit",
+            "passed": true
+        },
+        {
+            "name": "prepare_restores_and_stops_practice_104",
+            "detail": "Preparing C01 restores actors before searching for observation conditions.",
+            "passed": true
+        },
+        {
+            "name": "case_begin_after_practice_104",
+            "detail": "V1: P1, puerta cerrada. Y visible / U no visible. Mira al ocupante de referencia.",
+            "passed": true
+        },
+        {
+            "name": "cannot_enable_during_C01_104",
+            "detail": "Running C01 does not allow the shooting mode.",
+            "passed": true
+        },
+        {
+            "name": "C01_rejection_explained_104",
+            "detail": "Do not silently unlock or interrupt C01.",
+            "passed": true
+        },
+        {
+            "name": "C01_target_preserved_104",
+            "detail": "Case targets remain present.",
+            "passed": true
+        },
+        {
+            "name": "practice_record_saved_104",
+            "detail": "Separate event log, not added to pilot observations.",
+            "passed": true
+        }
+    ]
+}

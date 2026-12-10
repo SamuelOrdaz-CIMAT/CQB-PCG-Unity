@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Si usas este software, cita la tesis asociada."
+title: "CQB-PCG-Unity: generación procedural y evaluación de distribuciones interiores para CQB"
+authors:
+  - family-names: "Ordaz Sánchez"
+    given-names: "Samuel"
+    affiliation: "Centro de Investigación en Matemáticas (CIMAT)"
+date-released: 2026-12-09
+version: "N02-OE7-20261209"
+repository-code: "https://github.com/SamuelOrdaz-CIMAT/CQB-PCG-Unity"
+keywords:
+  - procedural content generation
+  - close quarters battle
+  - Unity
+  - mobile robot navigation
+  - configuration space
+preferred-citation:
+  type: thesis
+  thesis-type: "Tesis de Maestría en Ciencias con orientación en Robótica"
+  title: "Generación procedural y evaluación de distribuciones interiores orientadas a la simulación de combate en espacios cerrados"
+  authors:
+    - family-names: "Ordaz Sánchez"
+      given-names: "Samuel"
+  institution:
+    name: "Centro de Investigación en Matemáticas (CIMAT)"
+  year: 2026

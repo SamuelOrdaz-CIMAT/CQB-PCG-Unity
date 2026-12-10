@@ -1,0 +1,180 @@
+{
+  "id": "N01",
+  "revision": "known_map_mobile_observer_r1_20261209",
+  "frozen_utc": "2026-12-09T06:33:48.070515+00:00",
+  "question": "Can an ideal kinematic mobile agent reach a fixed observation point in the generated scene?",
+  "design": "Prospective bounded pilot on the first five retained seeds per method. No substitutions or new generation.",
+  "seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "methods": [
+    "bsp_baseline",
+    "partition_pack",
+    "shape_grammar"
+  ],
+  "episodes_per_input": [
+    "all_doors_closed_control",
+    "all_doors_open_main"
+  ],
+  "body": {
+    "radius_m": 0.2,
+    "height_m": 0.7,
+    "base_y_m": 0.13,
+    "camera_height_m": 0.55,
+    "safety_margin_m": 0.03
+  },
+  "controller": {
+    "model": "Ideal planar holonomic kinematic capsule; exact simulated pose; no wheel dynamics.",
+    "speed_m_s": 0.8,
+    "dt_s": 0.03333333333333333,
+    "maximum_simulated_seconds": 120,
+    "goal_tolerance_m": 0.08
+  },
+  "planner": {
+    "name": "A*",
+    "grid_m": 0.2,
+    "connectivity": 8,
+    "heuristic": "Euclidean",
+    "edge_check": "Inflated capsule sweep, endpoint occupancy, diagonal corner prevention and sampled floor support.",
+    "map": "Full known static collision geometry; no sensor reconstruction, SLAM, learning or online replanning."
+  },
+  "endpoints": "With doors open, choose the first collision-free snapped candidate per room in fixed center/.3/.7 order. Choose the pair of distinct rooms with maximum Euclidean separation; tie by sorted room IDs. Retain those endpoints in both door states; do not select by path existence.",
+  "observation": "At an attained goal, orient the camera to the first stationary occupant by ID and save RGB, pose, field of view and reference-ray result. Visibility is measured, not assumed; no image-based detection.",
+  "success": "A planned route is executed to <=0.08m goal error within 120 simulated seconds, with no lateral contacts, penetration or sampled support loss.",
+  "failure_policy": "Retain missing endpoints, no discrete path, collision, timeout, input rejection and instrument errors separately. No-path is not continuous-space impossibility.",
+  "denominators": "15 prespecified inputs and 30 state episodes. Main result uses all 15 open-door requests, including preparation/admission failures. Closed-door results are controls, not extra independent geometries.",
+  "scope": "Environment/agent/controller combination, not general robot capability, tactical CQB validation, training efficacy or sim-to-real transfer.",
+  "sources": [
+    {
+      "title": "ProcTHOR",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/27c546ab1e4f1d7d638e6a8dfbad9a07-Abstract-Conference.html",
+      "supports": "Generated interactive environments for embodied-agent tasks; does not prescribe this protocol."
+    },
+    {
+      "title": "Habitat",
+      "url": "https://aihabitat.org/",
+      "supports": "Explicit agent, task, sensor and benchmark configuration; not evidence for this prototype."
+    },
+    {
+      "title": "Hart, Nilsson and Raphael (1968)",
+      "doi": "10.1109/TSSC.1968.300136",
+      "supports": "Heuristic minimum-cost graph search; not continuous robot optimality. Metadata verified; publisher body was inaccessible."
+    },
+    {
+      "title": "Unity 2022.3 CharacterController.Move",
+      "url": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/CharacterController.Move.html",
+      "supports": "Collision-constrained kinematic displacement; no automatic gravity."
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "bsp_baseline_2000",
+      "algorithm": "bsp_baseline",
+      "seed": 2000,
+      "path": "entradas/bsp_baseline_2000/response.json",
+      "input_sha256": "fbd5b33c5c7a0203a689a0527cb7c0b4f9c36e2bcc5508246ac7e0c0d6c880e7"
+    },
+    {
+      "caseId": "partition_pack_2000",
+      "algorithm": "partition_pack",
+      "seed": 2000,
+      "path": "entradas/partition_pack_2000/response.json",
+      "input_sha256": "539b32ffc8e748bbf506fc6407d04f91591d441d7f69da727d37f3676f4aa715"
+    },
+    {
+      "caseId": "shape_grammar_2000",
+      "algorithm": "shape_grammar",
+      "seed": 2000,
+      "path": "entradas/shape_grammar_2000/response.json",
+      "input_sha256": "65ef2a8b8011a9e4955e0a2b54cbc87061e37a5e8522d0764caf1f1680989d2a"
+    },
+    {
+      "caseId": "bsp_baseline_2001",
+      "algorithm": "bsp_baseline",
+      "seed": 2001,
+      "path": "entradas/bsp_baseline_2001/response.json",
+      "input_sha256": "3d1f631eb362f9149ea9ca099002f931fc9bb6e6fa5f65d70e246ec5ce449206"
+    },
+    {
+      "caseId": "partition_pack_2001",
+      "algorithm": "partition_pack",
+      "seed": 2001,
+      "path": "entradas/partition_pack_2001/response.json",
+      "input_sha256": "62b2521d93366be02962b719286b71b2308f36e3de091f14003eb216be4cc79c"
+    },
+    {
+      "caseId": "shape_grammar_2001",
+      "algorithm": "shape_grammar",
+      "seed": 2001,
+      "path": "entradas/shape_grammar_2001/response.json",
+      "input_sha256": "63eecefea9a30767a37461a653da3f7b597f42a74d6e9bb186ebcb022376c56c"
+    },
+    {
+      "caseId": "bsp_baseline_2002",
+      "algorithm": "bsp_baseline",
+      "seed": 2002,
+      "path": "entradas/bsp_baseline_2002/response.json",
+      "input_sha256": "e106b7a7bca0ba460b1762568f41271fe649a580993a8d219d719dda3334a065"
+    },
+    {
+      "caseId": "partition_pack_2002",
+      "algorithm": "partition_pack",
+      "seed": 2002,
+      "path": "entradas/partition_pack_2002/response.json",
+      "input_sha256": "169960d1c67b5202c18e5bc39861c36362f491214bead7e7da0617f2b32ed5e1"
+    },
+    {
+      "caseId": "shape_grammar_2002",
+      "algorithm": "shape_grammar",
+      "seed": 2002,
+      "path": "entradas/shape_grammar_2002/response.json",
+      "input_sha256": "41473e100fc2215ddaead402a804fbcea20440c18b0fc10ea8dc5b6cd70f912e"
+    },
+    {
+      "caseId": "bsp_baseline_2003",
+      "algorithm": "bsp_baseline",
+      "seed": 2003,
+      "path": "entradas/bsp_baseline_2003/response.json",
+      "input_sha256": "c3810ab95cf9b74ddb5cd9e4cc69c8dbc64c0159ab4b870c58daa4c00312c847"
+    },
+    {
+      "caseId": "partition_pack_2003",
+      "algorithm": "partition_pack",
+      "seed": 2003,
+      "path": "entradas/partition_pack_2003/response.json",
+      "input_sha256": "9d73a9d264c9a2c2df8c64a01d92633c6ab05fcb4f6c7d28cfebffb95bc6e5dd"
+    },
+    {
+      "caseId": "shape_grammar_2003",
+      "algorithm": "shape_grammar",
+      "seed": 2003,
+      "path": "entradas/shape_grammar_2003/response.json",
+      "input_sha256": "ac8db9a754a6a99dba310a984be2beb958627217b24cec0f5e86eee5174a57d9"
+    },
+    {
+      "caseId": "bsp_baseline_2004",
+      "algorithm": "bsp_baseline",
+      "seed": 2004,
+      "path": "entradas/bsp_baseline_2004/response.json",
+      "input_sha256": "fdb4493a1031b11bf2d6277ba6757baa35587ec8b0cc8496beed985dce746ce0"
+    },
+    {
+      "caseId": "partition_pack_2004",
+      "algorithm": "partition_pack",
+      "seed": 2004,
+      "path": "entradas/partition_pack_2004/response.json",
+      "input_sha256": "587dc56aaa21cecdb99e54ce9824701996d6eec350c9d2a493592cab2967d3b7"
+    },
+    {
+      "caseId": "shape_grammar_2004",
+      "algorithm": "shape_grammar",
+      "seed": 2004,
+      "path": "entradas/shape_grammar_2004/response.json",
+      "input_sha256": "0aa8a0e20364be06a5dfcc372e3d686114b05b53a696862398efc4fcd63ecec3"
+    }
+  ]
+}

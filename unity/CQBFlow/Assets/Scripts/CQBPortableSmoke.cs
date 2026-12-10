@@ -49,6 +49,45 @@ public static class CQBPortableSmoke
         r.sessionFile=Path.Combine(activity.Folder,"session.json");CheckThat(r,"session_saved",File.Exists(r.sessionFile));
         activity.ResetCase("portable_smoke_complete");CheckThat(r,"door_resets",!activity.TargetDoor.IsOpen);
         CheckThat(r,"original_session_retained",File.Exists(r.sessionFile));
+        if(Environment.GetCommandLineArgs().Contains("-cqb-identification-smoke"))
+        {
+            b.SetEvaluationLock(false);var practice=g.GetComponent<CQBTargetPractice>();
+            CheckThat(r,"D02_component",practice!=null);
+            CheckThat(r,"D02_starts",practice.SetPractice(true,"compiled_automated_D02"),practice.Status);
+            var actors=UnityEngine.Object.FindObjectsOfType<CQBSoldierOccupant>();var blue=actors.Single(a=>a.occupantId=="A");var orange=actors.Single(a=>a.occupantId=="B");
+            CheckThat(r,"D02_badges",practice.IdentificationEnabled&&practice.MarkerCount==2&&practice.MarkerPhysicsFree);
+            CheckThat(r,"presentation_audio_resource",Resources.Load<AudioClip>("CQBShotPresentation")!=null);
+            var idle=g.GetComponent<CQBOccupantIdlePresentation>();
+            CheckThat(r,"presentation_component",idle!=null&&idle.IsFrozen);
+            g.DesktopProbeActive=false;idle.Step(.7f);
+            CheckThat(r,"articulated_idle_live",idle.LiveVisualCount==2&&idle.MaxJointDeltaDegrees>2);
+            g.DesktopProbeActive=true;idle.Step(.7f);
+            CheckThat(r,"articulated_idle_freezes",idle.LiveVisualCount==0&&idle.MaxJointDeltaDegrees<.0001f);
+            activity.Pose(activity.Config.conditions[0].playerPosition,blue.ReferencePoint);Physics.SyncTransforms();yield return null;
+            var id=practice.TryIdentify("azul","compiled_closed_door");
+            CheckThat(r,"D02_closed_door",id.result=="no_visible_character",id.result);
+            activity.TargetDoor.SetOpen(true,true);activity.Pose(activity.Config.conditions[1].playerPosition,blue.ReferencePoint);Physics.SyncTransforms();yield return null;
+            var shot=practice.TryFire("compiled_no_declaration");CheckThat(r,"D02_requires_declaration",!shot.fired&&shot.result=="identification_required",shot.result);
+            id=practice.TryIdentify("naranja","compiled_wrong_declaration");shot=practice.TryFire("compiled_wrong_declaration");
+            CheckThat(r,"D02_wrong_declaration",!id.correct&&!shot.fired&&blue.gameObject.activeSelf);
+            id=practice.TryIdentify("azul","compiled_correct_declaration");CheckThat(r,"D02_blue_identified",id.correct&&id.occupant=="A");
+            if(Environment.GetCommandLineArgs().Contains("-cqb-capture"))
+            {
+                ScreenCapture.CaptureScreenshot(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(ArgReport())),"D02_interface.png"));
+                yield return null;yield return null;yield return new WaitForSecondsRealtime(.2f);
+            }
+            var view=g.DesktopPlayer.GetComponent<CQBDesktopPlayerVisual>();var cameraPosition=view.WorldCamera.transform.position;var cameraRotation=view.WorldCamera.transform.rotation;
+            shot=practice.TryFire("compiled_matched_interaction");
+            CheckThat(r,"D02_blue_interaction",shot.fired&&shot.result=="target_hit"&&!blue.gameObject.activeSelf&&shot.identification!=null,shot.result);
+            CheckThat(r,"presentation_audio_used",practice.ShotSoundName.StartsWith("CQBShotPresentation"),practice.ShotSoundName);
+            CheckThat(r,"presentation_camera_unchanged",view.WorldCamera.transform.position==cameraPosition&&Quaternion.Angle(view.WorldCamera.transform.rotation,cameraRotation)<.0001f);
+            practice.RestoreTargets("compiled_reset");activity.Pose(activity.Config.conditions[2].playerPosition,orange.ReferencePoint);Physics.SyncTransforms();yield return null;
+            id=practice.TryIdentify("naranja","compiled_control");shot=practice.TryFire("compiled_control");
+            CheckThat(r,"D02_control_preserved",id.correct&&!shot.fired&&shot.result=="control_preserved"&&orange.gameObject.activeSelf,shot.result);
+            practice.EndPractice("compiled_D02_complete");
+            CheckThat(r,"D02_restores",blue.gameObject.activeSelf&&orange.gameObject.activeSelf&&practice.MarkerCount==0);
+            CheckThat(r,"D02_log",File.Exists(practice.RecordPath)&&File.ReadAllText(practice.RecordPath).Contains("identification"));
+        }
         if(!string.IsNullOrEmpty(api))
         {
             using(var health=UnityWebRequest.Get(api.TrimEnd('/')+"/health"))
@@ -64,6 +103,8 @@ public static class CQBPortableSmoke
             }
         }
     }
+    static string ArgReport()
+    {var args=Environment.GetCommandLineArgs();int index=Array.IndexOf(args,"-cqb-report");return index>=0&&index+1<args.Length?args[index+1]:Path.Combine(Application.persistentDataPath,"smoke.json");}
     static void Capture(CQBLevelGenerator g,string name)
     {
         string[] args=Environment.GetCommandLineArgs();int index=Array.IndexOf(args,"-cqb-report");
