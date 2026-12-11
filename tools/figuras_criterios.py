@@ -70,12 +70,12 @@ def lollipop(csv: str, out: Path) -> None:
 
 def radar(csv: str, out: Path) -> None:
     df = pd.read_csv(csv)
-    ejes = [("radar_topological_complexity", "Complejidad\ntopológica"),
-            ("radar_exposure_balance", "Exposición\ngeométrica"),
-            ("radar_corridor_coherence", "Coherencia de\ncorredores"),
-            ("radar_spatial_richness", "Riqueza\nespacial")]
+    ejes = [("radar_topological_complexity", "Balance\ntopológico"),
+            ("radar_exposure_balance", "Balance de\nexposición"),
+            ("radar_corridor_coherence", "Conexión\nramal–troncal"),
+            ("radar_spatial_richness", "Diversidad de\nalineaciones")]
     ang = np.linspace(0, 2 * math.pi, len(ejes), endpoint=False).tolist()
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.6), subplot_kw={"polar": True})
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 3.8), subplot_kw={"polar": True})
     for ax, tam in zip(axes, (50.0, 80.0)):
         ax.set_theta_zero_location("N"); ax.set_theta_direction(-1)
         for a in ALGOS:
@@ -85,13 +85,16 @@ def radar(csv: str, out: Path) -> None:
             ax.fill(ang + ang[:1], v + v[:1], color=COLORES[a], alpha=0.06)
         ax.set_ylim(0, 1)
         ax.set_xticks(ang, [e for _, e in ejes], fontsize=8)
+        ax.tick_params(axis="x", pad=8)
+        for label, alignment in zip(ax.get_xticklabels(), ("center", "left", "center", "right")):
+            label.set_horizontalalignment(alignment)
         ax.set_yticks([0.25, 0.5, 0.75, 1.0], ["0.25", "0.50", "0.75", "1.00"], fontsize=7)
         ax.set_rlabel_position(45)
         ax.set_title(f"{int(tam)} m", fontsize=11, pad=16)
         ax.grid(color="#D9DEE7")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.04))
-    fig.subplots_adjust(wspace=0.55, bottom=0.12)
+    fig.subplots_adjust(wspace=1.20, bottom=0.18)
     guardar(fig, out, "fig_4_06_radar_secundario")
 
 

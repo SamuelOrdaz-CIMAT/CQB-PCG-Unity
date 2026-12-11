@@ -140,14 +140,15 @@ esté activa; la API hace falta para generar planos nuevos.
 
 ```mermaid
 flowchart LR
-    A[Configuración<br/>LayoutSpec] --> B[Generación<br/>Binary Space Partitioning · Partition-Pack · Shape Grammar]
-    B --> C[Postproceso común<br/>reparación de puertas y conectividad]
-    C --> D[Evaluación<br/>contrato 3.0]
-    D --> E[Exportación JSON<br/>identidad + geometría + métricas]
-    E --> F[Unity<br/>escena de escritorio]
-    F --> G[C01: caso de uso<br/>puerta y observación]
-    F --> H[N01: robot móvil<br/>A* + ejecución + cámara]
-    E --> I[N02: navegabilidad<br/>espacio de configuraciones]
+    A[1. Configuración<br/>parámetros y semilla] --> B[2. Generación<br/>BSP · Partition-Pack · Shape Grammar]
+    B --> C[3. Postproceso común<br/>habitaciones y puertas]
+    C --> D[4. Enriquecimiento<br/>y deduplicación]
+    D --> E[5. Evaluación<br/>métricas y estados del contrato]
+    E --> F[6. Registro y exportación<br/>identidad + geometría + métricas]
+    F --> G[Unity<br/>lectura JSON y construcción de escena]
+    G --> H[C01: caso de uso<br/>puerta y observación]
+    G --> I[N01: robot móvil<br/>A* + ejecución + cámara]
+    F --> J[N02: navegabilidad<br/>espacio de configuraciones]
 ```
 
 Las métricas se calculan en Python. Unity no recalcula el contrato: carga el JSON,
@@ -182,6 +183,13 @@ Comparación oficial: 600 corridas (3 implementaciones × 2 tamaños de mapa × 
   <img src="docs/images/fig_4_02_validez_tecnica_tercias.png" alt="Validez técnica por tamaño de mapa e implementación" width="49%">
   <img src="docs/images/fig_4_03_coherencia_tercias.png" alt="Coherencia de corredores por tamaño de mapa e implementación" width="49%">
 </p>
+
+---
+
+El radar complementario usa cuatro puntuaciones en [0, 1]: **balance de exposición**,
+**balance topológico**, **diversidad de alineaciones** y **conexión ramal–troncal**.
+Los balances expresan ajuste a una referencia; una puntuación alta no significa
+un índice bruto mayor. Véase la [lectura del radar y revisión editorial](docs/REVISION_EDITORIAL_20261210.md).
 
 ---
 
