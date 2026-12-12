@@ -239,6 +239,10 @@ Por eso que un plano sea navegable depende del plano y no del planificador.
 
 ## Uso de la API
 
+La API de ejecución usa Shape Grammar. El campo meta.requested_algorithm conserva la solicitud y meta.algorithm indica el motor ejecutado. Para comparar las tres implementaciones utiliza el estudio por lotes.
+
+Para repetir N01, conserva los bytes de las entradas y del protocolo. La regla examples/N01/** -text evita la conversión automática de finales de línea por Git.
+
 ```powershell
 curl.exe http://127.0.0.1:5000/health
 curl.exe "http://127.0.0.1:5000/generate?algo=shape_grammar&seed=10&map_size=20"
