@@ -33,8 +33,9 @@ def create_app() -> Flask:
             "evaluation_contract_version": service.EVALUATION_CONTRACT_VERSION,
             "service": "cqb-layout-api",
             "engine": service.RUNTIME_ALGORITHM,
-            "algorithms": [service.RUNTIME_ALGORITHM],
-            "compatibility_aliases": ["grammar", "bsp", "bsp_baseline", "partition", "partition_pack"],
+            "default_algorithm": service.RUNTIME_ALGORITHM,
+            "algorithms": list(service.SUPPORTED_ALGORITHMS),
+            "aliases": {k: v for k, v in service.ALGO_ALIASES.items() if k},
         })
 
     @app.route("/layout-spec/parse", methods=["POST"])
@@ -106,6 +107,8 @@ def create_app() -> Flask:
 
             status = 422 if not plan_data.get("ok", False) else 200
             return jsonify(plan_data), status
+        except service.UnsupportedAlgorithmError as ex:
+            return jsonify({"ok": False, "error": str(ex)}), 400
         except Exception as ex:
             return jsonify({"ok": False, "error": str(ex)}), 500
 
@@ -144,6 +147,8 @@ def create_app() -> Flask:
                 command=command,
             )
             return jsonify(result)
+        except service.UnsupportedAlgorithmError as ex:
+            return jsonify({"ok": False, "error": str(ex)}), 400
         except Exception as ex:
             return jsonify({"ok": False, "error": str(ex)}), 500
 
@@ -153,6 +158,8 @@ def create_app() -> Flask:
             algo_param = request.args.get("algo", default="all", type=str)
             limit_param = request.args.get("limit", default=200, type=int)
             return jsonify(service.list_saved_maps(algo_param, limit_param))
+        except service.UnsupportedAlgorithmError as ex:
+            return jsonify({"ok": False, "error": str(ex)}), 400
         except Exception as ex:
             return jsonify({"ok": False, "error": str(ex)}), 500
 

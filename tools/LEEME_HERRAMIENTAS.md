@@ -13,6 +13,8 @@ Todas se ejecutan desde la raíz del repositorio. Las entradas y resultados de N
 | `analyze_contract_v3_sensitivity.py` | Sensibilidad a umbrales, pesos y omisión de comprobaciones | 4.6 |
 | `ic_diferencias.py` | Intervalos de diferencias (análisis posterior) | Tabla 4.2 |
 | `criterios_multiples.py` | Comparación con varios criterios (análisis posterior) | 4.7, Tabla 4.14 |
+| `robustez_benchmark.py` | Reproducción de las 600 corridas, validez por tamaño y por configuración (análisis posterior) | 4.6, párrafo de robustez |
+| `figura_robustez.py` | Figura de validez según el tamaño del mapa | Figura 4.7 |
 | `figuras_tercias.py`, `figuras_criterios.py` | Figuras del Capítulo 4 | Cap. 4 |
 | `c01_study.py`, `verify_c01_release.py` | Caso de uso C01 y comparación a 20 m | 5.4–5.5 |
 | `n01_study.py` | Repetición de N01 en un proyecto Unity aislado | 5.6 |

@@ -20,7 +20,24 @@ public sealed class CQBLayoutBrowser : MonoBehaviour
         public string algorithm;
         public bool sessionVerified;
     }
-    [Serializable] class SavedState { public string activeHash; public bool locked; public int nextSeed=1; }
+    [Serializable] class SavedState { public string activeHash; public bool locked; public int nextSeed=1; public string algorithm; }
+    // Methods offered by the local API; Shape Grammar stays the default.
+    public static readonly string[] Methods={"shape_grammar","partition_pack","bsp_baseline"};
+    public static string MethodName(string algo)
+    {
+        switch(algo){case "shape_grammar":return "Shape Grammar";case "partition_pack":return "Partition-Pack";
+            case "bsp_baseline":return "Binary Space Partitioning";default:return string.IsNullOrEmpty(algo)?"Método no declarado":algo;}
+    }
+    int methodIndex;
+    public string RequestedAlgorithm => Methods[methodIndex];
+    public void SelectMethod(string algo)
+    {
+        int i=Array.IndexOf(Methods,algo);
+        if(i<0||Busy||EvaluationLocked)return;
+        methodIndex=i;SaveState();
+        Status="Método para el siguiente plano: "+MethodName(RequestedAlgorithm)+".";
+    }
+    public void NextMethod(){SelectMethod(Methods[(methodIndex+1)%Methods.Length]);}
     [Serializable] public class EventRecord
     {
         public string utc, session, action, status, mapId, hash, source, detail;
@@ -71,6 +88,7 @@ public sealed class CQBLayoutBrowser : MonoBehaviour
         SavedState saved=null;
         try { if(File.Exists(Path.Combine(StorageDirectory,"state.json"))) saved=JsonUtility.FromJson<SavedState>(File.ReadAllText(Path.Combine(StorageDirectory,"state.json"))); }
         catch(Exception ex){Debug.LogWarning("[CQB_CATALOG] Estado previo ilegible: "+ex.Message);}
+        if(saved!=null)methodIndex=Math.Max(0,Array.IndexOf(Methods,saved.algorithm));
         nextSeed=Math.Max(1,Math.Max(saved!=null?saved.nextSeed:1,(int)catalog.Where(e=>e.seed>=0&&e.seed<int.MaxValue-1).Select(e=>e.seed+1).DefaultIfEmpty(1).Max()));
         if(saved!=null&&!string.IsNullOrEmpty(saved.activeHash))
         {
@@ -85,7 +103,7 @@ public sealed class CQBLayoutBrowser : MonoBehaviour
     IEnumerator Resume(byte[] bytes,bool locked)
     {yield return Load(bytes,"guardado al cerrar",false);if(Active!=null&&Active.hash==Hash(bytes)&&Active.sessionVerified)SetEvaluationLock(locked);}
     void SaveState()
-    {File.WriteAllText(Path.Combine(StorageDirectory,"state.json"),JsonUtility.ToJson(new SavedState{activeHash=Active!=null?Active.hash:"",locked=EvaluationLocked,nextSeed=nextSeed},true));}
+    {File.WriteAllText(Path.Combine(StorageDirectory,"state.json"),JsonUtility.ToJson(new SavedState{activeHash=Active!=null?Active.hash:"",locked=EvaluationLocked,nextSeed=nextSeed,algorithm=RequestedAlgorithm},true));}
 
     public void GenerateNext()
     {
@@ -142,8 +160,8 @@ public sealed class CQBLayoutBrowser : MonoBehaviour
         {
             int seed=nextSeed++;
             SaveState();
-            Status="Solicitando semilla "+seed+" · intento "+(attempt+1)+"/"+MaximumCandidatesPerRequest;
-            string url=generator.apiUrl+"?algo=shape_grammar&map_size=20&seed="+seed+"&strict=false&max_retries=1&min_score=0&include_image=false";
+            Status="Solicitando semilla "+seed+" · "+MethodName(RequestedAlgorithm)+" · intento "+(attempt+1)+"/"+MaximumCandidatesPerRequest;
+            string url=generator.apiUrl+"?algo="+RequestedAlgorithm+"&map_size=20&seed="+seed+"&strict=false&max_retries=1&min_score=0&include_image=false";
             Record("request","started",null,"",url,Status);
             using(var request=UnityWebRequest.Get(url))
             {
@@ -265,24 +283,26 @@ public sealed class CQBLayoutBrowser : MonoBehaviour
         float sw=Screen.width/scale,sh=Screen.height/scale;
         float width=Mathf.Min(342f,sw-32f);
         float topY=desktopInterface!=null?16f:128f;
-        var panel=new Rect(16f,topY,width,panelOpen?194f:88f);
+        var panel=new Rect(16f,topY,width,panelOpen?226f:88f);
         var color=GUI.color;GUI.color=new Color(.07f,.105f,.15f,.97f);GUI.DrawTexture(panel,Texture2D.whiteTexture);GUI.color=color;
         GUI.Label(new Rect(28f,topY+10f,width-100f,21f),EvaluationLocked?"EVALUACIÓN · PLANO FIJO":"EXPLORACIÓN · PLANOS",title);
         if(GUI.Button(new Rect(panel.xMax-75,topY+9f,63f,23f),desktopInterface!=null?"Cerrar":panelOpen?"Ocultar":"Planos",button))
         {if(desktopInterface!=null)desktopInterface.ClosePanels();else panelOpen=!panelOpen;}
-        GUI.Label(new Rect(28f,topY+35f,width-24f,19f),Active!=null?"Semilla "+Active.seed+"   |   "+(Active.algorithm=="shape_grammar"?"Shape Grammar":Active.algorithm)+" · "+Active.mapSize.ToString("0.#")+" m":"Sin plano habilitado",label);
+        GUI.Label(new Rect(28f,topY+34f,width-24f,22f),Active!=null?"Semilla "+Active.seed+"   |   "+MethodName(Active.algorithm)+" · "+Active.mapSize.ToString("0.#")+" m":"Sin plano habilitado",label);
         var idStyle=new GUIStyle(small){fontSize=10};
         GUI.Label(new Rect(28f,topY+56f,width-24f,30f),Active!=null?Active.mapId:"Esperando una entrada válida",idStyle);
         if(!panelOpen){GUI.matrix=previous;GUI.depth=depth;return;}
         GUI.enabled=!Busy&&!EvaluationLocked&&!showCatalog;
-        if(GUI.Button(new Rect(28f,topY+88f,(width-32f)*.5f,28f),"Generar otro",button)){showCatalog=false;GenerateNext();}
-        if(GUI.Button(new Rect(32f+(width-32f)*.5f,topY+88f,(width-32f)*.5f,28f),"Guardados ("+catalog.Count+")",button)){RefreshCatalog();showCatalog=!showCatalog;Cursor.lockState=CursorLockMode.None;}
+        GUI.Label(new Rect(28f,topY+92f,62f,20f),"Método",label);
+        if(GUI.Button(new Rect(92f,topY+88f,width-92f,26f),MethodName(RequestedAlgorithm)+"  ›",button))NextMethod();
+        if(GUI.Button(new Rect(28f,topY+120f,(width-32f)*.5f,28f),"Generar otro",button)){showCatalog=false;GenerateNext();}
+        if(GUI.Button(new Rect(32f+(width-32f)*.5f,topY+120f,(width-32f)*.5f,28f),"Guardados ("+catalog.Count+")",button)){RefreshCatalog();showCatalog=!showCatalog;Cursor.lockState=CursorLockMode.None;}
         GUI.enabled=!Busy&&Active!=null&&!showCatalog;
-        if(GUI.Button(new Rect(28f,topY+121f,(width-32f)*.5f,26f),"Reiniciar plano",button))ReloadActive();
+        if(GUI.Button(new Rect(28f,topY+153f,(width-32f)*.5f,26f),"Reiniciar plano",button))ReloadActive();
         GUI.enabled=!Busy&&(Active!=null||EvaluationLocked)&&!showCatalog;
-        if(GUI.Button(new Rect(32f+(width-32f)*.5f,topY+121f,(width-32f)*.5f,26f),EvaluationLocked?"Volver a explorar":"Fijar evaluación",button))SetEvaluationLock(!EvaluationLocked);
+        if(GUI.Button(new Rect(32f+(width-32f)*.5f,topY+153f,(width-32f)*.5f,26f),EvaluationLocked?"Volver a explorar":"Fijar evaluación",button))SetEvaluationLock(!EvaluationLocked);
         GUI.enabled=true;
-        GUI.Label(new Rect(28f,topY+153f,width-24f,36f),Status,small);
+        GUI.Label(new Rect(28f,topY+185f,width-24f,36f),Status,small);
         if(showCatalog)
         {
             float w=Mathf.Min(460f,sw-32f),h=306f,x=(sw-w)*.5f,y=Mathf.Max(10f,(sh-h)*.5f);
@@ -293,7 +313,7 @@ public sealed class CQBLayoutBrowser : MonoBehaviour
             for(int i=0;i<entries.Length;i++)
             {
                 var e=entries[i];float top=y+46+i*48;
-                GUI.Label(new Rect(x+14,top,w-100,20),"Semilla "+e.seed+(Active!=null&&e.hash==Active.hash?" · actual":""),label);
+                GUI.Label(new Rect(x+14,top,w-100,20),"Semilla "+e.seed+" · "+MethodName(e.algorithm)+(Active!=null&&e.hash==Active.hash?" · actual":""),label);
                 GUI.Label(new Rect(x+14,top+19,w-100,20),e.mapId,idStyle);
                 GUI.enabled=!Busy&&!EvaluationLocked;
                 if(GUI.Button(new Rect(x+w-80,top+5,64,29),"Cargar",button)){showCatalog=false;LoadSaved(e.hash);}

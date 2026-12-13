@@ -1,0 +1,261 @@
+{
+  "corridas": 600,
+  "discrepancias": [],
+  "por_grupo": {
+    "bsp_baseline@50": {
+      "validas": 67,
+      "fallos": [
+        "structure_connected"
+      ],
+      "habitaciones_fuera_por_plano_invalido": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        6,
+        6,
+        7,
+        8
+      ],
+      "fraccion_habitaciones_fuera_mediana": 0.0273972602739726,
+      "conectados_por_tolerancia": {
+        "0.00": 67,
+        "0.02": 67,
+        "0.05": 67,
+        "0.10": 67,
+        "0.20": 68
+      }
+    },
+    "partition_pack@50": {
+      "validas": 100,
+      "fallos": [],
+      "habitaciones_fuera_por_plano_invalido": [],
+      "fraccion_habitaciones_fuera_mediana": null,
+      "conectados_por_tolerancia": {
+        "0.00": 99,
+        "0.02": 100,
+        "0.05": 100,
+        "0.10": 100,
+        "0.20": 100
+      }
+    },
+    "shape_grammar@50": {
+      "validas": 99,
+      "fallos": [
+        "structure_connected"
+      ],
+      "habitaciones_fuera_por_plano_invalido": [
+        2
+      ],
+      "fraccion_habitaciones_fuera_mediana": 0.04,
+      "conectados_por_tolerancia": {
+        "0.00": 90,
+        "0.02": 99,
+        "0.05": 99,
+        "0.10": 99,
+        "0.20": 99
+      }
+    },
+    "bsp_baseline@80": {
+      "validas": 8,
+      "fallos": [
+        "structure_connected"
+      ],
+      "habitaciones_fuera_por_plano_invalido": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10,
+        10,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        12,
+        12,
+        12,
+        12,
+        12,
+        13,
+        13,
+        13,
+        13,
+        13,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        15,
+        15,
+        16,
+        17,
+        17,
+        17,
+        18,
+        18,
+        19,
+        20,
+        20,
+        21,
+        21,
+        23,
+        23,
+        24,
+        24,
+        24,
+        26,
+        28,
+        29,
+        31,
+        32,
+        36,
+        45,
+        45
+      ],
+      "fraccion_habitaciones_fuera_mediana": 0.052884615384615384,
+      "conectados_por_tolerancia": {
+        "0.00": 8,
+        "0.02": 8,
+        "0.05": 8,
+        "0.10": 8,
+        "0.20": 8
+      }
+    },
+    "partition_pack@80": {
+      "validas": 76,
+      "fallos": [
+        "structure_connected"
+      ],
+      "habitaciones_fuera_por_plano_invalido": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5,
+        6,
+        8,
+        8
+      ],
+      "fraccion_habitaciones_fuera_mediana": 0.033707865168539325,
+      "conectados_por_tolerancia": {
+        "0.00": 69,
+        "0.02": 76,
+        "0.05": 76,
+        "0.10": 77,
+        "0.20": 77
+      }
+    },
+    "shape_grammar@80": {
+      "validas": 95,
+      "fallos": [
+        "structure_connected"
+      ],
+      "habitaciones_fuera_por_plano_invalido": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "fraccion_habitaciones_fuera_mediana": 0.016260162601626018,
+      "conectados_por_tolerancia": {
+        "0.00": 90,
+        "0.02": 95,
+        "0.05": 95,
+        "0.10": 95,
+        "0.20": 95
+      }
+    }
+  },
+  "tolerancias_m": [
+    0.0,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ]
+}

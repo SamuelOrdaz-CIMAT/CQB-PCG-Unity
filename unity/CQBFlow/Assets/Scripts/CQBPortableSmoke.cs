@@ -101,6 +101,26 @@ public static class CQBPortableSmoke
                 CheckThat(r,"live_occupants",UnityEngine.Object.FindObjectsOfType<CQBSoldierOccupant>().Length==2);
                 r.liveMapId=data.meta.map_id;
             }
+            if(g.apiUrl.StartsWith(api.TrimEnd('/')))
+            {
+                foreach(var method in CQBLayoutBrowser.Methods)
+                {
+                    b.SelectMethod(method);CheckThat(r,"selector_"+method,b.RequestedAlgorithm==method,b.Status);
+                    b.GenerateNext();float limit=Time.realtimeSinceStartup+120;
+                    while(b.Busy&&Time.realtimeSinceStartup<limit)yield return null;
+                    CheckThat(r,"selector_generates_"+method,!b.Busy&&b.Active!=null&&b.Active.algorithm==method&&b.Active.sessionVerified,b.Status);
+                    var ui=g.GetComponent<CQBDesktopInterface>();
+                    if(Environment.GetCommandLineArgs().Contains("-cqb-capture")&&ui!=null)
+                    {
+                        if(ui.OpenPanel!=CQBDesktopInterface.Panel.Plans)ui.Toggle(CQBDesktopInterface.Panel.Plans);
+                        yield return null;yield return new WaitForEndOfFrame();
+                        ScreenCapture.CaptureScreenshot(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(ArgReport())),"selector_"+method+".png"));
+                        yield return null;yield return null;yield return new WaitForSecondsRealtime(.2f);
+                        ui.ClosePanels();
+                    }
+                }
+                b.SelectMethod(CQBLayoutBrowser.Methods[0]);
+            }
         }
     }
     static string ArgReport()

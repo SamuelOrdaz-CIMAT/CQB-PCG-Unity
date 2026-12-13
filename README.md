@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="docs/images/portada.png" alt="CQB · PCG · Unity: entornos procedurales para entrenamiento CQB y robots móviles simulados" width="100%">
 </p>
 
@@ -99,7 +99,7 @@ técnica en 100 semillas por tamaño.
     <td><img src="docs/images/n01_resumen.png" alt="Resumen de N01: puertas cerradas sin ruta, abiertas con llegada sin choques"></td>
   </tr>
   <tr>
-    <td><b>Planos (F5).</b> Identidad del plano activo, generación de planos nuevos con el servidor local y planos guardados.</td>
+    <td><b>Planos (F5).</b> Identidad del plano activo, elección del método, generación de planos nuevos con el servidor local y planos guardados.</td>
     <td><b>Resumen de N01.</b> Puertas cerradas: sin ruta. Puertas abiertas: llegada sin choques.</td>
   </tr>
 </table>
@@ -112,7 +112,7 @@ técnica en 100 semillas por tamaño.
 
 ### Opción A: versión portable (sin instalar nada)
 
-1. Descarga `CQB_PORTABLE_N02_OE7_20261209.zip` desde
+1. Descarga `CQB_PORTABLE_20261212.zip` desde
    [Releases](https://github.com/SamuelOrdaz-CIMAT/CQB-PCG-Unity/releases/latest).
 2. Descomprímelo en cualquier carpeta.
 3. Abre **`INICIAR_DEMOSTRACION.bat`**. Se abren el servidor de planos y la aplicación de Unity.
@@ -239,26 +239,27 @@ Por eso que un plano sea navegable depende del plano y no del planificador.
 
 ## Uso de la API
 
-La API de ejecución usa Shape Grammar. El campo meta.requested_algorithm conserva la solicitud y meta.algorithm indica el motor ejecutado. Para comparar las tres implementaciones utiliza el estudio por lotes.
+La API ejecuta el método indicado en `algo` (`bsp_baseline`, `partition_pack` o `shape_grammar`) con el mismo despacho que el estudio por lotes; si no se indica, usa Shape Grammar. Un nombre desconocido devuelve 400 en lugar de sustituirse por otro método.
 
 Para repetir N01, conserva los bytes de las entradas y del protocolo. La regla examples/N01/** -text evita la conversión automática de finales de línea por Git.
 
 ```powershell
 curl.exe http://127.0.0.1:5000/health
 curl.exe "http://127.0.0.1:5000/generate?algo=shape_grammar&seed=10&map_size=20"
+curl.exe "http://127.0.0.1:5000/generate?algo=partition_pack&seed=10&map_size=20"
 ```
 
 | Ruta | Método | Uso |
 |---|---|---|
-| `/health` | GET | Estado del servicio, motor y versión del contrato |
+| `/health` | GET | Estado del servicio, métodos admitidos, predeterminado y versión del contrato |
 | `/generate` | GET | Genera y evalúa un plano (`seed`, `map_size`, `algo`, `instruction`, `include_image`, …) |
 | `/layout-spec/parse` | POST | Interpreta una instrucción de texto como especificación del plano |
 | `/pipeline/run` | POST | Ejecuta el flujo completo y guarda el resultado |
 | `/maps`, `/maps/load` | GET | Lista y carga planos guardados |
 
-El servicio escucha sólo en `127.0.0.1`. La demostración usa Shape Grammar; los
-alias `bsp` y `partition_pack` se conservan por compatibilidad y no comparan los
-tres métodos (la comparación está en `tools/`).
+El servicio escucha sólo en `127.0.0.1`. En Unity, el botón «Método» del panel de
+planos (F5) elige cuál de los tres pide la escena; la comparación por lotes y la
+robustez por tamaño y configuración están en `tools/`.
 
 ---
 
@@ -270,7 +271,7 @@ Proyecto: `unity/CQBFlow/` · Escena: `Assets/Scenes/CQBFlow.unity` · Unity 202
 |---|---|
 | `F1` | Instrucciones |
 | `F4` / `M` | Mapa del plano / ampliarlo |
-| `F5` | Planos guardados y generación de planos nuevos |
+| `F5` | Planos: elegir el método, generar planos nuevos y cargar guardados |
 | `E` | Abrir o cerrar la puerta cercana |
 | `F9` → `F6` · `F7` · `F8` | Actividad C01: preparar · iniciar · reiniciar (responder con `Y`/`U`) |
 | `F10` · `F11` | Práctica de objetivos · restaurar objetivos |

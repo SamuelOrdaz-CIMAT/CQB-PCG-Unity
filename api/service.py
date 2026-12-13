@@ -18,6 +18,7 @@ if str(ROOT_DIR) not in sys.path:
 
 
 import generators.bsp as bsp_generator
+from generators.partition_pack import generate_partition_structure
 from generators.shape_grammar import generate_grammar_structure
 from utils.evaluation_contract import (
     EVALUATION_CONTRACT_VERSION,
@@ -33,23 +34,26 @@ from utils.spec_parser import parse_layout_instruction
 
 
 OUTPUT_DIR = ROOT_DIR / "output"
+# Shape Grammar es el método predeterminado; la API ejecuta el método pedido.
 RUNTIME_ALGORITHM = "shape_grammar"
+SUPPORTED_ALGORITHMS = ("bsp_baseline", "partition_pack", "shape_grammar")
 
 ALGO_ALIASES = {
     "": RUNTIME_ALGORITHM,
-    "shape_grammar": RUNTIME_ALGORITHM,
-    "grammar": RUNTIME_ALGORITHM,
-    # Compatibility aliases: historical algorithms remain in benchmark code,
-    # but the runtime API engine is Shape Grammar only.
-    "bsp": RUNTIME_ALGORITHM,
-    "bsp_baseline": RUNTIME_ALGORITHM,
-    "partition": RUNTIME_ALGORITHM,
-    "partition_pack": RUNTIME_ALGORITHM,
+    "shape_grammar": "shape_grammar",
+    "grammar": "shape_grammar",
+    "bsp": "bsp_baseline",
+    "bsp_baseline": "bsp_baseline",
+    "binary_space_partitioning": "bsp_baseline",
+    "partition": "partition_pack",
+    "partition_pack": "partition_pack",
 }
 
-OUTPUT_FOLDERS = {
-    RUNTIME_ALGORITHM: RUNTIME_ALGORITHM,
-}
+OUTPUT_FOLDERS = {name: name for name in SUPPORTED_ALGORITHMS}
+
+
+class UnsupportedAlgorithmError(ValueError):
+    """Método de generación desconocido; no se sustituye por otro."""
 
 
 def clamp(value, lo, hi):
@@ -76,8 +80,12 @@ def bool_value(value) -> bool:
 
 
 def normalize_algo(value: Optional[str]) -> str:
-    key = str(value or RUNTIME_ALGORITHM).strip().lower().replace("-", "_")
-    return ALGO_ALIASES.get(key, RUNTIME_ALGORITHM)
+    key = str(value or RUNTIME_ALGORITHM).strip().lower().replace("-", "_").replace(" ", "_")
+    if key not in ALGO_ALIASES:
+        raise UnsupportedAlgorithmError(
+            f"Método no admitido: {value!r}. Use uno de {', '.join(SUPPORTED_ALGORITHMS)}."
+        )
+    return ALGO_ALIASES[key]
 
 
 def output_algo_folder(algo: str) -> str:
@@ -508,7 +516,19 @@ def _with_runtime_score_requirement(
 
 
 def _generate_structure(algo: str, spec: LayoutSpec):
-    return generate_grammar_structure(spec=spec)
+    """Mismo despacho que ``tools.benchmark_algorithms._run_generation``."""
+    if algo == "partition_pack":
+        return generate_partition_structure(spec=spec)
+    if algo == "shape_grammar":
+        return generate_grammar_structure(spec=spec)
+    if algo == "bsp_baseline":
+        root, leaves = bsp_generator.generate_structure_with_root(spec=spec)
+        return (
+            leaves,
+            bsp_generator.collect_corridors(root),
+            bsp_generator.collect_adjacent_leaf_pairs(root),
+        )
+    raise UnsupportedAlgorithmError(f"Método no admitido: {algo!r}.")
 
 
 def _render_reference_image(
@@ -998,15 +1018,12 @@ def resolve_saved_map_abs_path(path_value: str) -> Optional[Path]:
 
 def list_saved_maps(algo: str = "all", limit: int = 200) -> Dict[str, Any]:
     algo_param = str(algo or "all").lower().replace("-", "_")
-    algo_options = [RUNTIME_ALGORITHM]
+    algo_options = list(SUPPORTED_ALGORITHMS)
 
     if algo_param == "all":
         algo_list = algo_options
     else:
         algo_list = [normalize_algo(algo_param)]
-        algo_list = [item for item in algo_list if item in algo_options]
-    if not algo_list:
-        algo_list = [RUNTIME_ALGORITHM]
 
     limit = int(clamp(int(limit), 1, 1000))
     items = []

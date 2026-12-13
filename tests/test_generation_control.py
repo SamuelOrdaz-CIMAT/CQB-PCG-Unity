@@ -31,12 +31,13 @@ class GenerationControlTests(unittest.TestCase):
         self.assertEqual(payload["stats"]["seed"], 1001)
         self.assertTrue(payload["error"])
 
-    def test_runtime_algorithm_is_shape_grammar_only(self):
+    def test_requested_algorithm_is_kept_and_shape_grammar_is_default(self):
         self.assertEqual(normalize_algo(None), "shape_grammar")
         self.assertEqual(normalize_algo("shape_grammar"), "shape_grammar")
         self.assertEqual(normalize_algo("grammar"), "shape_grammar")
-        self.assertEqual(normalize_algo("bsp"), "shape_grammar")
-        self.assertEqual(normalize_algo("partition_pack"), "shape_grammar")
+        self.assertEqual(normalize_algo("bsp"), "bsp_baseline")
+        self.assertEqual(normalize_algo("partition_pack"), "partition_pack")
+        self.assertEqual(normalize_algo("Partition-Pack"), "partition_pack")
 
     def test_apply_map_size_clamps_and_updates_spec(self):
         spec = LayoutSpec.from_config()
