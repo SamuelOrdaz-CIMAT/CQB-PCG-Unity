@@ -1,0 +1,57 @@
+{
+    "utc": "2026-12-08T18:38:16.7582890Z",
+    "revision": "c01_comparison_instrument_r1_20261208",
+    "failure": "",
+    "graphics": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "graphicsType": "Direct3D11",
+    "completed": true,
+    "calibrationPassed": true,
+    "controls": [
+        {
+            "id": "obb_center",
+            "detail": "Known intersection.",
+            "passed": true
+        },
+        {
+            "id": "obb_outside",
+            "detail": "Known clear segment.",
+            "passed": true
+        },
+        {
+            "id": "obb_above",
+            "detail": "Known vertical miss.",
+            "passed": true
+        },
+        {
+            "id": "obb_parallel",
+            "detail": "Parallel external segment.",
+            "passed": true
+        },
+        {
+            "id": "obb_beyond_segment",
+            "detail": "Obstacle is past the target.",
+            "passed": true
+        },
+        {
+            "id": "obb_rotated",
+            "detail": "Rotated box crossing center.",
+            "passed": true
+        },
+        {
+            "id": "render_occluded",
+            "detail": "Known opaque box blocks reference plane.",
+            "passed": true
+        },
+        {
+            "id": "render_visible",
+            "detail": "Removing blocker reveals reference plane.",
+            "passed": true
+        },
+        {
+            "id": "render_out_of_field",
+            "detail": "Out of field is not classified as occlusion.",
+            "passed": true
+        }
+    ],
+    "cases": []
+}

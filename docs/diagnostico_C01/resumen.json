@@ -1,0 +1,132 @@
+{
+  "fecha": "2026-12-12",
+  "entradas": "examples/N02/original/entradas (90 JSON idénticos byte por byte a los del estudio C01 de 20 m)",
+  "instrumento": "Unity/CQBFlow/Assets/Scripts/Editor/C01Diagnostico.cs",
+  "reproduccion": {
+    "actividad_igual_al_estudio": 90,
+    "replica_igual_a_actividad": 90,
+    "casos": 90
+  },
+  "preparados": {
+    "bsp_baseline": {
+      "busqueda_fija": 30,
+      "busqueda_ampliada": 30,
+      "n": 30
+    },
+    "partition_pack": {
+      "busqueda_fija": 30,
+      "busqueda_ampliada": 30,
+      "n": 30
+    },
+    "shape_grammar": {
+      "busqueda_fija": 25,
+      "busqueda_ampliada": 30,
+      "n": 30
+    }
+  },
+  "fallos_shape_grammar": [
+    {
+      "caso": "shape_grammar_2006",
+      "sala_A": "8.4 x 7.5 m",
+      "puertas_sala_A": 2,
+      "espacio_tras_puerta": "corredor troncal de 1.8 m",
+      "etapa_fija": "abierta_no_revela_A",
+      "posiciones_libres_fijas": 41,
+      "ocultas_por_puerta": 41,
+      "abierta_no_revela": 41,
+      "ampliada": {
+        "encontrado": true,
+        "distancia_m": 0.75,
+        "giro_grados": -20.0,
+        "radio_B_m": 1.0,
+        "puerta": "D_x_15.394_12.500_16.207_12.500"
+      }
+    },
+    {
+      "caso": "shape_grammar_2014",
+      "sala_A": "4.3 x 7.6 m",
+      "puertas_sala_A": 1,
+      "espacio_tras_puerta": "corredor ramal de 1.2 m",
+      "etapa_fija": "abierta_no_revela_A",
+      "posiciones_libres_fijas": 26,
+      "ocultas_por_puerta": 26,
+      "abierta_no_revela": 26,
+      "ampliada": {
+        "encontrado": true,
+        "distancia_m": 0.6,
+        "giro_grados": 0.0,
+        "radio_B_m": 1.0,
+        "puerta": "D_y_5.900_3.394_5.900_4.207"
+      }
+    },
+    {
+      "caso": "shape_grammar_2015",
+      "sala_A": "4.7 x 6.1 m",
+      "puertas_sala_A": 2,
+      "espacio_tras_puerta": "corredor ramal de 1.2 m",
+      "etapa_fija": "abierta_no_revela_A",
+      "posiciones_libres_fijas": 27,
+      "ocultas_por_puerta": 27,
+      "abierta_no_revela": 27,
+      "ampliada": {
+        "encontrado": true,
+        "distancia_m": 0.6,
+        "giro_grados": 0.0,
+        "radio_B_m": 1.0,
+        "puerta": "D_y_10.600_16.543_10.600_17.357"
+      }
+    },
+    {
+      "caso": "shape_grammar_2017",
+      "sala_A": "6.3 x 8.6 m",
+      "puertas_sala_A": 2,
+      "espacio_tras_puerta": "corredor ramal de 1.2 m",
+      "etapa_fija": "abierta_no_revela_A",
+      "posiciones_libres_fijas": 18,
+      "ocultas_por_puerta": 18,
+      "abierta_no_revela": 18,
+      "ampliada": {
+        "encontrado": true,
+        "distancia_m": 0.6,
+        "giro_grados": 0.0,
+        "radio_B_m": 1.0,
+        "puerta": "D_y_11.300_15.293_11.300_16.107"
+      }
+    },
+    {
+      "caso": "shape_grammar_2028",
+      "sala_A": "8.8 x 7.1 m",
+      "puertas_sala_A": 1,
+      "espacio_tras_puerta": "corredor ramal de 1.2 m",
+      "etapa_fija": "abierta_no_revela_A",
+      "posiciones_libres_fijas": 15,
+      "ocultas_por_puerta": 15,
+      "abierta_no_revela": 15,
+      "ampliada": {
+        "encontrado": true,
+        "distancia_m": 0.6,
+        "giro_grados": 0.0,
+        "radio_B_m": 1.0,
+        "puerta": "D_y_8.800_3.144_8.800_3.957"
+      }
+    }
+  ],
+  "perfil_espacial_20m": {
+    "completo": {
+      "bsp_baseline": 1,
+      "partition_pack": 27,
+      "shape_grammar": 7
+    },
+    "sin_requisito_de_recinto_anidado": {
+      "bsp_baseline": 30,
+      "partition_pack": 30,
+      "shape_grammar": 26
+    },
+    "requisitos_incumplidos_shape_grammar": {
+      "recinto_anidado": 22,
+      "corredor_troncal": 4
+    },
+    "fisher_PP_vs_SG_sin_anidacion_p": 0.112
+  },
+  "alcance": "Análisis posterior. La búsqueda ampliada aplica los mismos criterios físicos de la preparación (V1-V4); no repite las comprobaciones de imagen ni las transiciones animadas del instrumento C01. No sustituye el resultado prospectivo 25/30."
+}

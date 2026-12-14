@@ -12,11 +12,11 @@ public sealed class CQBDesktopActivity : MonoBehaviour
     { public string id,point,occupant; public Vector3 playerPosition; public bool doorOpen,expectedVisible; }
     [Serializable] public class Configuration
     {
-        public string caseId="C01",revision="desktop_r4_map_identity_20261204",inputSha256,mapId,doorId;
+        public string caseId="C01",revision="desktop_r5_wider_placement_20261212",inputSha256,mapId,doorId;
         public string navigationAid="Observer P1/P2 and live occupant A/B map positions. No expected-visibility answer is shown.";
         public long seed;
         public float zoneRadius=.30f,aimToleranceDegrees=8f,referenceHeight=1.55f;
-        public string selection="Technical candidate, not an advisor-approved case. First usable door in ID order and fixed candidate offsets.";
+        public string selection="Technical candidate, not an advisor-approved case. First usable door in ID order; r4 candidates, then the fixed r5 grid.";
         public Vector3 occupantA,occupantB;
         public Condition[] conditions;
     }
@@ -141,9 +141,10 @@ public sealed class CQBDesktopActivity : MonoBehaviour
                 if(raw==null)continue;
                 Vector3 center=new Vector3(raw.x,previous.y,raw.y);
                 var away=center-a.transform.position;away.y=0;if(away.sqrMagnitude<.1f)continue;away.Normalize();
-                foreach(float distance in new[]{.85f,1.15f,1.45f})
+                foreach(var candidate in ObserverCandidates())
                 {
-                    var p=center+away*distance;p.y=previous.y;
+                    float distance=candidate.y;
+                    var p=center+(Quaternion.Euler(0,candidate.x,0)*away)*distance;p.y=previous.y;
                     if(!Free(p))continue;
                     Pose(p,a.ReferencePoint);Physics.SyncTransforms();
                     string blocked;bool closed=Visible(a,out blocked);
@@ -154,7 +155,7 @@ public sealed class CQBDesktopActivity : MonoBehaviour
                     door.SetOpen(false,true);Physics.SyncTransforms();
                     if(!opened)continue;
                     Vector3 p2=Vector3.zero;bool found=false;
-                    foreach(var offset in new[]{new Vector3(1.6f,0,0),new Vector3(-1.6f,0,0),new Vector3(0,0,1.6f),new Vector3(0,0,-1.6f)})
+                    foreach(var offset in ControlOffsets())
                     {
                         var q=b.transform.position+offset;q.y=previous.y;if(!Free(q))continue;
                         Pose(q,b.ReferencePoint);Physics.SyncTransforms();string collider;
@@ -187,6 +188,22 @@ public sealed class CQBDesktopActivity : MonoBehaviour
             camera.transform.rotation=rotation;
             Preparing=false;generator.DesktopProbeActive=false;
         }
+    }
+    // Revision r5 (C01-R2): the r4 candidates are tried first, so every case r4 prepared keeps its positions.
+    // Then a wider grid: 0.60-3.00 m beyond the door, up to 40 degrees off the A-door line, and control
+    // positions for B at 1.0-3.0 m in eight directions. The grid is fixed and shared by all methods.
+    static readonly float[] R4Distances={.85f,1.15f,1.45f};
+    static readonly float[] R5Angles={0f,-10f,10f,-20f,20f,-30f,30f,-40f,40f};
+    static readonly float[] R5ControlRadii={1.0f,1.3f,1.6f,2.0f,2.5f,3.0f};
+    public static IEnumerable<Vector2> ObserverCandidates()
+    {
+        foreach(float d in R4Distances)yield return new Vector2(0f,d);
+        foreach(float angle in R5Angles)for(int i=0;i<17;i++)yield return new Vector2(angle,.6f+.15f*i);
+    }
+    public static IEnumerable<Vector3> ControlOffsets()
+    {
+        yield return new Vector3(1.6f,0,0);yield return new Vector3(-1.6f,0,0);yield return new Vector3(0,0,1.6f);yield return new Vector3(0,0,-1.6f);
+        foreach(float r in R5ControlRadii)for(int k=0;k<8;k++)yield return new Vector3(Mathf.Cos(k*Mathf.PI/4)*r,0,Mathf.Sin(k*Mathf.PI/4)*r);
     }
     // Analytic segment-plane/door-width check from exported geometry, separate from Physics raycast.
     public static bool DoorOpeningIntersection(Vector3 origin,Vector3 target,CQBDoor door)

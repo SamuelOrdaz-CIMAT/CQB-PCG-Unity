@@ -9,3 +9,4 @@
 *.png binary
 examples/N02/** -text
 examples/N01/** -text
+docs/c01_r2/revision1/** -text

@@ -112,7 +112,7 @@ técnica en 100 semillas por tamaño.
 
 ### Opción A: versión portable (sin instalar nada)
 
-1. Descarga `CQB_PORTABLE_20261212.zip` desde
+1. Descarga `CQB_PORTABLE_20261214.zip` desde
    [Releases](https://github.com/SamuelOrdaz-CIMAT/CQB-PCG-Unity/releases/latest).
 2. Descomprímelo en cualquier carpeta.
 3. Abre **`INICIAR_DEMOSTRACION.bat`**. Se abren el servidor de planos y la aplicación de Unity.
@@ -174,10 +174,17 @@ Comparación oficial: 600 corridas (3 implementaciones × 2 tamaños de mapa × 
 - A 80 m su carga de reparación es menor que la de Partition-Pack. A 50 m la
   diferencia con Partition-Pack es mínima.
 - Por eso Shape Grammar es la base al aumentar el tamaño del mapa, no la mejor en
-  todo: a 20 m, el tamaño del caso de uso en Unity, Binary Space Partitioning y
-  Partition-Pack completaron 30/30 solicitudes y Shape Grammar 25/30. Gracias al
-  contrato común, cualquiera de las tres puede sustituir a las otras sin cambiar
-  las demás etapas.
+  todo. A 20 m, el tamaño del caso de uso en Unity, conviene Partition-Pack: en la
+  revisión 2 de C01 (100 semillas nuevas por método) las tres superan C01
+  (97 · 99 · 100), pero sólo Partition-Pack cumple el perfil espacial en casi todos
+  los planos (7 · 96 · 13). Gracias al contrato común, cualquiera de las tres puede
+  sustituir a las otras sin cambiar las demás etapas.
+- La ventaja de Shape Grammar a 80 m se mantiene al variar diez parámetros de la
+  configuración a la vez (supera a Partition-Pack en 136 de 200 configuraciones y
+  queda por debajo en 56) y gana en el 60–91 % de las ponderaciones de los criterios;
+  a 20 m, Partition-Pack gana en el 82–91 %. Detalles en
+  [docs/c01_r2](docs/c01_r2/LEEME.md), [docs/robustez_conjunta](docs/robustez_conjunta/LEEME.md)
+  y [docs/sensibilidad_seleccion](docs/sensibilidad_seleccion/LEEME.md).
 
 <p align="center">
   <img src="docs/images/fig_4_02_validez_tecnica_tercias.png" alt="Validez técnica por tamaño de mapa e implementación" width="49%">
@@ -292,6 +299,10 @@ ruta de salida en la variable de entorno `CQB_N01_BUILD`.
 | Intervalos de diferencias (Newcombe y *bootstrap*) | `python tools/ic_diferencias.py <per_seed_metrics_combined.csv> <salida.json>` |
 | Figuras en tercias por tamaño de mapa | `python tools/figuras_tercias.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv <carpeta>` |
 | Estudio C01 | `python tools/c01_study.py run --output <carpeta> --unity "<ruta>/Unity.exe"` |
+| C01, revisión 2 (búsqueda ampliada; ver [docs/c01_r2](docs/c01_r2/LEEME.md)) | `python -X utf8 tools/c01_r2.py --output <carpeta> --project unity/CQBFlow --unity "<ruta>/Unity.exe"` |
+| Variación conjunta de la configuración (200 × 30 semillas, 50 y 80 m) | `python -X utf8 tools/robustez_conjunta.py --out <carpeta>` |
+| Pesos de los criterios | `python -X utf8 tools/pesos_seleccion.py docs/sensibilidad_seleccion/criterios_final.json docs/c01_r2/summary.json <salida.json>` |
+| Umbrales del perfil de calidad (×0.5–1.5) | `python -X utf8 tools/barrido_umbrales.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv <salida.json>` |
 | Estudio N01 | `python tools/n01_study.py --unity "<ruta>/Unity.exe" --output <carpeta>` |
 | Navegabilidad N02-R1 (reproduce `examples/N02/revision_R1/`) | `python -B -m tools.reconcile_n02_revision --original examples/N02/original --n01 examples/N02/contraste_N01/RESULTADOS_N01.json --output <carpeta>` |
 | Cierre de una puerta a la vez (unos 3 min) | `python -B -m tools.n02_puertas --n02 examples/N02/original --output <carpeta>` |

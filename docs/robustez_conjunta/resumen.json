@@ -1,0 +1,482 @@
+{
+  "segundos": 393.7,
+  "corridas": 36000,
+  "por_tamano": [
+    {
+      "tamano": 50.0,
+      "configuraciones": 200,
+      "semillas_por_configuracion": 30,
+      "validas_totales": {
+        "bsp_baseline": 3385,
+        "partition_pack": 5301,
+        "shape_grammar": 5138,
+        "n": 6000
+      },
+      "tasa_total": {
+        "bsp_baseline": 0.5641666666666667,
+        "partition_pack": 0.8835,
+        "shape_grammar": 0.8563333333333333
+      },
+      "ic95_total": {
+        "bsp_baseline": [
+          0.5515826591969747,
+          0.5766685621720932
+        ],
+        "partition_pack": [
+          0.8751357057815147,
+          0.8913735419333556
+        ],
+        "shape_grammar": [
+          0.8472301778482884,
+          0.8649805008194181
+        ]
+      },
+      "sg_vs_pp": {
+        "gana": 79,
+        "empata": 41,
+        "pierde": 80,
+        "ic95_gana_entre_no_empates": [
+          0.4201355417946759,
+          0.573723515921694
+        ],
+        "signo_p": 1.0,
+        "wilcoxon_p": 0.034527742117856204,
+        "diferencia_mediana_planos": 0.0,
+        "diferencia_cuartiles": [
+          -2.0,
+          1.0
+        ]
+      },
+      "configuraciones_con_sg_menor_80": 48,
+      "configuraciones_con_pp_menor_80": 37,
+      "efectos": {
+        "MIN_ROOM_SIZE": {
+          "spearman_diferencia": 0.14987612425747812,
+          "spearman_sg": 0.13986559504014637,
+          "spearman_pp": 0.012718305228423932
+        },
+        "MAX_ROOM_SIZE": {
+          "spearman_diferencia": -0.2032028356425753,
+          "spearman_sg": 0.10112776242647135,
+          "spearman_pp": 0.3042587118716992
+        },
+        "MAX_ASPECT_RATIO": {
+          "spearman_diferencia": 0.1239824494361459,
+          "spearman_sg": 0.09749117512162278,
+          "spearman_pp": 0.04909504721306871
+        },
+        "DOOR_WIDTH": {
+          "spearman_diferencia": 0.07539027155519878,
+          "spearman_sg": 0.07816558086014194,
+          "spearman_pp": 0.052442976355309444
+        },
+        "CORRIDOR_WIDTH_TRUNK": {
+          "spearman_diferencia": -0.009743914686220236,
+          "spearman_sg": -0.06486027339631795,
+          "spearman_pp": -0.11219443738882708
+        },
+        "CORRIDOR_WIDTH_BRANCH": {
+          "spearman_diferencia": -0.13877120430870432,
+          "spearman_sg": -0.006286092841116756,
+          "spearman_pp": 0.1707535099908712
+        },
+        "MIN_OFFSET": {
+          "spearman_diferencia": -0.06737301922370037,
+          "spearman_sg": -0.16396385235700092,
+          "spearman_pp": -0.1663524945229117
+        },
+        "CORRIDOR_SECOND_DOOR_PROB": {
+          "spearman_diferencia": 0.04869119985241857,
+          "spearman_sg": 0.19519498657351247,
+          "spearman_pp": 0.3951613226524393
+        },
+        "NESTED_ROOM_PROB": {
+          "spearman_diferencia": 0.06934548633482718,
+          "spearman_sg": -0.019092838351317247,
+          "spearman_pp": 0.012472716544541712
+        },
+        "LOOP_GUARANTEE": {
+          "spearman_diferencia": 0.11062836437164121,
+          "spearman_sg": 0.08224056051327282,
+          "spearman_pp": 0.016890162957560788
+        }
+      },
+      "peores_para_sg": [
+        {
+          "config": 149,
+          "sg": 3,
+          "pp": 25,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.861,
+            "MAX_ROOM_SIZE": 9.894,
+            "MAX_ASPECT_RATIO": 1.472,
+            "DOOR_WIDTH": 0.992,
+            "CORRIDOR_WIDTH_TRUNK": 2.356,
+            "CORRIDOR_WIDTH_BRANCH": 1.45,
+            "MIN_OFFSET": 0.907,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.74,
+            "NESTED_ROOM_PROB": 0.186,
+            "LOOP_GUARANTEE": false
+          }
+        },
+        {
+          "config": 43,
+          "sg": 4,
+          "pp": 25,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.338,
+            "MAX_ROOM_SIZE": 8.104,
+            "MAX_ASPECT_RATIO": 1.302,
+            "DOOR_WIDTH": 0.888,
+            "CORRIDOR_WIDTH_TRUNK": 2.288,
+            "CORRIDOR_WIDTH_BRANCH": 1.05,
+            "MIN_OFFSET": 1.499,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.864,
+            "NESTED_ROOM_PROB": 0.009,
+            "LOOP_GUARANTEE": true
+          }
+        },
+        {
+          "config": 98,
+          "sg": 1,
+          "pp": 15,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.462,
+            "MAX_ROOM_SIZE": 10.821,
+            "MAX_ASPECT_RATIO": 1.933,
+            "DOOR_WIDTH": 0.932,
+            "CORRIDOR_WIDTH_TRUNK": 2.26,
+            "CORRIDOR_WIDTH_BRANCH": 1.05,
+            "MIN_OFFSET": 1.39,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.521,
+            "NESTED_ROOM_PROB": 0.144,
+            "LOOP_GUARANTEE": false
+          }
+        },
+        {
+          "config": 45,
+          "sg": 11,
+          "pp": 23,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.227,
+            "MAX_ROOM_SIZE": 9.175,
+            "MAX_ASPECT_RATIO": 1.415,
+            "DOOR_WIDTH": 0.884,
+            "CORRIDOR_WIDTH_TRUNK": 2.066,
+            "CORRIDOR_WIDTH_BRANCH": 1.279,
+            "MIN_OFFSET": 1.395,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.564,
+            "NESTED_ROOM_PROB": 0.032,
+            "LOOP_GUARANTEE": true
+          }
+        },
+        {
+          "config": 121,
+          "sg": 9,
+          "pp": 21,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.69,
+            "MAX_ROOM_SIZE": 9.96,
+            "MAX_ASPECT_RATIO": 1.507,
+            "DOOR_WIDTH": 0.927,
+            "CORRIDOR_WIDTH_TRUNK": 2.076,
+            "CORRIDOR_WIDTH_BRANCH": 1.297,
+            "MIN_OFFSET": 1.152,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.511,
+            "NESTED_ROOM_PROB": 0.118,
+            "LOOP_GUARANTEE": false
+          }
+        },
+        {
+          "config": 84,
+          "sg": 16,
+          "pp": 26,
+          "parametros": {
+            "MIN_ROOM_SIZE": 4.05,
+            "MAX_ROOM_SIZE": 11.876,
+            "MAX_ASPECT_RATIO": 1.406,
+            "DOOR_WIDTH": 0.956,
+            "CORRIDOR_WIDTH_TRUNK": 1.867,
+            "CORRIDOR_WIDTH_BRANCH": 1.474,
+            "MIN_OFFSET": 1.197,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.701,
+            "NESTED_ROOM_PROB": 0.075,
+            "LOOP_GUARANTEE": true
+          }
+        },
+        {
+          "config": 127,
+          "sg": 8,
+          "pp": 17,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.685,
+            "MAX_ROOM_SIZE": 11.726,
+            "MAX_ASPECT_RATIO": 1.364,
+            "DOOR_WIDTH": 0.845,
+            "CORRIDOR_WIDTH_TRUNK": 1.85,
+            "CORRIDOR_WIDTH_BRANCH": 1.087,
+            "MIN_OFFSET": 0.926,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.719,
+            "NESTED_ROOM_PROB": 0.117,
+            "LOOP_GUARANTEE": false
+          }
+        },
+        {
+          "config": 194,
+          "sg": 11,
+          "pp": 20,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.947,
+            "MAX_ROOM_SIZE": 10.023,
+            "MAX_ASPECT_RATIO": 1.643,
+            "DOOR_WIDTH": 0.863,
+            "CORRIDOR_WIDTH_TRUNK": 1.956,
+            "CORRIDOR_WIDTH_BRANCH": 1.465,
+            "MIN_OFFSET": 1.036,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.53,
+            "NESTED_ROOM_PROB": 0.085,
+            "LOOP_GUARANTEE": false
+          }
+        }
+      ]
+    },
+    {
+      "tamano": 80.0,
+      "configuraciones": 200,
+      "semillas_por_configuracion": 30,
+      "validas_totales": {
+        "bsp_baseline": 356,
+        "partition_pack": 3797,
+        "shape_grammar": 4284,
+        "n": 6000
+      },
+      "tasa_total": {
+        "bsp_baseline": 0.059333333333333335,
+        "partition_pack": 0.6328333333333334,
+        "shape_grammar": 0.714
+      },
+      "ic95_total": {
+        "bsp_baseline": [
+          0.0536327743571074,
+          0.06559779889012543
+        ],
+        "partition_pack": [
+          0.6205550681911151,
+          0.6449416160456306
+        ],
+        "shape_grammar": [
+          0.7024317456225714,
+          0.7252944056446574
+        ]
+      },
+      "sg_vs_pp": {
+        "gana": 136,
+        "empata": 8,
+        "pierde": 56,
+        "ic95_gana_entre_no_empates": [
+          0.6404570798630717,
+          0.768036609275781
+        ],
+        "signo_p": 7.271950547930841e-09,
+        "wilcoxon_p": 1.4158818564901138e-07,
+        "diferencia_mediana_planos": 3.0,
+        "diferencia_cuartiles": [
+          -1.0,
+          6.0
+        ]
+      },
+      "configuraciones_con_sg_menor_80": 82,
+      "configuraciones_con_pp_menor_80": 136,
+      "efectos": {
+        "MIN_ROOM_SIZE": {
+          "spearman_diferencia": 0.24169551068031928,
+          "spearman_sg": 0.17570049073208724,
+          "spearman_pp": -0.03777903276361831
+        },
+        "MAX_ROOM_SIZE": {
+          "spearman_diferencia": -0.37267299699621204,
+          "spearman_sg": 0.2530863261248167,
+          "spearman_pp": 0.5450632115655936
+        },
+        "MAX_ASPECT_RATIO": {
+          "spearman_diferencia": 0.2642478579759523,
+          "spearman_sg": 0.1337698151688908,
+          "spearman_pp": -0.07022319480833393
+        },
+        "DOOR_WIDTH": {
+          "spearman_diferencia": 0.026644892365938033,
+          "spearman_sg": 0.0701060709022787,
+          "spearman_pp": 0.11083377467251376
+        },
+        "CORRIDOR_WIDTH_TRUNK": {
+          "spearman_diferencia": 0.04095044532464227,
+          "spearman_sg": -0.12390093663264466,
+          "spearman_pp": -0.15678322999778796
+        },
+        "CORRIDOR_WIDTH_BRANCH": {
+          "spearman_diferencia": -0.0540082939469161,
+          "spearman_sg": 0.006733051702115837,
+          "spearman_pp": 0.07373361942475455
+        },
+        "MIN_OFFSET": {
+          "spearman_diferencia": 0.11814164807159695,
+          "spearman_sg": -0.36288910652068584,
+          "spearman_pp": -0.39738050463676183
+        },
+        "CORRIDOR_SECOND_DOOR_PROB": {
+          "spearman_diferencia": -0.15720382123439697,
+          "spearman_sg": 0.12937379422208778,
+          "spearman_pp": 0.37754048289896763
+        },
+        "NESTED_ROOM_PROB": {
+          "spearman_diferencia": -0.006892827708677484,
+          "spearman_sg": 0.04605752984232877,
+          "spearman_pp": 0.05279927137242854
+        },
+        "LOOP_GUARANTEE": {
+          "spearman_diferencia": 0.04980599559803521,
+          "spearman_sg": 0.016855850326020654,
+          "spearman_pp": 0.022715523055466764
+        }
+      },
+      "peores_para_sg": [
+        {
+          "config": 149,
+          "sg": 0,
+          "pp": 19,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.861,
+            "MAX_ROOM_SIZE": 9.894,
+            "MAX_ASPECT_RATIO": 1.472,
+            "DOOR_WIDTH": 0.992,
+            "CORRIDOR_WIDTH_TRUNK": 2.356,
+            "CORRIDOR_WIDTH_BRANCH": 1.45,
+            "MIN_OFFSET": 0.907,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.74,
+            "NESTED_ROOM_PROB": 0.186,
+            "LOOP_GUARANTEE": false
+          }
+        },
+        {
+          "config": 164,
+          "sg": 4,
+          "pp": 19,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.603,
+            "MAX_ROOM_SIZE": 11.012,
+            "MAX_ASPECT_RATIO": 1.606,
+            "DOOR_WIDTH": 0.963,
+            "CORRIDOR_WIDTH_TRUNK": 1.871,
+            "CORRIDOR_WIDTH_BRANCH": 1.053,
+            "MIN_OFFSET": 1.439,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.595,
+            "NESTED_ROOM_PROB": 0.122,
+            "LOOP_GUARANTEE": false
+          }
+        },
+        {
+          "config": 169,
+          "sg": 6,
+          "pp": 21,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.893,
+            "MAX_ROOM_SIZE": 10.78,
+            "MAX_ASPECT_RATIO": 1.369,
+            "DOOR_WIDTH": 0.945,
+            "CORRIDOR_WIDTH_TRUNK": 1.767,
+            "CORRIDOR_WIDTH_BRANCH": 1.255,
+            "MIN_OFFSET": 1.255,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.727,
+            "NESTED_ROOM_PROB": 0.087,
+            "LOOP_GUARANTEE": true
+          }
+        },
+        {
+          "config": 127,
+          "sg": 5,
+          "pp": 19,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.685,
+            "MAX_ROOM_SIZE": 11.726,
+            "MAX_ASPECT_RATIO": 1.364,
+            "DOOR_WIDTH": 0.845,
+            "CORRIDOR_WIDTH_TRUNK": 1.85,
+            "CORRIDOR_WIDTH_BRANCH": 1.087,
+            "MIN_OFFSET": 0.926,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.719,
+            "NESTED_ROOM_PROB": 0.117,
+            "LOOP_GUARANTEE": false
+          }
+        },
+        {
+          "config": 101,
+          "sg": 12,
+          "pp": 23,
+          "parametros": {
+            "MIN_ROOM_SIZE": 4.02,
+            "MAX_ROOM_SIZE": 9.998,
+            "MAX_ASPECT_RATIO": 1.556,
+            "DOOR_WIDTH": 0.816,
+            "CORRIDOR_WIDTH_TRUNK": 2.073,
+            "CORRIDOR_WIDTH_BRANCH": 1.315,
+            "MIN_OFFSET": 1.019,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.845,
+            "NESTED_ROOM_PROB": 0.23,
+            "LOOP_GUARANTEE": true
+          }
+        },
+        {
+          "config": 197,
+          "sg": 4,
+          "pp": 15,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.526,
+            "MAX_ROOM_SIZE": 9.724,
+            "MAX_ASPECT_RATIO": 1.341,
+            "DOOR_WIDTH": 0.817,
+            "CORRIDOR_WIDTH_TRUNK": 1.564,
+            "CORRIDOR_WIDTH_BRANCH": 1.218,
+            "MIN_OFFSET": 1.388,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.762,
+            "NESTED_ROOM_PROB": 0.193,
+            "LOOP_GUARANTEE": false
+          }
+        },
+        {
+          "config": 20,
+          "sg": 10,
+          "pp": 20,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.805,
+            "MAX_ROOM_SIZE": 11.897,
+            "MAX_ASPECT_RATIO": 1.306,
+            "DOOR_WIDTH": 0.905,
+            "CORRIDOR_WIDTH_TRUNK": 2.355,
+            "CORRIDOR_WIDTH_BRANCH": 1.238,
+            "MIN_OFFSET": 1.092,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.585,
+            "NESTED_ROOM_PROB": 0.242,
+            "LOOP_GUARANTEE": true
+          }
+        },
+        {
+          "config": 37,
+          "sg": 19,
+          "pp": 29,
+          "parametros": {
+            "MIN_ROOM_SIZE": 3.247,
+            "MAX_ROOM_SIZE": 10.914,
+            "MAX_ASPECT_RATIO": 1.541,
+            "DOOR_WIDTH": 0.934,
+            "CORRIDOR_WIDTH_TRUNK": 1.983,
+            "CORRIDOR_WIDTH_BRANCH": 1.161,
+            "MIN_OFFSET": 1.46,
+            "CORRIDOR_SECOND_DOOR_PROB": 0.945,
+            "NESTED_ROOM_PROB": 0.026,
+            "LOOP_GUARANTEE": false
+          }
+        }
+      ]
+    }
+  ]
+}

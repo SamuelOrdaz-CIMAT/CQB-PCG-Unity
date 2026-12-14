@@ -1,0 +1,412 @@
+{
+  "fuente": "sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv",
+  "criterios": "Adaptación propia de calidad, controlabilidad, diversidad y eficiencia",
+  "bootstrap": {
+    "B": 2000,
+    "semilla": 20261209
+  },
+  "metricas_diversidad": [
+    "m_longitudinal_visibility_proxy",
+    "m_geometric_exposure_index",
+    "m_topological_composite_index",
+    "m_alignment_diversity",
+    "e_useful_area_ratio"
+  ],
+  "grupos": {
+    "bsp_baseline@50": {
+      "n": 100,
+      "calidad": {
+        "k": 67,
+        "p": 0.67,
+        "ic95": [
+          0.5730534379509052,
+          0.7543687726587197
+        ]
+      },
+      "controlabilidad": {
+        "k": 48,
+        "p": 0.48,
+        "ic95": [
+          0.384645517580519,
+          0.5768342223477603
+        ]
+      },
+      "diversidad_metricas": {
+        "valor": 0.04460399334527158,
+        "ic95": [
+          0.04122672712097241,
+          0.047976813138904166
+        ]
+      },
+      "diversidad_metricas_validos": {
+        "n": 67,
+        "valor": 0.0446237740991779,
+        "ic95": [
+          0.040304784618542276,
+          0.04889465894161047
+        ]
+      },
+      "diversidad_metricas_validos_con_coherencia": {
+        "n": 67,
+        "valor": 0.05959743035511223,
+        "ic95": [
+          0.05429144791656003,
+          0.06464014468480077
+        ],
+        "semilla_componentes": [
+          20261209,
+          0,
+          50
+        ]
+      },
+      "diversidad_metricas_con_coherencia": {
+        "valor": 0.060971897922560345,
+        "ic95": [
+          0.05633521997380247,
+          0.06539857790264723
+        ]
+      },
+      "eficiencia_mediana_ms": {
+        "valor": 86.32604999911564,
+        "ic95": [
+          82.74045000143815,
+          88.90045000043756
+        ]
+      }
+    },
+    "bsp_baseline@80": {
+      "n": 100,
+      "calidad": {
+        "k": 8,
+        "p": 0.08,
+        "ic95": [
+          0.041093461484380624,
+          0.14998107700948735
+        ]
+      },
+      "controlabilidad": {
+        "k": 81,
+        "p": 0.81,
+        "ic95": [
+          0.7222115462093562,
+          0.8748524849023126
+        ]
+      },
+      "diversidad_metricas": {
+        "valor": 0.03691601083382051,
+        "ic95": [
+          0.03433599051358654,
+          0.0393393806341388
+        ]
+      },
+      "diversidad_metricas_validos": {
+        "n": 8,
+        "valor": 0.035210487666109104,
+        "ic95": [
+          0.027389473548662165,
+          0.042889890960265666
+        ]
+      },
+      "diversidad_metricas_validos_con_coherencia": {
+        "n": 8,
+        "valor": 0.047188769470538225,
+        "ic95": [
+          0.03331706292392235,
+          0.06374838270215899
+        ],
+        "semilla_componentes": [
+          20261209,
+          0,
+          80
+        ]
+      },
+      "diversidad_metricas_con_coherencia": {
+        "valor": 0.043559794572953746,
+        "ic95": [
+          0.04014071376565976,
+          0.0469771266496646
+        ]
+      },
+      "eficiencia_mediana_ms": {
+        "valor": 544.2500000008295,
+        "ic95": [
+          507.50555000013264,
+          561.6954374998841
+        ]
+      }
+    },
+    "partition_pack@50": {
+      "n": 100,
+      "calidad": {
+        "k": 100,
+        "p": 1.0,
+        "ic95": [
+          0.9630065017930143,
+          1.0
+        ]
+      },
+      "controlabilidad": {
+        "k": 100,
+        "p": 1.0,
+        "ic95": [
+          0.9630065017930143,
+          1.0
+        ]
+      },
+      "diversidad_metricas": {
+        "valor": 0.04676337224054657,
+        "ic95": [
+          0.043553996393858256,
+          0.050372133430405315
+        ]
+      },
+      "diversidad_metricas_validos": {
+        "n": 100,
+        "valor": 0.04676337224054657,
+        "ic95": [
+          0.04321021231791656,
+          0.05019700239988339
+        ]
+      },
+      "diversidad_metricas_validos_con_coherencia": {
+        "n": 100,
+        "valor": 0.09601248848364478,
+        "ic95": [
+          0.08634066547055137,
+          0.10584435396994202
+        ],
+        "semilla_componentes": [
+          20261209,
+          1,
+          50
+        ]
+      },
+      "diversidad_metricas_con_coherencia": {
+        "valor": 0.09601248848364478,
+        "ic95": [
+          0.08623331554324735,
+          0.10601041916208723
+        ]
+      },
+      "eficiencia_mediana_ms": {
+        "valor": 8.88304999898537,
+        "ic95": [
+          8.418699999310775,
+          9.210399999574292
+        ]
+      }
+    },
+    "partition_pack@80": {
+      "n": 100,
+      "calidad": {
+        "k": 76,
+        "p": 0.76,
+        "ic95": [
+          0.6676766365018553,
+          0.8330867444305122
+        ]
+      },
+      "controlabilidad": {
+        "k": 100,
+        "p": 1.0,
+        "ic95": [
+          0.9630065017930143,
+          1.0
+        ]
+      },
+      "diversidad_metricas": {
+        "valor": 0.03818643557594165,
+        "ic95": [
+          0.035470418160196936,
+          0.0408750851748343
+        ]
+      },
+      "diversidad_metricas_validos": {
+        "n": 76,
+        "valor": 0.037619596142095,
+        "ic95": [
+          0.03492575808266464,
+          0.04027195632206906
+        ]
+      },
+      "diversidad_metricas_validos_con_coherencia": {
+        "n": 76,
+        "valor": 0.08314735525583943,
+        "ic95": [
+          0.07242065735608778,
+          0.09354222082144534
+        ],
+        "semilla_componentes": [
+          20261209,
+          1,
+          80
+        ]
+      },
+      "diversidad_metricas_con_coherencia": {
+        "valor": 0.08453620019621966,
+        "ic95": [
+          0.07585988646875676,
+          0.09287855858729707
+        ]
+      },
+      "eficiencia_mediana_ms": {
+        "valor": 95.84775000075751,
+        "ic95": [
+          92.6311999974132,
+          99.7091500012175
+        ]
+      }
+    },
+    "shape_grammar@50": {
+      "n": 100,
+      "calidad": {
+        "k": 99,
+        "p": 0.99,
+        "ic95": [
+          0.9455138038212946,
+          0.9982325679358593
+        ]
+      },
+      "controlabilidad": {
+        "k": 88,
+        "p": 0.88,
+        "ic95": [
+          0.8018790057328857,
+          0.9300059356298052
+        ]
+      },
+      "diversidad_metricas": {
+        "valor": 0.07482771428558126,
+        "ic95": [
+          0.06805819911266045,
+          0.08207630874087736
+        ]
+      },
+      "diversidad_metricas_validos": {
+        "n": 99,
+        "valor": 0.07506326889248335,
+        "ic95": [
+          0.06802169552780146,
+          0.08193694980169139
+        ]
+      },
+      "diversidad_metricas_validos_con_coherencia": {
+        "n": 99,
+        "valor": 0.06852307602081494,
+        "ic95": [
+          0.06171173061399751,
+          0.07514992297718798
+        ],
+        "semilla_componentes": [
+          20261209,
+          2,
+          50
+        ]
+      },
+      "diversidad_metricas_con_coherencia": {
+        "valor": 0.0683080450679407,
+        "ic95": [
+          0.06182479536366267,
+          0.0747814731922145
+        ]
+      },
+      "eficiencia_mediana_ms": {
+        "valor": 17.329199999949196,
+        "ic95": [
+          16.298299997288268,
+          18.15026500034946
+        ]
+      }
+    },
+    "shape_grammar@80": {
+      "n": 100,
+      "calidad": {
+        "k": 95,
+        "p": 0.95,
+        "ic95": [
+          0.8882495307680808,
+          0.9784563208456319
+        ]
+      },
+      "controlabilidad": {
+        "k": 100,
+        "p": 1.0,
+        "ic95": [
+          0.9630065017930143,
+          1.0
+        ]
+      },
+      "diversidad_metricas": {
+        "valor": 0.05433924094809329,
+        "ic95": [
+          0.04670566152547374,
+          0.06271522369428827
+        ]
+      },
+      "diversidad_metricas_validos": {
+        "n": 95,
+        "valor": 0.05369743117983113,
+        "ic95": [
+          0.04624316255611389,
+          0.06190604171769405
+        ]
+      },
+      "diversidad_metricas_validos_con_coherencia": {
+        "n": 95,
+        "valor": 0.04901882389545794,
+        "ic95": [
+          0.04215244534179413,
+          0.056652451918565654
+        ],
+        "semilla_componentes": [
+          20261209,
+          2,
+          80
+        ]
+      },
+      "diversidad_metricas_con_coherencia": {
+        "valor": 0.04960471337496518,
+        "ic95": [
+          0.04280779289793186,
+          0.056598798639881286
+        ]
+      },
+      "eficiencia_mediana_ms": {
+        "valor": 161.00974999972095,
+        "ic95": [
+          155.35429999727057,
+          165.60985000069195
+        ]
+      }
+    }
+  },
+  "diversidad_geometrica_20m": {
+    "bsp_baseline": {
+      "n": 30,
+      "celda_m": 0.25,
+      "valor": 0.2481346982758621,
+      "ic95": [
+        0.23095269456758175,
+        0.2630504666163839
+      ]
+    },
+    "partition_pack": {
+      "n": 30,
+      "celda_m": 0.25,
+      "valor": 0.21628304597701148,
+      "ic95": [
+        0.1821059773867394,
+        0.2393701586391598
+      ]
+    },
+    "shape_grammar": {
+      "n": 30,
+      "celda_m": 0.25,
+      "valor": 0.1735531609195402,
+      "ic95": [
+        0.15360249361460093,
+        0.19023843629107665
+      ]
+    }
+  }
+}

@@ -1,0 +1,2507 @@
+{
+  "fuente": "sweep_results\\contract_v3\\analysis\\official_analysis_20260812T213200_294807Z\\per_seed_metrics_combined.csv",
+  "factores": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.15,
+    1.2,
+    1.25,
+    1.3,
+    1.35,
+    1.4,
+    1.45,
+    1.5
+  ],
+  "umbrales_base": {
+    "MAX_FUNNEL_EXP": 0.6,
+    "MAX_LOS_RISK": 0.85,
+    "MAX_ROOM_ELONGATION": 0.65,
+    "MAX_CIRCULATION": 0.35,
+    "MIN_SPATIAL_COMPLEXITY": 0.1,
+    "MIN_CORRIDOR_COHERENCE": 0.3,
+    "MIN_CHOKE_RATIO": 0.05,
+    "MAX_CHOKE_RATIO": 0.3
+  },
+  "tamanos": {
+    "50": {
+      "base": {
+        "bsp_baseline": 1.0,
+        "partition_pack": 0.82,
+        "shape_grammar": 0.76
+      },
+      "primero_base": "bsp_baseline",
+      "todos_a_la_vez": [
+        {
+          "factor": 0.5,
+          "bsp_baseline": 0.0,
+          "partition_pack": 0.0,
+          "shape_grammar": 0.0
+        },
+        {
+          "factor": 0.55,
+          "bsp_baseline": 0.0,
+          "partition_pack": 0.0,
+          "shape_grammar": 0.0
+        },
+        {
+          "factor": 0.6,
+          "bsp_baseline": 0.0,
+          "partition_pack": 0.0,
+          "shape_grammar": 0.0
+        },
+        {
+          "factor": 0.65,
+          "bsp_baseline": 0.04,
+          "partition_pack": 0.0,
+          "shape_grammar": 0.0
+        },
+        {
+          "factor": 0.7,
+          "bsp_baseline": 0.4,
+          "partition_pack": 0.04,
+          "shape_grammar": 0.14
+        },
+        {
+          "factor": 0.75,
+          "bsp_baseline": 0.78,
+          "partition_pack": 0.29,
+          "shape_grammar": 0.34
+        },
+        {
+          "factor": 0.8,
+          "bsp_baseline": 0.95,
+          "partition_pack": 0.55,
+          "shape_grammar": 0.48
+        },
+        {
+          "factor": 0.85,
+          "bsp_baseline": 0.98,
+          "partition_pack": 0.75,
+          "shape_grammar": 0.61
+        },
+        {
+          "factor": 0.9,
+          "bsp_baseline": 0.99,
+          "partition_pack": 0.82,
+          "shape_grammar": 0.63
+        },
+        {
+          "factor": 0.95,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.82,
+          "shape_grammar": 0.71
+        },
+        {
+          "factor": 1.0,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.82,
+          "shape_grammar": 0.76
+        },
+        {
+          "factor": 1.05,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.85,
+          "shape_grammar": 0.76
+        },
+        {
+          "factor": 1.1,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.89,
+          "shape_grammar": 0.76
+        },
+        {
+          "factor": 1.15,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.94,
+          "shape_grammar": 0.8
+        },
+        {
+          "factor": 1.2,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.96,
+          "shape_grammar": 0.83
+        },
+        {
+          "factor": 1.25,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.97,
+          "shape_grammar": 0.87
+        },
+        {
+          "factor": 1.3,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.98,
+          "shape_grammar": 0.88
+        },
+        {
+          "factor": 1.35,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.98,
+          "shape_grammar": 0.89
+        },
+        {
+          "factor": 1.4,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.98,
+          "shape_grammar": 0.91
+        },
+        {
+          "factor": 1.45,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.98,
+          "shape_grammar": 0.94
+        },
+        {
+          "factor": 1.5,
+          "bsp_baseline": 1.0,
+          "partition_pack": 0.99,
+          "shape_grammar": 0.96
+        }
+      ],
+      "factores_donde_cambia_el_primero_todos": [],
+      "sg_vs_pp_todos": [
+        "SG<PP",
+        "SG=PP",
+        "SG>PP"
+      ],
+      "uno_a_la_vez": {
+        "MAX_FUNNEL_EXP": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.66,
+              "partition_pack": 0.22,
+              "shape_grammar": 0.32
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.83,
+              "partition_pack": 0.31,
+              "shape_grammar": 0.49
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.92,
+              "partition_pack": 0.42,
+              "shape_grammar": 0.59
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.97,
+              "partition_pack": 0.55,
+              "shape_grammar": 0.68
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.7,
+              "shape_grammar": 0.73
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.73,
+              "shape_grammar": 0.74
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.76,
+              "shape_grammar": 0.75
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.8,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP",
+            "SG>PP"
+          ]
+        },
+        "MAX_LOS_RISK": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.0,
+              "shape_grammar": 0.01
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.03,
+              "partition_pack": 0.0,
+              "shape_grammar": 0.17
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.09,
+              "partition_pack": 0.0,
+              "shape_grammar": 0.36
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.62,
+              "partition_pack": 0.0,
+              "shape_grammar": 0.57
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.98,
+              "partition_pack": 0.1,
+              "shape_grammar": 0.68
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.38,
+              "shape_grammar": 0.75
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.64,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.78,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            }
+          ],
+          "factores_donde_cambia_el_primero": [
+            0.5,
+            0.55,
+            0.6
+          ],
+          "sg_vs_pp": [
+            "SG<PP",
+            "SG>PP"
+          ]
+        },
+        "MAX_ROOM_ELONGATION": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.74
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP"
+          ]
+        },
+        "MAX_CIRCULATION": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.71,
+              "shape_grammar": 0.0
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.77,
+              "shape_grammar": 0.0
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.01,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.0
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.1,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.03
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.56,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.27
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.87,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.49
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.63
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.75
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.75
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            }
+          ],
+          "factores_donde_cambia_el_primero": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7
+          ],
+          "sg_vs_pp": [
+            "SG<PP"
+          ]
+        },
+        "MIN_SPATIAL_COMPLEXITY": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP"
+          ]
+        },
+        "MIN_CORRIDOR_COHERENCE": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.98,
+              "partition_pack": 0.8,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.8,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.8,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.8,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.8,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.8,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.81,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.81,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP"
+          ]
+        },
+        "MIN_CHOKE_RATIO": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.62,
+              "shape_grammar": 0.26
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.67,
+              "shape_grammar": 0.27
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.68,
+              "shape_grammar": 0.36
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.73,
+              "shape_grammar": 0.42
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.75,
+              "shape_grammar": 0.44
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.78,
+              "shape_grammar": 0.52
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.79,
+              "shape_grammar": 0.56
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.81,
+              "shape_grammar": 0.61
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.63
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.71
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.85,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.89,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.94,
+              "shape_grammar": 0.8
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.96,
+              "shape_grammar": 0.83
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.97,
+              "shape_grammar": 0.87
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.88
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.89
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.91
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.94
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.96
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP"
+          ]
+        },
+        "MAX_CHOKE_RATIO": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.42,
+              "partition_pack": 0.74,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.53,
+              "partition_pack": 0.77,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.61,
+              "partition_pack": 0.81,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.77,
+              "partition_pack": 0.81,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.82,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.93,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.97,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 0.98,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 1.0,
+              "partition_pack": 0.82,
+              "shape_grammar": 0.76
+            }
+          ],
+          "factores_donde_cambia_el_primero": [
+            0.5,
+            0.55,
+            0.6,
+            0.65
+          ],
+          "sg_vs_pp": [
+            "SG<PP",
+            "SG>PP"
+          ]
+        }
+      }
+    },
+    "80": {
+      "base": {
+        "bsp_baseline": 0.71,
+        "partition_pack": 0.99,
+        "shape_grammar": 0.92
+      },
+      "primero_base": "partition_pack",
+      "todos_a_la_vez": [
+        {
+          "factor": 0.5,
+          "bsp_baseline": 0.0,
+          "partition_pack": 0.0,
+          "shape_grammar": 0.0
+        },
+        {
+          "factor": 0.55,
+          "bsp_baseline": 0.0,
+          "partition_pack": 0.0,
+          "shape_grammar": 0.0
+        },
+        {
+          "factor": 0.6,
+          "bsp_baseline": 0.0,
+          "partition_pack": 0.0,
+          "shape_grammar": 0.0
+        },
+        {
+          "factor": 0.65,
+          "bsp_baseline": 0.0,
+          "partition_pack": 0.0,
+          "shape_grammar": 0.0
+        },
+        {
+          "factor": 0.7,
+          "bsp_baseline": 0.02,
+          "partition_pack": 0.17,
+          "shape_grammar": 0.01
+        },
+        {
+          "factor": 0.75,
+          "bsp_baseline": 0.04,
+          "partition_pack": 0.51,
+          "shape_grammar": 0.09
+        },
+        {
+          "factor": 0.8,
+          "bsp_baseline": 0.12,
+          "partition_pack": 0.88,
+          "shape_grammar": 0.5
+        },
+        {
+          "factor": 0.85,
+          "bsp_baseline": 0.23,
+          "partition_pack": 0.97,
+          "shape_grammar": 0.77
+        },
+        {
+          "factor": 0.9,
+          "bsp_baseline": 0.38,
+          "partition_pack": 0.98,
+          "shape_grammar": 0.87
+        },
+        {
+          "factor": 0.95,
+          "bsp_baseline": 0.52,
+          "partition_pack": 0.98,
+          "shape_grammar": 0.9
+        },
+        {
+          "factor": 1.0,
+          "bsp_baseline": 0.71,
+          "partition_pack": 0.99,
+          "shape_grammar": 0.92
+        },
+        {
+          "factor": 1.05,
+          "bsp_baseline": 0.91,
+          "partition_pack": 0.99,
+          "shape_grammar": 0.95
+        },
+        {
+          "factor": 1.1,
+          "bsp_baseline": 0.96,
+          "partition_pack": 0.99,
+          "shape_grammar": 0.97
+        },
+        {
+          "factor": 1.15,
+          "bsp_baseline": 0.99,
+          "partition_pack": 0.99,
+          "shape_grammar": 0.97
+        },
+        {
+          "factor": 1.2,
+          "bsp_baseline": 1.0,
+          "partition_pack": 1.0,
+          "shape_grammar": 0.99
+        },
+        {
+          "factor": 1.25,
+          "bsp_baseline": 1.0,
+          "partition_pack": 1.0,
+          "shape_grammar": 0.99
+        },
+        {
+          "factor": 1.3,
+          "bsp_baseline": 1.0,
+          "partition_pack": 1.0,
+          "shape_grammar": 1.0
+        },
+        {
+          "factor": 1.35,
+          "bsp_baseline": 1.0,
+          "partition_pack": 1.0,
+          "shape_grammar": 1.0
+        },
+        {
+          "factor": 1.4,
+          "bsp_baseline": 1.0,
+          "partition_pack": 1.0,
+          "shape_grammar": 1.0
+        },
+        {
+          "factor": 1.45,
+          "bsp_baseline": 1.0,
+          "partition_pack": 1.0,
+          "shape_grammar": 1.0
+        },
+        {
+          "factor": 1.5,
+          "bsp_baseline": 1.0,
+          "partition_pack": 1.0,
+          "shape_grammar": 1.0
+        }
+      ],
+      "factores_donde_cambia_el_primero_todos": [],
+      "sg_vs_pp_todos": [
+        "SG<PP",
+        "SG=PP"
+      ],
+      "uno_a_la_vez": {
+        "MAX_FUNNEL_EXP": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.79,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.91,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.94,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            }
+          ],
+          "factores_donde_cambia_el_primero": [
+            0.5,
+            0.55
+          ],
+          "sg_vs_pp": [
+            "SG<PP",
+            "SG>PP"
+          ]
+        },
+        "MAX_LOS_RISK": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.0,
+              "shape_grammar": 0.16
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.0,
+              "shape_grammar": 0.54
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.17,
+              "partition_pack": 0.0,
+              "shape_grammar": 0.79
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.65,
+              "partition_pack": 0.0,
+              "shape_grammar": 0.89
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.17,
+              "shape_grammar": 0.91
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.51,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.89,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            }
+          ],
+          "factores_donde_cambia_el_primero": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8
+          ],
+          "sg_vs_pp": [
+            "SG<PP",
+            "SG>PP"
+          ]
+        },
+        "MAX_ROOM_ELONGATION": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP"
+          ]
+        },
+        "MAX_CIRCULATION": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.97,
+              "shape_grammar": 0.0
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.0
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.22,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.0
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.56,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.0
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.01
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.1
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.52
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.82
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.9
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP"
+          ]
+        },
+        "MIN_SPATIAL_COMPLEXITY": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.92,
+              "shape_grammar": 0.87
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.93,
+              "shape_grammar": 0.87
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.96,
+              "shape_grammar": 0.9
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.97,
+              "shape_grammar": 0.9
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.9
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.9
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.9
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.91
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP"
+          ]
+        },
+        "MIN_CORRIDOR_COHERENCE": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.27,
+              "partition_pack": 0.92,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.34,
+              "partition_pack": 0.94,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.42,
+              "partition_pack": 0.97,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.56,
+              "partition_pack": 0.97,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.62,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.65,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.66,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 0.67,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 0.68,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 0.7,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP",
+            "SG=PP"
+          ]
+        },
+        "MIN_CHOKE_RATIO": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.97,
+              "shape_grammar": 0.58
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.62
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.67
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.71
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.77
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.83
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.85
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.87
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.89
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.9
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.95
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.97
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.97
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 0.71,
+              "partition_pack": 1.0,
+              "shape_grammar": 0.99
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 0.71,
+              "partition_pack": 1.0,
+              "shape_grammar": 0.99
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 0.71,
+              "partition_pack": 1.0,
+              "shape_grammar": 1.0
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 0.71,
+              "partition_pack": 1.0,
+              "shape_grammar": 1.0
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 0.71,
+              "partition_pack": 1.0,
+              "shape_grammar": 1.0
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 0.71,
+              "partition_pack": 1.0,
+              "shape_grammar": 1.0
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 0.71,
+              "partition_pack": 1.0,
+              "shape_grammar": 1.0
+            }
+          ],
+          "factores_donde_cambia_el_primero": [],
+          "sg_vs_pp": [
+            "SG<PP",
+            "SG=PP"
+          ]
+        },
+        "MAX_CHOKE_RATIO": {
+          "curva": [
+            {
+              "factor": 0.5,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.7,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.55,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.79,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.6,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.9,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.65,
+              "bsp_baseline": 0.0,
+              "partition_pack": 0.98,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.7,
+              "bsp_baseline": 0.02,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.75,
+              "bsp_baseline": 0.04,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.8,
+              "bsp_baseline": 0.13,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.85,
+              "bsp_baseline": 0.24,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.9,
+              "bsp_baseline": 0.38,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 0.95,
+              "bsp_baseline": 0.53,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.0,
+              "bsp_baseline": 0.71,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.05,
+              "bsp_baseline": 0.91,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.1,
+              "bsp_baseline": 0.95,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.15,
+              "bsp_baseline": 0.98,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.2,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.25,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.3,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.35,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.4,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.45,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            },
+            {
+              "factor": 1.5,
+              "bsp_baseline": 0.99,
+              "partition_pack": 0.99,
+              "shape_grammar": 0.92
+            }
+          ],
+          "factores_donde_cambia_el_primero": [
+            0.5,
+            0.55,
+            0.6
+          ],
+          "sg_vs_pp": [
+            "SG<PP",
+            "SG>PP"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,7 +1,8 @@
 """Intervalos al 95 % de diferencias entre grupos del benchmark oficial (análisis posterior).
 
 Uso: python tools/ic_diferencias.py <per_seed_metrics_combined.csv> <salida.json>
-Muestras independientes (las semillas comunes no definen pares). Proporciones:
+Se supone independencia entre grupos. Las semillas comunes por sí solas no
+acreditan independencia ni emparejamiento. Proporciones:
 Newcombe (híbrido de Wilson, método 10). Diferencias de diferencias y medias:
 bootstrap percentil, B=10000, semilla 20261209.
 """

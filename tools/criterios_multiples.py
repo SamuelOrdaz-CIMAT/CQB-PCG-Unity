@@ -1,7 +1,7 @@
 """Comparación con varios criterios de evaluación de generadores (análisis posterior).
 
-Sigue los tres criterios del PCG Benchmark (Khalifa et al., 2025): calidad,
-diversidad y controlabilidad, y añade la eficiencia (tiempo de generación).
+Adapta calidad, diversidad y controlabilidad del PCG Benchmark (Khalifa et al.,
+2025) al estudio de planos. Las medidas concretas y la eficiencia son propias.
 
 - Calidad: proporción de planos técnicamente válidos (``valid_technical``).
 - Controlabilidad: proporción de planos que cumplen el perfil espacial pedido
@@ -10,14 +10,15 @@ diversidad y controlabilidad, y añade la eficiencia (tiempo de generación).
 - Diversidad en métricas: distancia euclídea promedio entre pares de planos del
   mismo grupo, sobre cinco métricas espaciales continuas en [0, 1], dividida
   entre la raíz del número de métricas para quedar en [0, 1]. Se excluye la
-  coherencia de corredores porque Shape Grammar la fija en 1 por construcción;
-  se informa también el resultado con ella como sensibilidad. Se calcula sobre
-  todas las salidas y, como en Khalifa et al., solo sobre las válidas.
+  coherencia de corredores en el análisis principal sobre salidas válidas.
+  Se compara con seis métricas sobre esas mismas salidas y, por separado,
+  con ambos conjuntos de métricas sobre todas las salidas.
 - Diversidad geométrica: en los 90 planos de 20 m con geometría completa,
   fracción de celdas distintas entre pares de planos rasterizados a 0.25 m
   (habitación, corredor u otro), tomando el mínimo sobre las ocho simetrías del
   cuadrado para no contar como distintos planos girados o reflejados
-  (diversidad visual por celdas, como en Beukman et al., 2022).
+  (adaptación propia de una opción de distancia visual descrita por Beukman
+  et al., 2022, al tratar la novedad).
 - Eficiencia: mediana de ``generation_ms``.
 
 Intervalos: Wilson al 95 % para proporciones; bootstrap percentil (B = 2000,
@@ -135,7 +136,7 @@ def main(csv_path: str, entradas: str, salida: str) -> None:
 
     resultado: dict = {
         "fuente": csv_path.replace("\\", "/"),
-        "criterios": "calidad, controlabilidad, diversidad y eficiencia (Khalifa et al., 2025; Beukman et al., 2022)",
+        "criterios": "Adaptación propia de calidad, controlabilidad, diversidad y eficiencia",
         "bootstrap": {"B": B, "semilla": SEMILLA},
         "metricas_diversidad": METRICAS,
         "grupos": {},
@@ -153,6 +154,9 @@ def main(csv_path: str, entradas: str, salida: str) -> None:
             Dc = matriz_euclidea(Xc)
             validos = np.array([es_verdadero(f["valid_technical"]) for f in g])
             Dv = matriz_euclidea(X[validos])
+            # Mantener la misma selección y el orden histórico del remuestreo.
+            Dcv = matriz_euclidea(Xc[validos])
+            rng_cv = np.random.default_rng(np.random.SeedSequence([SEMILLA, ALGORITMOS.index(alg), tam]))
             t = np.array([float(f["generation_ms"]) for f in g])
             med = [float(np.median(t[rng.integers(0, n, n)])) for _ in range(B)]
             resultado["grupos"][f"{alg}@{tam}"] = {
@@ -161,6 +165,11 @@ def main(csv_path: str, entradas: str, salida: str) -> None:
                 "controlabilidad": {"k": kc, "p": kc / n, "ic95": wilson(kc, n)},
                 "diversidad_metricas": {"valor": diversidad_pares(D), "ic95": ic_bootstrap(D, rng)},
                 "diversidad_metricas_validos": {"n": int(validos.sum()), "valor": diversidad_pares(Dv), "ic95": ic_bootstrap(Dv, rng)},
+                "diversidad_metricas_validos_con_coherencia": {
+                    "n": int(validos.sum()), "valor": diversidad_pares(Dcv),
+                    "ic95": ic_bootstrap(Dcv, rng_cv),
+                    "semilla_componentes": [SEMILLA, ALGORITMOS.index(alg), tam],
+                },
                 "diversidad_metricas_con_coherencia": {"valor": diversidad_pares(Dc), "ic95": ic_bootstrap(Dc, rng)},
                 "eficiencia_mediana_ms": {"valor": float(np.median(t)), "ic95": (float(np.percentile(med, 2.5)), float(np.percentile(med, 97.5)))},
             }

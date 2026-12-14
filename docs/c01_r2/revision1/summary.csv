@@ -1,0 +1,4 @@
+algorithm,requests,generated,technical,admitted,prepared,automated_C01_pass,unique_geometries,mean_generation_ms,mean_repair
+bsp_baseline,30,30,30,30,30,30,30,2.0377466532712183,0.0
+partition_pack,30,30,30,30,30,30,30,1.1624399960661929,0.0
+shape_grammar,30,30,30,30,25,25,28,0.9715666528791189,0.0
