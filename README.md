@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="docs/images/portada.png" alt="CQB · PCG · Unity: entornos procedurales para entrenamiento CQB y robots móviles simulados" width="100%">
 </p>
 
@@ -19,7 +19,7 @@
 <p align="center">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="Unity" src="https://img.shields.io/badge/Unity-2022.3.62f3-222222?logo=unity&logoColor=white">
-  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-95%20OK-59A14F">
+  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-99%20OK-59A14F">
   <img alt="Contrato" src="https://img.shields.io/badge/contrato%20de%20evaluaci%C3%B3n-3.0-4C78A8">
   <img alt="Plataforma" src="https://img.shields.io/badge/Windows-portable-E15759?logo=windows&logoColor=white">
 </p>
@@ -126,7 +126,7 @@ Si Windows muestra «Windows protegió su PC», elige *Más información → Eje
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.\.venv\Scripts\python.exe -B -m unittest discover -s tests      # 95 pruebas
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests      # 99 pruebas
 .\.venv\Scripts\python.exe tools/run_api.py                       # http://127.0.0.1:5000
 ```
 
@@ -173,16 +173,16 @@ Comparación oficial: 600 corridas (3 implementaciones × 2 tamaños de mapa × 
   estructura troncal–ramal.
 - A 80 m su carga de reparación es menor que la de Partition-Pack. A 50 m la
   diferencia con Partition-Pack es mínima.
-- Por eso Shape Grammar es la base al aumentar el tamaño del mapa, no la mejor en
-  todo. A 20 m, el tamaño del caso de uso en Unity, conviene Partition-Pack: en la
-  revisión 2 de C01 (100 semillas nuevas por método) las tres superan C01
-  (97 · 99 · 100), pero sólo Partition-Pack cumple el perfil espacial en casi todos
-  los planos (7 · 96 · 13). Gracias al contrato común, cualquiera de las tres puede
-  sustituir a las otras sin cambiar las demás etapas.
-- La ventaja de Shape Grammar a 80 m se mantiene al variar diez parámetros de la
-  configuración a la vez (supera a Partition-Pack en 136 de 200 configuraciones y
-  queda por debajo en 56) y gana en el 60–91 % de las ponderaciones de los criterios;
-  a 20 m, Partition-Pack gana en el 82–91 %. Detalles en
+- La selección de Shape Grammar prioriza conservar la validez al ampliar el mapa.
+  A 80 m produjo más planos válidos que Partition-Pack en 136 de 200 configuraciones,
+  menos en 56 y la misma cantidad en 8.
+- A 20 m las comprobaciones automáticas de C01-R2 se cumplieron en 97, 99 y 100
+  de las 100 solicitudes por método en el orden BSP, Partition-Pack y Shape Grammar.
+  Si se prioriza el perfil espacial, destaca Partition-Pack (96 frente a 7 y 13).
+- La participación en el primer puesto de Shape Grammar en el análisis de 50 y 80 m
+  fue del 90,82 % y el 60,20 % según la normalización. Con los cuatro criterios
+  calculados sobre las mismas 300 entradas de 20 m, la de Partition-Pack fue
+  del 71,79 % y el 85,99 %. Cambian también las muestras y los criterios. Véanse
   [docs/c01_r2](docs/c01_r2/LEEME.md), [docs/robustez_conjunta](docs/robustez_conjunta/LEEME.md)
   y [docs/sensibilidad_seleccion](docs/sensibilidad_seleccion/LEEME.md).
 
@@ -298,10 +298,13 @@ ruta de salida en la variable de entorno `CQB_N01_BUILD`.
 | Pruebas | `python -B -m unittest discover -s tests` |
 | Intervalos de diferencias (Newcombe y *bootstrap*) | `python tools/ic_diferencias.py <per_seed_metrics_combined.csv> <salida.json>` |
 | Figuras en tercias por tamaño de mapa | `python tools/figuras_tercias.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv <carpeta>` |
+| Comprobar las 90 geometrías de referencia sin Unity | `python -X utf8 tools/c01_r2.py --check-only --output control_90` |
+| Comparar 600 corridas con el CSV incluido | `python -X utf8 tools/robustez_benchmark.py reproducir --out control_600 --procesos 4` |
 | Estudio C01 | `python tools/c01_study.py run --output <carpeta> --unity "<ruta>/Unity.exe"` |
 | C01, revisión 2 (búsqueda ampliada; ver [docs/c01_r2](docs/c01_r2/LEEME.md)) | `python -X utf8 tools/c01_r2.py --output <carpeta> --project unity/CQBFlow --unity "<ruta>/Unity.exe"` |
 | Variación conjunta de la configuración (200 × 30 semillas, 50 y 80 m) | `python -X utf8 tools/robustez_conjunta.py --out <carpeta>` |
-| Pesos de los criterios | `python -X utf8 tools/pesos_seleccion.py docs/sensibilidad_seleccion/criterios_final.json docs/c01_r2/summary.json <salida.json>` |
+| Regenerar las 300 geometrías de C01-R2 y recalcular los pesos | `python -X utf8 tools/reproducir_pesos_r2.py --out salida_pesos` |
+| Pesos de los criterios con los datos incluidos | `python -X utf8 tools/pesos_seleccion.py docs/sensibilidad_seleccion/criterios_final.json docs/c01_r2/summary.json <salida.json>` |
 | Umbrales del perfil de calidad (×0.5–1.5) | `python -X utf8 tools/barrido_umbrales.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv <salida.json>` |
 | Estudio N01 | `python tools/n01_study.py --unity "<ruta>/Unity.exe" --output <carpeta>` |
 | Navegabilidad N02-R1 (reproduce `examples/N02/revision_R1/`) | `python -B -m tools.reconcile_n02_revision --original examples/N02/original --n01 examples/N02/contraste_N01/RESULTADOS_N01.json --output <carpeta>` |
@@ -321,7 +324,7 @@ api/            Servicio Flask local (generación, evaluación, planos guardados
 generators/     Binary Space Partitioning, Partition-Pack y Shape Grammar
 utils/          Contrato de evaluación, métricas, validación, reparaciones, exportación
 tools/          Análisis, estudios C01/N01/N02, verificadores y servidor portable
-tests/          95 pruebas de regresión
+tests/          99 pruebas de regresión
 examples/       Planos y entradas fijadas (C01, N01, N02) para repetir los estudios
 unity/CQBFlow/  Proyecto Unity portable (Assets, Packages, ProjectSettings)
 sweep_results/  Métricas por semilla de la comparación oficial

@@ -14,13 +14,11 @@ Cada criterio se normaliza de dos maneras:
 | Contexto | Criterios | Shape Grammar gana | Partition-Pack gana |
 |---|---|---|---|
 | Mapas grandes | Validez a 80 y 50 m, perfil espacial a 80 m, diversidad en métricas a 80 m, tiempo a 80 m | 91 % (mín-máx) · 60 % (razón) | 9 % · 40 % |
-| Mapa de 20 m | Perfil espacial, C01 (revisión 2), diversidad geométrica, tiempo | 14 % · 6 % | 82 % · 91 % |
+| Mapa de 20 m | Perfil espacial, C01, diversidad geométrica y tiempo medio en R2 | 18,5 % · 8,8 % | 71,79 % · 85,99 % |
 
-- **En mapas grandes,** Shape Grammar gana en la mitad o más de las combinaciones en cuanto la validez a 80 m pesa al menos 0.1 (normalización por razón). Con mín-máx gana la mayoría con cualquier peso.
-- **A 20 m,** Partition-Pack gana en todas las combinaciones en cuanto el perfil espacial pesa al menos 0.2 (por razón) o 0.3 (mín-máx).
-- **Lectura:** la elección depende del tamaño del mapa y no de un ajuste fino de los pesos.
+Los primeros puestos empatados se reparten. Las proporciones corresponden a una rejilla de preferencias. El contraste entre contextos cambia las muestras, los criterios y la forma de resumir el tiempo, por lo que no identifica un efecto aislado del tamaño.
 
-Nota sobre las fuentes: la diversidad geométrica a 20 m procede de la revisión 1 (30 planos por método); el perfil, C01 y el tiempo a 20 m, de la revisión 2 (100 por método).
+El recálculo usa las mismas 300 solicitudes (semillas 3000–3099 por método) para los cuatro criterios. Las huellas geométricas se comprueban antes de medir la diversidad. Se conservan las repeticiones. Los resultados de C01 y los tiempos proceden del registro archivado. La diversidad geométrica de las 90 entradas de la revisión 1 se conserva para la comparación separada de la tesis.
 
 ## 2. Umbrales del perfil de calidad (`umbrales.json`, `tools/barrido_umbrales.py`)
 
@@ -33,11 +31,11 @@ Amplía la sensibilidad de ±20 % a un barrido de 0.5 a 1.5 veces cada umbral, p
 
 Por qué no afecta a la selección: el perfil de calidad es exploratorio y no interviene en la validez técnica, en la aceptación ni en la selección. Como en ningún factor favorece a Shape Grammar, la elección no pudo depender de cómo se fijaron esos umbrales.
 
-La validez técnica sólo depende de la tolerancia de contacto entre corredores. Esa tolerancia ya se barrió de 0 a 0.20 m ([`docs/robustez/`](../robustez/LEEME.md)), y las tasas no cambian entre 0.02 y 0.20 m.
+El diagnóstico de conectividad a 0,20 m cambia dos casos respecto a 0,02 m. Véase [robustez](../robustez/LEEME.md).
 
 ## Reproducir
 
-`criterios_final.json` es la salida de `tools/criterios_multiples.py` con los registros oficiales (Sección 4.7 de la tesis).
+Para regenerar las geometrías y los criterios ejecuta `python -X utf8 tools/reproducir_pesos_r2.py --out salida_pesos`. Para repetir solo los cálculos con los archivos incluidos usa los comandos siguientes.
 
 ```
 python -X utf8 tools/pesos_seleccion.py docs/sensibilidad_seleccion/criterios_final.json docs/c01_r2/summary.json <salida>/pesos.json

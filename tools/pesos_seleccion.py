@@ -7,7 +7,7 @@ método obtiene la mayor puntuación ponderada, para dos contextos:
 - ``mapas_grandes``: criterios a 80 m del benchmark oficial (calidad = validez
   técnica, controlabilidad = perfil espacial, diversidad en métricas de salidas
   válidas, eficiencia = mediana de ms) más la validez a 50 m.
-- ``mapa_20m``: perfil espacial, preparación C01, diversidad geométrica y
+- ``mapa_20m``: perfil espacial, cumplimiento automático de C01, diversidad geométrica y
   eficiencia a 20 m (la validez técnica es 100 % en los tres métodos y no
   discrimina).
 
@@ -81,6 +81,10 @@ def barrer(criterios: dict, modo: str, foco: str | None = None):
     return res
 
 
+def huellas(casos):
+    return {c["caseId"]: c["geometry_sha256"] for c in casos}
+
+
 def main():
     crit, c01, salida = (Path(x) for x in sys.argv[1:4])
     d = json.load(open(crit, encoding="utf-8"))
@@ -95,6 +99,10 @@ def main():
     s = json.load(open(c01, encoding="utf-8-sig"))
     casos = s["cases"]
     n = {m: sum(c["algorithm"] == m for c in casos) for m in METODOS}
+    if any(n[m] != 100 or d['diversidad_geometrica_20m'][m]['n'] != n[m] for m in METODOS):
+        raise ValueError('Se requieren las mismas 100 entradas por método en C01-R2 y diversidad.')
+    if d.get('c01_r2_huellas') != huellas(casos):
+        raise ValueError('No coinciden las geometrías de C01-R2 y de diversidad. Usa reproducir_pesos_r2.py.')
     perfil = {m: sum(bool(c.get("spatial_profile")) for c in casos if c["algorithm"] == m) / n[m] for m in METODOS}
     prep = {m: sum(bool(c.get("automatic_pass")) for c in casos if c["algorithm"] == m) / n[m] for m in METODOS}
     tiempo = {r["algorithm"]: r["mean_generation_ms"] for r in s["summary"]}

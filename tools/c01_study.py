@@ -35,7 +35,7 @@ def freeze(args):
     frozen=dict(date=utc(),revision='C01_comparison_20m_r1',status='frozen_before_generation',algorithms=ALGORITHMS,
         seeds=list(range(args.seed_start,args.seed_start+args.seeds)),map_size_m=20,attempts_per_request=1,
         sample_rationale='Thirty seeds per method by default: a bounded exploratory engineering comparison, not a powered inferential study or population estimate.',
-        transport='Direct benchmark generator dispatch, shared postprocess/export/evaluator; not the Shape-Grammar-only runtime API.',
+        transport='Direct benchmark dispatch for all three generators with shared postprocessing, export and evaluation.',
         spec=spec.to_dict(),files=[dict(path=p.relative_to(ROOT).as_posix(),sha256=sha(p)) for p in files],
         python=sys.version,platform=platform.platform(),packages={n:importlib.metadata.version(n) for n in ['numpy','pandas','matplotlib','networkx','shapely','flask','scipy']},
         primary='All automated mandatory C01 checks passed / all planned requests. Visual review is reported separately; no tactical efficacy claim.',

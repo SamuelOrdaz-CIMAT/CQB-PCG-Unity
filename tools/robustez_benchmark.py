@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-import glob
+import hashlib
 import json
 import math
 import os
@@ -179,11 +179,33 @@ def _tasas(filas, claves):
     return salida
 
 
-def cmd_reproducir(out: Path, procesos: int):
+OFICIAL = ROOT / "sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv"
+SHA_OFICIAL = "9305242105199ccc4c1d8f32dd60dff8b1a7b5f5eef49b94ba3cd4bc33a65103"
+
+
+def cargar_oficial(path=OFICIAL):
+    """Rechaza bases incompletas, duplicadas o distintas antes de generar."""
+    esperadas = {(m, s, t) for m in METODOS for s in range(100) for t in (50., 80.)}
     oficial = {}
-    for f in glob.glob(str(ROOT / "sweep_results/contract_v3/scale_*/run_*/per_seed_metrics.csv")):
-        for r in csv.DictReader(open(f, encoding="utf-8")):
-            oficial[(r["algorithm"], int(r["seed"]), float(r["map_size"]))] = r
+    with path.open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            k = (r["algorithm"], int(r["seed"]), float(r["map_size"]))
+            if k in oficial or k not in esperadas:
+                raise ValueError(f"Clave duplicada o fuera del experimento: {k}")
+            if r["valid_technical"] not in ("0", "1") or any(
+                int(r[field]) < 0 for field in ("graph_components", "rooms", "doors")
+            ):
+                raise ValueError(f"Campos inválidos: {k}")
+            oficial[k] = r
+    if oficial.keys() != esperadas:
+        raise ValueError(f"Se requieren seis grupos de 100 claves. Hay {len(oficial)}.")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != SHA_OFICIAL:
+        raise ValueError(f"La huella no corresponde al conjunto oficial: {path}")
+    return oficial
+
+
+def cmd_reproducir(out: Path, procesos: int):
+    oficial = cargar_oficial()
     tareas = [(m, s, t, {}, True) for t in (50.0, 80.0) for m in METODOS for s in range(100)]
     filas = _ejecutar(tareas, procesos)
     discrepancias = []

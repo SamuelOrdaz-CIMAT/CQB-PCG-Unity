@@ -15,13 +15,16 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools'))
 import c01_study as base  # noqa: E402
 
-ORIGINAL = ROOT / 'output/navegacion_N01_20261209/FUENTES_PRISM/evidencia_comparacion_C01_20261208/summary.json'
+ORIGINAL = ROOT / 'docs/c01_r2/revision1/summary.json'
+ORIGINAL_SHA = 'adead3a80a2ecddba1fd8cee30ddd40989dbcb459811456bc8e80ac7bc289b6f'
 
 
 def environment_check(out: Path):
     """Regenerate the original 90 C01 inputs and compare their geometry fingerprints."""
     import numpy as np
     from tools.benchmark_algorithms import _run_generation
+    if base.sha(ORIGINAL) != ORIGINAL_SHA:
+        raise ValueError('El resumen de C01-R1 no coincide con el original.')
     original = base.load(ORIGINAL)['cases']
     rows = []
     for case in original:
@@ -50,7 +53,7 @@ def freeze_r2(args):
                 'A-door line, four 1.6 m control offsets for B), then a fixed grid of 0.60-3.00 m in 0.15 m steps at '
                 '0, +-10, +-20, +-30 and +-40 degrees, and B control offsets of 1.0-3.0 m in eight directions. '
                 'Same grid for all methods; no method-specific retries.'),
-        reason=('The r1 diagnosis (output/diagnostico_C01_20261212) found that the five Shape Grammar failures stopped '
+        reason=('The r1 diagnosis (docs/diagnostico_C01) found that the five Shape Grammar failures stopped '
                 'because the fixed distances left no valid free position behind doors into 1.2 m branch corridors or '
                 'past the open door leaf. R2 tests the corrected search prospectively on seeds never used before.'),
         sample_rationale=('One hundred new seeds per method (3000-3099), never used in earlier runs; a bounded '
@@ -67,22 +70,27 @@ def freeze_r2(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--unity', type=Path, required=True)
+    p.add_argument('--unity', type=Path)
+    p.add_argument('--check-only', action='store_true', help='Verificar las 90 geometrías de R1 sin usar Unity.')
     p.add_argument('--seeds', type=int, default=100)
     p.add_argument('--seed-start', type=int, default=3000)
-    p.add_argument('--project', type=Path, default=ROOT / 'Unity/CQBFlow')
+    p.add_argument('--project', type=Path, default=next((d for d in (ROOT/'unity/CQBFlow', ROOT/'Unity/CQBFlow') if d.is_dir()), ROOT/'unity/CQBFlow'))
     p.add_argument('--scene', default='Assets/Scenes/CQBFlow.unity')
     p.add_argument('--timeout', type=int, default=3600)
     args = p.parse_args()
     out = args.output.resolve()
     if out.exists():
         raise SystemExit('Use a new output directory; previous attempts are immutable.')
-    check = Path(str(out) + '_entorno')
-    check.mkdir(parents=True)
-    environment_check(check)
-    freeze_r2(args)
-    (out / 'environment_check.json').write_bytes((check / 'environment_check.json').read_bytes())
-    check.joinpath('environment_check.json').unlink(); check.rmdir()
+    if args.check_only:
+        environment_check(out)
+        return
+    if not args.unity or not args.unity.is_file():
+        p.error("Indica --unity o usa --check-only.")
+    import tempfile
+    with tempfile.TemporaryDirectory() as check:
+        environment_check(Path(check))
+        freeze_r2(args)
+        (out / 'environment_check.json').write_bytes((Path(check) / 'environment_check.json').read_bytes())
     args.mode = 'calibrate'; base.unity(args)
     base.generate(args)
     args.mode = 'evaluate'; base.unity(args)

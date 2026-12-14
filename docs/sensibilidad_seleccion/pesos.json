@@ -1,7 +1,7 @@
 {
   "fuentes": {
-    "criterios": "output\\entrega_cotejada_20261212\\verificacion\\criterios_final.json",
-    "c01": "output\\c01_r2_20261212\\summary.json"
+    "criterios": "criterios_final.json",
+    "c01": "docs\\c01_r2\\summary.json"
   },
   "paso_rejilla": 0.025,
   "mapas_grandes": {
@@ -636,9 +636,9 @@
       },
       "diversidad_geometrica_20m": {
         "valores": {
-          "bsp_baseline": 0.2481346982758621,
-          "partition_pack": 0.21628304597701148,
-          "shape_grammar": 0.1735531609195402
+          "bsp_baseline": 0.253173547979798,
+          "partition_pack": 0.20486272095959596,
+          "shape_grammar": 0.1829966224747475
         },
         "mayor_mejor": true
       },
@@ -654,9 +654,9 @@
     "minmax": {
       "combinaciones": 12341,
       "fraccion_gana": {
-        "bsp_baseline": 0.04391864516651811,
-        "partition_pack": 0.820516975933879,
-        "shape_grammar": 0.13556437889960296
+        "bsp_baseline": 0.09699376063528077,
+        "partition_pack": 0.7179320962644843,
+        "shape_grammar": 0.18507414310023498
       },
       "normalizados": {
         "perfil_20m": {
@@ -671,7 +671,7 @@
         },
         "diversidad_geometrica_20m": {
           "bsp_baseline": 1.0,
-          "partition_pack": 0.5729284561851323,
+          "partition_pack": 0.31158530140045526,
           "shape_grammar": 0.0
         },
         "tiempo_20m": {
@@ -683,104 +683,104 @@
       "por_peso_de_perfil_20m": [
         {
           "peso": 0.0,
-          "bsp_baseline": 0.13124274099883856,
-          "partition_pack": 0.4274099883855981,
-          "shape_grammar": 0.4413472706155633
+          "bsp_baseline": 0.2229965156794425,
+          "partition_pack": 0.16957026713124274,
+          "shape_grammar": 0.6074332171893148
         },
         {
           "peso": 0.025,
-          "bsp_baseline": 0.11707317073170732,
-          "partition_pack": 0.4817073170731707,
-          "shape_grammar": 0.401219512195122
+          "bsp_baseline": 0.20853658536585365,
+          "partition_pack": 0.24390243902439024,
+          "shape_grammar": 0.5475609756097561
         },
         {
           "peso": 0.05,
-          "bsp_baseline": 0.10384615384615385,
-          "partition_pack": 0.5474358974358975,
-          "shape_grammar": 0.3487179487179487
+          "bsp_baseline": 0.19230769230769232,
+          "partition_pack": 0.3294871794871795,
+          "shape_grammar": 0.4782051282051282
         },
         {
           "peso": 0.075,
-          "bsp_baseline": 0.08906882591093117,
-          "partition_pack": 0.6180836707152496,
-          "shape_grammar": 0.29284750337381915
+          "bsp_baseline": 0.17813765182186234,
+          "partition_pack": 0.4224021592442645,
+          "shape_grammar": 0.39946018893387314
         },
         {
           "peso": 0.1,
-          "bsp_baseline": 0.07539118065433854,
-          "partition_pack": 0.689900426742532,
-          "shape_grammar": 0.23470839260312945
+          "bsp_baseline": 0.16073968705547653,
+          "partition_pack": 0.5163584637268848,
+          "shape_grammar": 0.3229018492176387
         },
         {
           "peso": 0.125,
-          "bsp_baseline": 0.06306306306306306,
-          "partition_pack": 0.7507507507507507,
-          "shape_grammar": 0.18618618618618618
+          "bsp_baseline": 0.14414414414414414,
+          "partition_pack": 0.6036036036036037,
+          "shape_grammar": 0.25225225225225223
         },
         {
           "peso": 0.15,
-          "bsp_baseline": 0.050793650793650794,
-          "partition_pack": 0.8126984126984127,
-          "shape_grammar": 0.1365079365079365
+          "bsp_baseline": 0.12857142857142856,
+          "partition_pack": 0.6888888888888889,
+          "shape_grammar": 0.18253968253968253
         },
         {
           "peso": 0.175,
-          "bsp_baseline": 0.040336134453781515,
-          "partition_pack": 0.8689075630252101,
-          "shape_grammar": 0.0907563025210084
+          "bsp_baseline": 0.11428571428571428,
+          "partition_pack": 0.7647058823529411,
+          "shape_grammar": 0.12100840336134454
         },
         {
           "peso": 0.2,
-          "bsp_baseline": 0.0285204991087344,
-          "partition_pack": 0.9180035650623886,
-          "shape_grammar": 0.053475935828877004
+          "bsp_baseline": 0.09803921568627451,
+          "partition_pack": 0.8324420677361853,
+          "shape_grammar": 0.06951871657754011
         },
         {
           "peso": 0.225,
-          "bsp_baseline": 0.01893939393939394,
-          "partition_pack": 0.9564393939393939,
-          "shape_grammar": 0.02462121212121212
+          "bsp_baseline": 0.08143939393939394,
+          "partition_pack": 0.884469696969697,
+          "shape_grammar": 0.03409090909090909
         },
         {
           "peso": 0.25,
-          "bsp_baseline": 0.012096774193548387,
-          "partition_pack": 0.9818548387096774,
-          "shape_grammar": 0.006048387096774193
+          "bsp_baseline": 0.06653225806451613,
+          "partition_pack": 0.9254032258064516,
+          "shape_grammar": 0.008064516129032258
         },
         {
           "peso": 0.275,
-          "bsp_baseline": 0.0064516129032258064,
-          "partition_pack": 0.9935483870967742,
+          "bsp_baseline": 0.053763440860215055,
+          "partition_pack": 0.946236559139785,
           "shape_grammar": 0.0
         },
         {
           "peso": 0.3,
-          "bsp_baseline": 0.0,
-          "partition_pack": 1.0,
+          "bsp_baseline": 0.03908045977011494,
+          "partition_pack": 0.960919540229885,
           "shape_grammar": 0.0
         },
         {
           "peso": 0.325,
-          "bsp_baseline": 0.0,
-          "partition_pack": 1.0,
+          "bsp_baseline": 0.027093596059113302,
+          "partition_pack": 0.9729064039408867,
           "shape_grammar": 0.0
         },
         {
           "peso": 0.35,
-          "bsp_baseline": 0.0,
-          "partition_pack": 1.0,
+          "bsp_baseline": 0.015873015873015872,
+          "partition_pack": 0.9841269841269841,
           "shape_grammar": 0.0
         },
         {
           "peso": 0.375,
-          "bsp_baseline": 0.0,
-          "partition_pack": 1.0,
+          "bsp_baseline": 0.008547008547008548,
+          "partition_pack": 0.9914529914529915,
           "shape_grammar": 0.0
         },
         {
           "peso": 0.4,
-          "bsp_baseline": 0.0,
-          "partition_pack": 1.0,
+          "bsp_baseline": 0.003076923076923077,
+          "partition_pack": 0.9969230769230769,
           "shape_grammar": 0.0
         },
         {
@@ -928,14 +928,14 @@
           "shape_grammar": 0.0
         }
       ],
-      "peso_minimo_para_que_sg_gane_en_la_mayoria": null
+      "peso_minimo_para_que_sg_gane_en_la_mayoria": 0.0
     },
     "razon": {
       "combinaciones": 12341,
       "fraccion_gana": {
-        "bsp_baseline": 0.029657240093995625,
-        "partition_pack": 0.9082732355562758,
-        "shape_grammar": 0.062069524349728546
+        "bsp_baseline": 0.05226480836236934,
+        "partition_pack": 0.8598979013045944,
+        "shape_grammar": 0.08783729033303622
       },
       "normalizados": {
         "perfil_20m": {
@@ -950,8 +950,8 @@
         },
         "diversidad_geometrica_20m": {
           "bsp_baseline": 1.0,
-          "partition_pack": 0.871635637739629,
-          "shape_grammar": 0.6994312449063196
+          "partition_pack": 0.8091790101860996,
+          "shape_grammar": 0.7228109884897995
         },
         "tiempo_20m": {
           "bsp_baseline": 0.3806145654316305,
@@ -962,44 +962,44 @@
       "por_peso_de_perfil_20m": [
         {
           "peso": 0.0,
-          "bsp_baseline": 0.18699186991869918,
-          "partition_pack": 0.389082462253194,
-          "shape_grammar": 0.42392566782810687
+          "bsp_baseline": 0.25551684088269455,
+          "partition_pack": 0.14285714285714285,
+          "shape_grammar": 0.6016260162601627
         },
         {
           "peso": 0.025,
-          "bsp_baseline": 0.12804878048780488,
-          "partition_pack": 0.5939024390243902,
-          "shape_grammar": 0.2780487804878049
+          "bsp_baseline": 0.19878048780487806,
+          "partition_pack": 0.4060975609756098,
+          "shape_grammar": 0.3951219512195122
         },
         {
           "peso": 0.05,
-          "bsp_baseline": 0.07948717948717948,
-          "partition_pack": 0.7666666666666667,
-          "shape_grammar": 0.15384615384615385
+          "bsp_baseline": 0.14743589743589744,
+          "partition_pack": 0.6358974358974359,
+          "shape_grammar": 0.21666666666666667
         },
         {
           "peso": 0.075,
-          "bsp_baseline": 0.03913630229419703,
-          "partition_pack": 0.8987854251012146,
-          "shape_grammar": 0.0620782726045884
+          "bsp_baseline": 0.10121457489878542,
+          "partition_pack": 0.8124156545209177,
+          "shape_grammar": 0.08636977058029689
         },
         {
           "peso": 0.1,
-          "bsp_baseline": 0.012802275960170697,
-          "partition_pack": 0.9772403982930299,
-          "shape_grammar": 0.00995732574679943
+          "bsp_baseline": 0.06258890469416785,
+          "partition_pack": 0.9246088193456614,
+          "shape_grammar": 0.012802275960170697
         },
         {
           "peso": 0.125,
-          "bsp_baseline": 0.0,
-          "partition_pack": 1.0,
+          "bsp_baseline": 0.03153153153153153,
+          "partition_pack": 0.9684684684684685,
           "shape_grammar": 0.0
         },
         {
           "peso": 0.15,
-          "bsp_baseline": 0.0,
-          "partition_pack": 1.0,
+          "bsp_baseline": 0.011111111111111112,
+          "partition_pack": 0.9888888888888889,
           "shape_grammar": 0.0
         },
         {
@@ -1207,7 +1207,7 @@
           "shape_grammar": 0.0
         }
       ],
-      "peso_minimo_para_que_sg_gane_en_la_mayoria": null
+      "peso_minimo_para_que_sg_gane_en_la_mayoria": 0.0
     }
   }
 }

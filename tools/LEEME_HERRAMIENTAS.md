@@ -19,7 +19,7 @@ Todas se ejecutan desde la raíz del repositorio. Las entradas y resultados de N
 | `c01_study.py`, `verify_c01_release.py` | Caso de uso C01 y comparación a 20 m | 5.4–5.5 |
 | `c01_r2.py` | Revisión 2 de la comparación C01 (búsqueda de colocación ampliada, semillas 3000–3099); reutiliza `c01_study.py` sin modificarlo; ver `docs/c01_r2/` | Tabla 5.4 |
 | `robustez_conjunta.py` | Variación conjunta de diez parámetros de configuración (hipercubo latino; análisis posterior); ver `docs/robustez_conjunta/` | 4.6, párrafo de robustez |
-| `pesos_seleccion.py`, `barrido_umbrales.py` | Sensibilidad de la selección a los pesos de los criterios y a los umbrales del perfil de calidad (análisis posteriores); ver `docs/sensibilidad_seleccion/` | 4.6–4.7 |
+| `reproducir_pesos_r2.py`, `pesos_seleccion.py`, `barrido_umbrales.py` | Sensibilidad de la selección a los pesos de los criterios y a los umbrales del perfil de calidad (análisis posteriores); ver `docs/sensibilidad_seleccion/` | 4.6–4.7 |
 | `n01_study.py` | Repetición de N01 en un proyecto Unity aislado | 5.6 |
 | `n02_navegabilidad.py`, `n02_figuras.py` | Navegabilidad N02 y sus figuras | 5.7 |
 | `n02_puertas.py` | Cierre de una puerta a la vez (análisis posterior); resultados en `examples/N02/original/puertas_cerradas/` y `examples/N02/revision_R1/puertas_cerradas/` | 5.7.4, Tabla 5.7 |

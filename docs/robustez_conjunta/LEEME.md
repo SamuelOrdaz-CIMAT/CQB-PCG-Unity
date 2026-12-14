@@ -41,7 +41,7 @@ Este análisis posterior complementa la variación de un parámetro a la vez ([`
 ### Cómo leerlo
 
 - **A 80 m,** la ventaja de Shape Grammar en validez se mantiene con la configuración variada en conjunto, aunque no en todas las combinaciones. Gana en el 71 % de las configuraciones sin empate (IC 95 %: 64–77 %).
-- **A 50 m** no hay diferencia entre los dos.
+- **A 50 m** Shape Grammar obtuvo más planos válidos en 79 configuraciones, menos en 80 y tantos como Partition-Pack en 41. Las victorias se repartieron casi por igual. La prueba de signos y la de Wilcoxon evalúan aspectos distintos. Estos resultados describen las configuraciones y semillas del estudio.
 - **Qué parámetros pesan,** según la correlación de rangos con la diferencia a 80 m:
   - la ventaja se reduce con lados máximos de habitación mayores (ρ = −0.37);
   - crece con lados mínimos mayores (ρ = 0.24) y con razones de aspecto más altas (ρ = 0.26);
