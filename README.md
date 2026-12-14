@@ -19,7 +19,7 @@
 <p align="center">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="Unity" src="https://img.shields.io/badge/Unity-2022.3.62f3-222222?logo=unity&logoColor=white">
-  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-87%20OK-59A14F">
+  <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-95%20OK-59A14F">
   <img alt="Contrato" src="https://img.shields.io/badge/contrato%20de%20evaluaci%C3%B3n-3.0-4C78A8">
   <img alt="Plataforma" src="https://img.shields.io/badge/Windows-portable-E15759?logo=windows&logoColor=white">
 </p>
@@ -126,7 +126,7 @@ Si Windows muestra «Windows protegió su PC», elige *Más información → Eje
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.\.venv\Scripts\python.exe -B -m unittest discover -s tests      # 87 pruebas
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests      # 95 pruebas
 .\.venv\Scripts\python.exe tools/run_api.py                       # http://127.0.0.1:5000
 ```
 
@@ -321,7 +321,7 @@ api/            Servicio Flask local (generación, evaluación, planos guardados
 generators/     Binary Space Partitioning, Partition-Pack y Shape Grammar
 utils/          Contrato de evaluación, métricas, validación, reparaciones, exportación
 tools/          Análisis, estudios C01/N01/N02, verificadores y servidor portable
-tests/          87 pruebas de regresión
+tests/          95 pruebas de regresión
 examples/       Planos y entradas fijadas (C01, N01, N02) para repetir los estudios
 unity/CQBFlow/  Proyecto Unity portable (Assets, Packages, ProjectSettings)
 sweep_results/  Métricas por semilla de la comparación oficial
