@@ -415,3 +415,5 @@ para consulta, pero esto no concede una licencia de software libre. Detalles en
   [docs/DEPENDENCIAS_LICENCIAS.json](docs/DEPENDENCIAS_LICENCIAS.json).
 
 **Autor:** Samuel Ordaz Sánchez · CIMAT
+
+**Dirección de tesis:** Dr. Hector Cardona Reyes · **Codirección:** Dr. Carlos Alberto Lara Álvarez
