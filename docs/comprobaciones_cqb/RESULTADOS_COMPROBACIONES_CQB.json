@@ -1,0 +1,206 @@
+{
+ "descripcion": "Comprobaciones documentales CQB sobre planos de 20 m (N02 y C01-R2)",
+ "fuentes": {
+  "DSA 03.OME Pt 3 Vol 2 v2.2 (sep. 2026)": "cap. 5, 5-01, 5-10, 5-17, 5-32, 5-35 (pp. 5-1 a 5-10)",
+  "UFC 4-179-02 (2020, cambio 1 de 13 mar. 2025)": "cap. 5, 5-2.1 (pp. 60-61), 5-10.1 (p. 63)",
+  "ATP 3-21.8 (11 ene. 2024)": "D-26 (p. D-13), nota de D-14 y tabla D-3, 3-48 (p. 3-13)"
+ },
+ "umbrales": {
+  "habitacion_ATP_m": [
+   3.658,
+   4.572,
+   2.134
+  ],
+  "enfrentamiento_habitual_m": 35.0,
+  "enfrentamiento_90pct_m": 50.0,
+  "altura_muro_DSA_UFC_m": 2.4
+ },
+ "unity": {
+  "altura_muro_m": 3.0,
+  "altura_puerta_m": 2.1,
+  "muro_cumple_2_4m": true,
+  "altura_cumple_ATP_2_13m": true
+ },
+ "parametros": {
+  "rayos_puntos": 400,
+  "rayos_direcciones": 72,
+  "paso_m": 0.05,
+  "semilla": 20261214,
+  "rejilla_m": 0.05,
+  "rejilla_jaccard_m": 0.25,
+  "diagonal_mapa_m": 28.284
+ },
+ "planos": 390,
+ "por_generador": {
+  "bsp_baseline": {
+   "etiqueta": "Binary Space Partitioning",
+   "planos": 130,
+   "habitaciones": 1595,
+   "accesos_exteriores": {
+    "mediana": 8.0,
+    "min": 4.0,
+    "max": 9.0,
+    "p05": 6.0,
+    "p95": 8.0
+   },
+   "planos_con_un_acceso": 0,
+   "planos_sin_acceso": 0,
+   "habitaciones_con_puerta_a_pasillo": 0.967398119122257,
+   "habitaciones_con_varias_puertas": 0.9536050156739811,
+   "extremos_de_pasillo_sin_salida": {
+    "mediana": 0.0,
+    "min": 0.0,
+    "max": 2.0,
+    "p05": 0.0,
+    "p95": 1.0
+   },
+   "planos_con_pasillo_sin_salida": 14,
+   "visual_mas_larga_m": {
+    "mediana": 19.95,
+    "min": 19.95,
+    "max": 20.45,
+    "p05": 19.95,
+    "p95": 20.05
+   },
+   "planos_visual_mayor_35m": 0,
+   "habitaciones_ATP_nominal": 0.7391849529780564,
+   "habitaciones_ATP_neta": 0.6087774294670847,
+   "lado_minimo_habitacion_m": {
+    "mediana": 3.9,
+    "min": 1.7,
+    "max": 4.5,
+    "p05": 2.49,
+    "p95": 4.4
+   },
+   "topologias_distintas": 130,
+   "topologia_mas_repetida": 1,
+   "distancia_jaccard_espacio_libre": {
+    "mediana": 0.12257053291536046,
+    "p05": 0.10059676796250412,
+    "min": 0.064510990761389
+   },
+   "fraccion_sin_piso": {
+    "mediana": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p05": 0.0,
+    "p95": 0.0
+   }
+  },
+  "partition_pack": {
+   "etiqueta": "Partition Packing",
+   "planos": 130,
+   "habitaciones": 1050,
+   "accesos_exteriores": {
+    "mediana": 4.0,
+    "min": 2.0,
+    "max": 8.0,
+    "p05": 2.0,
+    "p95": 8.0
+   },
+   "planos_con_un_acceso": 0,
+   "planos_sin_acceso": 0,
+   "habitaciones_con_puerta_a_pasillo": 0.878095238095238,
+   "habitaciones_con_varias_puertas": 0.8485714285714285,
+   "extremos_de_pasillo_sin_salida": {
+    "mediana": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p05": 0.0,
+    "p95": 0.0
+   },
+   "planos_con_pasillo_sin_salida": 0,
+   "visual_mas_larga_m": {
+    "mediana": 20.25,
+    "min": 19.95,
+    "max": 21.8,
+    "p05": 19.95,
+    "p95": 21.4
+   },
+   "planos_visual_mayor_35m": 0,
+   "habitaciones_ATP_nominal": 0.8257142857142857,
+   "habitaciones_ATP_neta": 0.7828571428571428,
+   "lado_minimo_habitacion_m": {
+    "mediana": 2.9,
+    "min": 1.7,
+    "max": 4.1,
+    "p05": 1.845,
+    "p95": 3.8549999999999995
+   },
+   "topologias_distintas": 84,
+   "topologia_mas_repetida": 16,
+   "distancia_jaccard_espacio_libre": {
+    "mediana": 0.08715381004537626,
+    "p05": 0.04440344384424386,
+    "min": 0.001280819724623794
+   },
+   "fraccion_sin_piso": {
+    "mediana": 0.0,
+    "min": 0.0,
+    "max": 0.0025,
+    "p05": 0.0,
+    "p95": 0.001374999999999993
+   }
+  },
+  "shape_grammar": {
+   "etiqueta": "Shape Grammar",
+   "planos": 130,
+   "habitaciones": 870,
+   "accesos_exteriores": {
+    "mediana": 4.0,
+    "min": 0.0,
+    "max": 7.0,
+    "p05": 0.0,
+    "p95": 7.0
+   },
+   "planos_con_un_acceso": 0,
+   "planos_sin_acceso": 23,
+   "habitaciones_con_puerta_a_pasillo": 0.8195402298850575,
+   "habitaciones_con_varias_puertas": 0.9425287356321839,
+   "extremos_de_pasillo_sin_salida": {
+    "mediana": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p05": 0.0,
+    "p95": 0.0
+   },
+   "planos_con_pasillo_sin_salida": 0,
+   "visual_mas_larga_m": {
+    "mediana": 20.25,
+    "min": 19.95,
+    "max": 21.8,
+    "p05": 19.95,
+    "p95": 21.8
+   },
+   "planos_visual_mayor_35m": 0,
+   "habitaciones_ATP_nominal": 0.9425287356321839,
+   "habitaciones_ATP_neta": 0.9195402298850575,
+   "lado_minimo_habitacion_m": {
+    "mediana": 4.1,
+    "min": 1.9,
+    "max": 10.0,
+    "p05": 2.3,
+    "p95": 10.0
+   },
+   "topologias_distintas": 92,
+   "topologia_mas_repetida": 12,
+   "distancia_jaccard_espacio_libre": {
+    "mediana": 0.07672916338427604,
+    "p05": 0.029687499999999978,
+    "min": 0.0
+   },
+   "fraccion_sin_piso": {
+    "mediana": 0.0,
+    "min": 0.0,
+    "max": 0.0025,
+    "p05": 0.0,
+    "p95": 0.0
+   }
+  }
+ },
+ "entorno": {
+  "python": "3.10.9",
+  "numpy": "2.2.6",
+  "networkx": "3.4.2"
+ }
+}

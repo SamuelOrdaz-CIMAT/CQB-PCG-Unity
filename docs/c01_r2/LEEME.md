@@ -56,6 +56,7 @@ Son comprobaciones automáticas de visibilidad en una escena acotada. No incluye
 | `protocol.json` | Protocolo congelado, con las huellas de los archivos usados |
 | `environment_check.json` | Comprobación del entorno (90 de 90) |
 | `inputs.json` | Entradas generadas, con su huella |
+| `inputs/` | Las 300 entradas (`request.json` y `response.json` por caso) |
 | `summary.json` y `summary.csv` | Resumen del instrumento por caso |
 | `analisis_R2.json` | Etapa de búsqueda por caso, duplicados y pruebas de Fisher |
 | `revision1/` | Resumen, protocolo y calibración de la revisión 1 (semillas 2000–2029) |

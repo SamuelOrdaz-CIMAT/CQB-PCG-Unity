@@ -1,0 +1,7 @@
+{
+  "algorithm": "partition_pack",
+  "seed": 3067,
+  "map_size": 20,
+  "attempt": 1,
+  "transport": "Direct benchmark generator dispatch, shared postprocess/export/evaluator; not the Shape-Grammar-only runtime API."
+}

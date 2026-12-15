@@ -22,7 +22,8 @@ Todas se ejecutan desde la raíz del repositorio. Las entradas y resultados de N
 | `reproducir_pesos_r2.py`, `pesos_seleccion.py`, `barrido_umbrales.py` | Sensibilidad de la selección a los pesos de los criterios y a los umbrales del perfil de calidad (análisis posteriores); ver `docs/sensibilidad_seleccion/` | 4.6–4.7 |
 | `n01_study.py` | Repetición de N01 en un proyecto Unity aislado | 5.6 |
 | `n02_navegabilidad.py`, `n02_figuras.py` | Navegabilidad N02 y sus figuras | 5.7 |
-| `n02_puertas.py` | Cierre de una puerta a la vez (análisis posterior); resultados en `examples/N02/original/puertas_cerradas/` y `examples/N02/revision_R1/puertas_cerradas/` | 5.7.4, Tabla 5.7 |
+| `n02_puertas.py` | Cierre de una puerta a la vez (análisis posterior); resultados en `examples/N02/original/puertas_cerradas/` y `examples/N02/revision_R1/puertas_cerradas/` | 5.7.4, Tabla 5.8 |
+| `comprobaciones_cqb.py` | Comprobaciones documentales de los 390 planos de 20 m frente a fuentes sobre instalaciones de entrenamiento (accesos exteriores, puertas por habitación, pasillos sin salida, visual más larga, tamaño de habitación y diversidad; análisis descriptivo); ver `docs/comprobaciones_cqb/` | 5.5, Tabla 5.5 |
 | `reconcile_n02_revision.py` | Revisión N02-R1: recalcula sobre los 90 JSON conservados, comprueba sus huellas y compara con el original; ver `examples/N02/LEEME.md` | 5.7 |
 | `verify_geometry_revision.py` | Casos geométricos focales de la revisión r2 | A.5.1 |
 

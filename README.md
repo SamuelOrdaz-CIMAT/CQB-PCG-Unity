@@ -177,7 +177,7 @@ Comparación oficial: 600 corridas (3 implementaciones × 2 tamaños de mapa × 
   A 80 m produjo más planos válidos que Partition-Pack en 136 de 200 configuraciones,
   menos en 56 y la misma cantidad en 8.
 - A 20 m las comprobaciones automáticas de C01-R2 se cumplieron en 97, 99 y 100
-  de las 100 solicitudes por método en el orden BSP, Partition-Pack y Shape Grammar.
+  de las 100 solicitudes por método en el orden Binary Space Partitioning, Partition-Pack y Shape Grammar.
   Si se prioriza el perfil espacial, destaca Partition-Pack (96 frente a 7 y 13).
 - La participación en el primer puesto de Shape Grammar en el análisis de 50 y 80 m
   fue del 90,82 % y el 60,20 % según la normalización. Con los cuatro criterios
@@ -309,6 +309,7 @@ ruta de salida en la variable de entorno `CQB_N01_BUILD`.
 | Estudio N01 | `python tools/n01_study.py --unity "<ruta>/Unity.exe" --output <carpeta>` |
 | Navegabilidad N02-R1 (reproduce `examples/N02/revision_R1/`) | `python -B -m tools.reconcile_n02_revision --original examples/N02/original --n01 examples/N02/contraste_N01/RESULTADOS_N01.json --output <carpeta>` |
 | Cierre de una puerta a la vez (unos 3 min) | `python -B -m tools.n02_puertas --n02 examples/N02/original --output <carpeta>` |
+| Comprobaciones frente a fuentes sobre instalaciones de entrenamiento (390 planos de 20 m; ver [docs/comprobaciones_cqb](docs/comprobaciones_cqb/LEEME.md)) | `python -X utf8 tools/comprobaciones_cqb.py --inputs examples/N02/original/entradas docs/c01_r2/inputs --output <carpeta>` |
 | Comparación con varios criterios | `python tools/criterios_multiples.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv examples/N02/original/entradas <salida.json>` |
 | Servidor portable | `python -m PyInstaller --onedir --name ServidorPlanos --paths . --collect-submodules generators --collect-submodules utils tools/servidor_portable.py` |
 

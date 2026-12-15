@@ -1,0 +1,7 @@
+{
+  "algorithm": "shape_grammar",
+  "seed": 3091,
+  "map_size": 20,
+  "attempt": 1,
+  "transport": "Direct benchmark generator dispatch, shared postprocess/export/evaluator; not the Shape-Grammar-only runtime API."
+}
