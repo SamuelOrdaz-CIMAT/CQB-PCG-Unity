@@ -5,8 +5,8 @@ authors:
   - family-names: "Ordaz Sánchez"
     given-names: "Samuel"
     affiliation: "Centro de Investigación en Matemáticas (CIMAT)"
-date-released: 2026-12-09
-version: "N02-OE7-20261209"
+date-released: 2026-12-14
+version: "C01R2-20261214-r2"
 repository-code: "https://github.com/SamuelOrdaz-CIMAT/CQB-PCG-Unity"
 keywords:
   - procedural content generation

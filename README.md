@@ -70,11 +70,15 @@ planifica y ejecuta rutas sobre ellas.
 </p>
 <p align="center"><sub><a href="https://drive.google.com/file/d/1Q5f3ONfR1YhnTVEokF8NtHopvDkmQXZf/view"><b>▶ Ver el video en Google Drive</b></a> (4 min 16 s, sin audio)</sub></p>
 
-Un plano real recorre todo el flujo: reglas de Shape Grammar, colocación de puertas,
-validez técnica y métricas espaciales, JSON, escena de Unity, identificación y disparo
-simulado y un agente con A*. Después se generan planos nuevos desde Unity, nueve semillas
-distintas, planos de 50 y 80 m, la comparación de las tres implementaciones y su validez
-técnica en 100 semillas por tamaño.
+La demostración del 10 de diciembre de 2026 recorre el flujo desde la semilla
+hasta la escena en Unity. Muestra el selector de planos (01:43), la comparación
+de validez técnica a 50 y 80 m (02:29) y un recorrido con un agente de 0.40 m
+y mapa conocido (03:35). Las capturas corresponden al proyecto de trabajo.
+
+El recorrido ilustra N01. Para comprobar si el agente puede alcanzar **todas**
+las habitaciones, consulta los [resultados de N02](#robots-móviles-simulados-n01-y-n02).
+La comparación actualizada del caso de uso en 20 m está en
+[C01, segunda revisión](docs/c01_r2/LEEME.md).
 
 ---
 
@@ -171,9 +175,11 @@ Comparación oficial: 600 corridas (3 implementaciones × 2 tamaños de mapa × 
   (intervalos de Newcombe al 95 %).
 - Conserva la coherencia de corredores en ambos tamaños, como corresponde a su
   estructura troncal–ramal.
-- A 80 m su carga de reparación es menor que la de Partition-Pack. A 50 m la
-  diferencia con Partition-Pack es mínima.
-- La selección de Shape Grammar prioriza conservar la validez al ampliar el mapa.
+- A 80 m Shape Grammar registró la menor carga media de reparación. A 50 m
+  Partition-Pack registró una carga nula y la mayor proporción de planos válidos.
+  También tuvo la menor mediana del tiempo de generación en ambos tamaños.
+- La selección de Shape Grammar fue descriptiva y posterior al análisis.
+  Se priorizó conservar la validez técnica al ampliar el mapa.
   A 80 m produjo más planos válidos que Partition-Pack en 136 de 200 configuraciones,
   menos en 56 y la misma cantidad en 8.
 - A 20 m las comprobaciones automáticas de C01-R2 se cumplieron en 97, 99 y 100
@@ -211,15 +217,22 @@ un índice bruto mayor. Véase la [lectura del radar y revisión editorial](docs
 4. Ejecuta la ruta con `CharacterController` y cuenta choques y pérdidas de piso.
 5. Orienta la cámara hacia un ocupante y guarda la imagen.
 
-En 15 planos de las tres implementaciones llegó a la meta en **15 de 15** casos con
-las puertas abiertas, sin colisiones. Con las puertas cerradas no encontró ruta,
-lo que confirma que las puertas son las que conectan los espacios.
+En las 15 escenas examinadas llegó a la meta sin colisiones con las puertas
+abiertas. Con las puertas cerradas no encontró ruta en ninguna de las mismas
+escenas. Son 30 episodios sobre 15 planos.
 
-**N02: navegabilidad comparada.** Sobre 90 distribuciones de 20 m se reconstruye
-el espacio libre para robots de 0.30, 0.50 y 0.70 m. Resultados:
-- Alcanzabilidad completa en **90/90** con 0.30 m y en **88/90** con 0.50 m.
-- El ancho de los vanos de puerta es lo que limita el tamaño máximo del robot.
-- Coincide con N01 en la existencia de ruta en **30/30** episodios.
+**N02. Navegabilidad comparada.** Se reconstruyó el espacio libre en dos
+dimensiones para agentes circulares de 0.30, 0.50 y 0.70 m de diámetro.
+Las 90 entradas de 20 m corresponden a 88 geometrías distintas. La unidad
+de conteo es la solicitud.
+
+- Con 0.30 m hubo acceso a todas las habitaciones en las 90 entradas.
+  Con 0.50 m hubo ruta entre las habitaciones extremas en las 90,
+  pero acceso a todas las habitaciones en **88 de 90**.
+- En los casos más restrictivos, la hoja abierta o la separación entre
+  muros limitó el paso. Con 0.70 m, la clasificación cambió al refinar la
+  retícula de 0.05 a 0.025 m. Con 0.30 y 0.50 m se mantuvo.
+- Hubo concordancia con N01 en la existencia o ausencia de ruta en los 30 episodios.
 - **Cierre de una puerta a la vez** (análisis posterior): cerrar una sola puerta
   deja todas las habitaciones conectadas en más del 90 % de los casos en las tres
   implementaciones. Partition-Pack tiene más puertas críticas (9.7 % por plano,
@@ -234,8 +247,27 @@ diámetros mínimos (el mayor cambio, 0.4283 → 0.3997 m); las tasas, las rutas
 resúmenes del cierre de puertas se conservan. Original, revisión y comparación en
 [`examples/N02/`](examples/N02/LEEME.md).
 
-A* es completo en un grafo finito: si existe una ruta en la retícula, la encuentra.
-Por eso que un plano sea navegable depende del plano y no del planificador.
+### ¿Una ruta basta para considerar accesible todo el plano?
+
+El cotejo de [C01-R1](docs/c01_r2/revision1/summary.json) con
+[N02-R1](examples/N02/revision_R1/resultados/resultados_por_plano.csv)
+usa el identificador y la huella SHA-256 de cada entrada. Se excluyeron los
+controles de puertas cerradas y se fijó el diámetro en 0.50 m.
+
+| Comprobación automática de C01-R1 | Acceso total | Acceso parcial | Solicitudes |
+|---|---:|---:|---:|
+| Superada | 83 | 2 | 85 |
+| Sin candidato | 5 | 0 | 5 |
+| Total | 88 | 2 | 90 |
+
+Las dos excepciones eran técnicamente válidas y superaron C01-R1. En Binary
+Space Partitioning con la semilla 2000 la componente principal conectaba
+12 de 13 habitaciones. En Partition-Pack con la semilla 2012 conectaba 11 de 12.
+Si una tarea exige visitar todas las habitaciones, conviene verificar el espacio
+de configuraciones del agente antes de evaluar el planificador.
+
+Este cotejo descriptivo usa las 90 entradas de la primera revisión de C01.
+Las 300 solicitudes nuevas de C01-R2 se analizan por separado.
 
 <p align="center">
   <img src="docs/images/fig_N02_espacio_configuraciones.png" alt="Espacio de configuraciones para distintos tamaños de robot" width="49%">
@@ -298,7 +330,8 @@ ruta de salida en la variable de entorno `CQB_N01_BUILD`.
 | Pruebas | `python -B -m unittest discover -s tests` |
 | Intervalos de diferencias (Newcombe y *bootstrap*) | `python tools/ic_diferencias.py <per_seed_metrics_combined.csv> <salida.json>` |
 | Figuras en tercias por tamaño de mapa | `python tools/figuras_tercias.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv <carpeta>` |
-| Comprobar las 90 geometrías de referencia sin Unity | `python -X utf8 tools/c01_r2.py --check-only --output control_90` |
+| Cotejo C01-R1 y N02-R1, sólo con la biblioteca estándar | `python -B -X utf8 tools/cotejo_c01_n02.py` |
+| Comprobar las 90 entradas de referencia sin Unity | `python -X utf8 tools/c01_r2.py --check-only --output control_90` |
 | Comparar 600 corridas con el CSV incluido | `python -X utf8 tools/robustez_benchmark.py reproducir --out control_600 --procesos 4` |
 | Estudio C01 | `python tools/c01_study.py run --output <carpeta> --unity "<ruta>/Unity.exe"` |
 | C01, revisión 2 (búsqueda ampliada; ver [docs/c01_r2](docs/c01_r2/LEEME.md)) | `python -X utf8 tools/c01_r2.py --output <carpeta> --project unity/CQBFlow --unity "<ruta>/Unity.exe"` |
@@ -309,7 +342,7 @@ ruta de salida en la variable de entorno `CQB_N01_BUILD`.
 | Estudio N01 | `python tools/n01_study.py --unity "<ruta>/Unity.exe" --output <carpeta>` |
 | Navegabilidad N02-R1 (reproduce `examples/N02/revision_R1/`) | `python -B -m tools.reconcile_n02_revision --original examples/N02/original --n01 examples/N02/contraste_N01/RESULTADOS_N01.json --output <carpeta>` |
 | Cierre de una puerta a la vez (unos 3 min) | `python -B -m tools.n02_puertas --n02 examples/N02/original --output <carpeta>` |
-| Comprobaciones frente a fuentes sobre instalaciones de entrenamiento (390 planos de 20 m; ver [docs/comprobaciones_cqb](docs/comprobaciones_cqb/LEEME.md)) | `python -X utf8 tools/comprobaciones_cqb.py --inputs examples/N02/original/entradas docs/c01_r2/inputs --output <carpeta>` |
+| Comprobaciones frente a fuentes sobre instalaciones de entrenamiento (390 solicitudes de 20 m; ver [docs/comprobaciones_cqb](docs/comprobaciones_cqb/LEEME.md)) | `python -X utf8 tools/comprobaciones_cqb.py --inputs examples/N02/original/entradas docs/c01_r2/inputs --output <carpeta>` |
 | Comparación con varios criterios | `python tools/criterios_multiples.py sweep_results/contract_v3/analysis/official_analysis_20260812T213200_294807Z/per_seed_metrics_combined.csv examples/N02/original/entradas <salida.json>` |
 | Servidor portable | `python -m PyInstaller --onedir --name ServidorPlanos --paths . --collect-submodules generators --collect-submodules utils tools/servidor_portable.py` |
 
