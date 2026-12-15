@@ -28,7 +28,8 @@
 
 Software de la tesis **«Generación procedural y evaluación de distribuciones
 interiores orientadas a la simulación de combate en espacios cerrados»**
-(Maestría en Ciencias con orientación en Robótica, CIMAT, 2026).
+
+Maestría en Ciencias con Orientación en Robótica (MCR) · CIMAT, 2026.
 
 El proyecto genera plantas interiores (habitaciones, corredores y puertas) con
 tres algoritmos implementados desde cero, las evalúa con un contrato de métricas
@@ -66,19 +67,23 @@ planifica y ejecuta rutas sobre ellas.
 ## Video de demostración
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1Q5f3ONfR1YhnTVEokF8NtHopvDkmQXZf/view"><img src="docs/video/PORTADA_DEMO_FLUJO_CQB.png" alt="Portada del video: del plano a Unity" width="100%"></a>
+  <a href="https://drive.google.com/file/d/1ru7tp1XA0EHL2rbgvNAMwWD7-HAzyD9C/view"><img src="docs/video/PORTADA_DEMO_FLUJO_CQB.png" alt="Del plano a Unity · Maestría en Ciencias con Orientación en Robótica (MCR)" width="100%"></a>
 </p>
-<p align="center"><sub><a href="https://drive.google.com/file/d/1Q5f3ONfR1YhnTVEokF8NtHopvDkmQXZf/view"><b>▶ Ver el video en Google Drive</b></a> (4 min 16 s, sin audio)</sub></p>
+<p align="center"><sub><a href="https://drive.google.com/file/d/1ru7tp1XA0EHL2rbgvNAMwWD7-HAzyD9C/view"><b>▶ Ver el video en Google Drive</b></a> (4 min 54 s, sin audio)</sub></p>
 
-La demostración del 10 de diciembre de 2026 recorre el flujo desde la semilla
-hasta la escena en Unity. Muestra el selector de planos (01:43), la comparación
-de validez técnica a 50 y 80 m (02:29) y un recorrido con un agente de 0.40 m
-y mapa conocido (03:35). Las capturas corresponden al proyecto de trabajo.
+La edición del 14 de diciembre de 2026 muestra cómo se genera un plano, se
+construye la escena en Unity y se comprueba qué habitaciones puede alcanzar un
+agente móvil. Las capturas corresponden al proyecto de trabajo.
 
-El recorrido ilustra N01. Para comprobar si el agente puede alcanzar **todas**
-las habitaciones, consulta los [resultados de N02](#robots-móviles-simulados-n01-y-n02).
-La comparación actualizada del caso de uso en 20 m está en
-[C01, segunda revisión](docs/c01_r2/LEEME.md).
+| Tiempo | Qué se muestra |
+|---|---|
+| 00:07 | Generación, evaluación, exportación y selección de planos |
+| 01:58 | Variación entre semillas y validez técnica en mapas de 50 y 80 m |
+| 02:34 | [Caso de uso y perfil espacial a 20 m](docs/c01_r2/LEEME.md) |
+| 02:47 | Regreso a Unity y recorrido de un agente de 0.40 m de diámetro |
+| 04:11 | Otro plano y otro agente. Con 0.50 m de diámetro hay ruta hasta la meta, pero una habitación queda inaccesible |
+| 04:25 | [Ruta entre extremos y acceso a todas las habitaciones en 90 solicitudes](#robots-móviles-simulados-n01-y-n02) |
+| 04:35 | Contribuciones y créditos |
 
 ---
 
@@ -144,7 +149,7 @@ esté activa; la API hace falta para generar planos nuevos.
 
 ```mermaid
 flowchart LR
-    A[1. Configuración<br/>parámetros y semilla] --> B[2. Generación<br/>BSP · Partition-Pack · Shape Grammar]
+    A[1. Configuración<br/>parámetros y semilla] --> B[2. Generación<br/>Binary Space Partitioning · Partition-Pack · Shape Grammar]
     B --> C[3. Postproceso común<br/>habitaciones y puertas]
     C --> D[4. Enriquecimiento<br/>y deduplicación]
     D --> E[5. Evaluación<br/>métricas y estados del contrato]
